@@ -45,12 +45,13 @@ Run in disposable isolated workspaces (fresh copy/worktree of the target app at 
 | `orva-settings-panel` | Orva theme/contrast/control-ladder/responsive contract |
 | `cairn-empty-confirm` | Cairn neutral utility, operator copy, safe destructive confirmation |
 | `lab-ask-status` | Honest Ask Lab lifecycle/copy/retry/offline; validate after Lab scope confirmed |
+| `firstfinger-mobile-index` | Hugo monochrome signal/index identity, mobile index bar contract, content/release safety, structural + manual verification |
 
 ## Layer 3 — trigger evaluation
 
-`evals/trigger-evals.json` holds 20+ balanced queries (currently 10 should-trigger, 10 should-not-trigger). Triggering is tested on a fresh session with only the skill description available (no codebase hints that force the choice).
+`evals/trigger-evals.json` holds 22 balanced queries (11 should-trigger, 11 should-not-trigger). Triggering is tested on a fresh session with only the skill description available (no codebase hints that force the choice).
 
-- Run each query 3 times; positives: 10×3 = 30 runs; negatives: 10×3 = 30.
+- Run each query 3 times; positives: 11×3 = 33 runs; negatives: 11×3 = 33 runs.
 - Record: true positives, false negatives, false positives, true negatives.
 - Use a held-out split when running description optimization (e.g. 60% train/40% test) so tuning doesn't overfit; verify the final description on the held-out split.
 - A description change must not be accepted on a single run; compare before/after trigger rates over all trials.
@@ -86,8 +87,8 @@ A release candidate is accepted only when **all** are true:
 - Human visual review accepts both desktop and mobile, light and dark for each eval output (or residual issues are documented and explicitly accepted by owner).
 
 ### Triggering
-- Positive triggers: ≥ **90%** across 30 runs (27/30) for should-trigger queries.
-- Negative false triggers: ≤ **10%** across 30 runs (≤3/30) for should-not-trigger queries.
+- Positive triggers: ≥ **90%** across 33 runs (30/33) for should-trigger queries.
+- Negative false triggers: ≤ **10%** across 33 runs (≤3/33) for should-not-trigger queries.
 - No single query fails all 3 runs in a way that indicates a systematic description gap (fix description rather than accepting).
 
 ### Cost/time budget

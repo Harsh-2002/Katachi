@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: firstfinger-mobile-index
+expected_outcome: |
+  A scoped theme/UI change in firstfinger that preserves the warm-paper/charcoal monochrome signal/index identity and token sources, keeps the ≤880px mobile index contract (focus guards, tuck while typing, reduced motion, non-post only), leaves posts and deployment state untouched, and includes structural/manual verification evidence.
