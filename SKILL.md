@@ -91,7 +91,7 @@ Review against the app profile, house rules, accessibility, responsive widths an
 | Lab / Ask Lab | `references/apps/lab.md` | `Speak` / `Homelab` / new repo TBD | Reviewed: Ask Lab UI/PWA future (no UI yet, needs auth/read API), Homelab portal future idea; HA/Immich excluded |
 | Orva | `references/apps/orva.md` | `Orva` | Warm graphite/violet night + paper day, Inter/JetBrains Mono; operator console, shell PWA target (reviewed; font/contrast debt) |
 | Cairn | `references/apps/cairn.md` | `Cairn` | Plain-Spoken Utility: neutral Geist, hairline borders, neutral primary; console, shell PWA target |
-| firstfinger | `references/apps/firstfinger.md` | `firstfinger` | Hugo local theme, Geist/Geist Mono, warm-paper/charcoal monochrome signal/index brand; reading blog + archive/artifact/search, partial PWA |
+| firstfinger | `references/apps/firstfinger.md` | `firstfinger` | Hugo local theme, Geist/Geist Mono, warm-paper/charcoal monochrome signal/index brand; reading blog + archive/artifact/search, partial PWA (reviewed) |
 
 For an app not listed, use `references/stacks/sveltekit.md` and create a profile before implementation.
 

@@ -34,7 +34,9 @@ Use the app profile for exact styling; these are the behavioral/structural expec
 
 ## Detail, reader, editor, player, recorder
 
-- The content surface leads; chrome recedes or collapses. Support both desktop and compact layouts without jumping layout when chrome toggles.
+- Lazy media must reserve geometry before bytes arrive: use real intrinsic dimensions from metadata (never infer dimensions client-side), eager/high-priority only for first visible item, lazy/async for the rest; network-only media/listing endpoints must show inline error copy.
+- Per-page-type chrome contracts (e.g. posts omit mobile bar while non-post/search/404 include it) belong in static checks/CI as well as visual QA.
+- Sticky/floating bars use one directional scroll predicate with thresholds, focus-visible guards inside the bar, tuck-while-typing in inputs, and reduced-motion off switch; verify 320px fit and keyboard simultaneously.
 - Reading/editor surfaces: readable measure, page/scroll cues, progress saved durably, explicit font/theme controls where app supports; text selection and annotations accessible by keyboard/touch.
 - Media/player: persistent reservations for artwork/player controls (`px`-measured fixed chrome) to prevent reflow; playback controls accessible, queue/now-playing reachable; no update reload mid-playback/download/party.
 - Recorder/voice (Speak): one dominant record action, unmistakable recording/transcribing/error states, offline message says transcription requires connection, transcript copy/save/retry inline; large touch targets and safe areas.

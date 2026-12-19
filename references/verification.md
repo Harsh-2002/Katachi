@@ -53,7 +53,7 @@ When the task touches PWA/offline/update/install or the app has a PWA:
 | Orva | `frontend`: `npm ci`, `npm audit --audit-level=moderate`, `npm test`, `npm run lint`, `npm run build`; root `make embed && make lint && make test` (embed required before binary tests); `test/browser/run.mjs` against scratch instance; known baseline: control borders <3:1, Google Fonts CDN; manual gaps 320/1024/1440/200% zoom/System pre-paint/reduced motion |
 | Cairn | `npm run lint`, frontend build/e2e/console checks (`scripts/console-e2e.mjs`, accessibility/contrast harness) |
 | Lab / Ask Lab | No Ask Lab UI yet (future: Speak embedded vanilla or standalone SvelteKit); Homelab Homepage/HA are provider/config surfaces. Verify after prerequisites: Speak Go checks/smoke; Homelab `scripts/stack config/ps dashboard`, browser checks; `verify-homepage.py` is stale, `verify-homelab.py` has stale sensor caveats |
-| New SvelteKit app | `npm run check`, `npm run lint` (add ESLint/Prettier), unit tests, production build, Playwright smoke/offline tests |
+| firstfinger | Hugo 0.161.1 + Pagefind + Cloudflare Pages: `npm ci && npm run build`, `scripts/check-{site,post-rendering,links}.py public`, `html-validate`; no unit/Playwright suite; manual Playwright QA 320/390/768/1440; `check-pwa` only after SW approved/implemented |
 
 - Provider-native UIs (Home Assistant, Immich) keep native themes/cards; verify configuration/deploy with provider tooling and browser checks, do not apply Katachi token tests to upstream skins.
 - `check-pwa.mjs` does not verify Go embed allowlists/routes/headers/CSP or non-root base path/SPA fallback for embedded apps (Orva `/web/`, Speak); pair it with production binary smoke checks.

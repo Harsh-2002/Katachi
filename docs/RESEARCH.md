@@ -72,4 +72,4 @@ A single "looks good" run is not evidence. Use layers: deterministic static gate
 
 ## 5. Current status
 
-Research was read-only. This repository now holds the v0.1 foundation. The **Buzz**, **Speak/STT**, **Lab**, and **Orva** session handoffs are complete and merged (`contributions/{buzz,stt,lab,orva}.md` → profiles and shared rule/script corrections). No other OpenCode sessions have been messaged or changed yet; remaining handoff briefs and merge protocol are in `docs/HANDOFF.md`.
+Research was read-only. This repository now holds the v0.1 foundation. The **Buzz**, **Speak/STT**, **Lab**, **Orva**, and **firstfinger** session handoffs are complete and merged (`contributions/{buzz,stt,lab,orva,firstfinger}.md` → profiles and shared rule/script corrections). Only the Cairn session remains uncontacted; briefs/merge protocol are in `docs/HANDOFF.md`.

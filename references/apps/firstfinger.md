@@ -1,66 +1,83 @@
 ---
 app: firstfinger
 name: firstfinger
-status: seed (pending firstfinger session review)
+status: reviewed (firstfinger session, 2026-12-20; main@31b0568)
 workspace: firstfinger
-stack: Hugo Extended 0.161.1 + local theme + Pagefind 1.6.0 + Cloudflare Pages/R2/Pages Functions, Node 24 build checks
+stack: Hugo Extended 0.161.1 + local theme + Pagefind 1.6.0 + Cloudflare Pages/R2/Pages Functions, Node 24 checks
 pwa_tier: partial shell target (manifest exists, no service worker)
 sources:
   - firstfinger/AGENTS.md
   - firstfinger/README.md
   - firstfinger/docs/release.md
   - firstfinger/hugo.toml
-  - firstfinger/themes/firstfinger/README.md
+  - firstfinger/wrangler.toml
+  - firstfinger/static/site.webmanifest
+  - firstfinger/static/_headers
+  - firstfinger/static/_routes.json
+  - firstfinger/static/_redirects
   - firstfinger/themes/firstfinger/assets/css/main.css
   - firstfinger/themes/firstfinger/assets/css/monochrome.css
   - firstfinger/themes/firstfinger/assets/css/syntax.css
   - firstfinger/themes/firstfinger/assets/js/main.js
   - firstfinger/themes/firstfinger/assets/js/artifact.js
   - firstfinger/themes/firstfinger/layouts/partials/head.html
-  - firstfinger/static/site.webmanifest
-  - firstfinger/static/_headers
+  - firstfinger/themes/firstfinger/layouts/partials/rail.html
+  - firstfinger/themes/firstfinger/layouts/partials/mobile-header.html
+  - firstfinger/functions/artifact/media.js
+  - firstfinger/scripts/check-site.py
+  - firstfinger/scripts/check-post-rendering.py
+  - firstfinger/scripts/check-links.py
+  - firstfinger/scripts/preview-artifact.py
+  - firstfinger/.github/workflows/lint.yml
+  - contributions/firstfinger.md
 ---
 
 # firstfinger profile
 
-Personal technical blog at `https://firstfinger.io/` — **Hugo** static site using the local custom `firstfinger` theme, **Pagefind** search, Cloudflare Pages/R2/Pages Functions. Editorial **Read** surface with an index-led shell; not a SPA framework app. Seed draft awaiting firstfinger session review (note: repo currently has an untracked content post; don't disturb it).
+Personal technical blog at `https://firstfinger.io/`: Hugo static site with custom local theme `themes/firstfinger`, Pagefind search, Cloudflare Pages + R2 + Pages Functions. Editorial **Read** surface with an index-led shell. Reviewed with the firstfinger session on 2026-12-20 (`contributions/firstfinger.md`).
 
-## Identity — current “signal/index” monochrome brand
+**Scope:** Katachi owns theme/shell/UI/PWA behavior only (`themes/firstfinger/**`, `static/*`, gallery UI, structural checks). It does **not** own post drafting, editorial archive changes, or deployment: `main` is production and a push triggers Cloudflare Pages, so push/merge/deploy requires explicit owner approval. Never stage/commit the currently untracked draft post `content/posts/why-i-replaced-tailscale-with-wireguard/` (leave it untouched).
 
-- Local custom Hugo theme `themes/firstfinger/` (no remote theme/modules). `main.css` defines tokens + layout; `monochrome.css` is enabled via `site.Params.monochrome=true` and overrides the current **warm-paper + charcoal framed-image** brand: light `--surface #faf9f6`, `--ink #000`, `--body #242424`, `--accent/#signal #000`, framed images with `--image-edge #b8b4ac` + 1px top / 3px bottom border, grayscale image filter; dark `--surface #191919`, `--ink #fff`, `--body #dedede`, `--image-edge #545454`. `main.css` base light/dark tokens exist underneath (surface `#fff`/`#111`, etc.) but with monochrome enabled the final brand is the `#faf9f6`/`#191919` monochrome world. **Check actual computed values and current brand intent in session review;** backup branch preserves previous brand.
-- Fonts: self-hosted **Geist** and **Geist Mono** woff2 (`themes/firstfinger/static/fonts/`); Inter? no — Geist only. UI sans, mono for labels/code/snippets. Syntax highlighting via Chroma GitHub Dark theme + hard-coded `--code-bg` dark block in both themes (intentional code-block contrast, not full light syntax theme).
-- Structure uses hairlines, small radii (16px frame / 10px controls / 4px artifact buttons), minimal shadow, no gradients/glass. Monochrome favors typography/index/whitespace; images framed and grayscale. Outlined triangle favicon (`static/favicon.svg` adaptive less/dark; PNG fallbacks exist: `static/favicon.png`, `apple-touch-icon.png`).
-- `head.html` has inline pre-paint script: follows `prefers-color-scheme` only (no user toggle/localStorage today), sets `data-theme=light|dark` + updates `meta[name=theme-color]` (`#faf9f6`/`#191919` when monochrome). Inline script is a drift/CSP consideration; no theme-setting UI currently.
-- Reading surface: article column max 700px; full `main-inner` max 1120px; fixed desktop rail 248px with brand/tagline/primary nav (Archive, Topics, About, Artifact)/on-this-page TOC/topics/search `/` shortcut + RSS; rail scrolls internally. At ≤880px rail hides; non-post pages show compact mobile masthead (brand + Search/RSS) + sticky mobile index row (Archive, Topics, About, Artifact) which tucks on sustained downward scroll and returns on upward/flip/focus; posts omit mobile bar and masthead. Search page no autofocus; `/` global shortcut opens search. Reduced motion respected.
+## Identity and source of truth
 
-## Screens and capabilities
+- No `DESIGN.md` or separate token file today; **`themes/firstfinger/assets/css/main.css` (:root + dark media block) + `monochrome.css` (enabled via `hugo.toml` `monochrome=true`) + `syntax.css` are the token authority.** Capture a DESIGN.md only as a separate docs task; don't invent one or treat generic prose as truth.
+- Current signal/index monochrome brand: `monochrome.css` loads conditionally in `head.html`; warm paper light (`--surface #faf9f6`, ink `#000`, body `#242424`, framed image edge `#b8b4ac`), charcoal dark (`#191919`, ink `#fff`, body `#dedede`, edge `#545454`), grayscale image filter, framed images (1px top/3px bottom border). It sets `--shadow: none`, collapses semantic roles (`success/warn/danger → ink`, soft → `surface-3`) so callouts/status are monochrome by design. `--code-bg #0d1117`/`--code-ink #e6edf3` and Chroma GitHub Dark syntax stay dark in both themes (intentional code contrast).
+- Radii tokens `--radius:16px`, `--radius-sm:10px`; many components use literal px radii/padding (4px tiles etc.) and literal colors in `.pagefind-ui` overrides/copy/Mermaid/`syntax.css`. Treat literal values as existing theme implementation/debt; do not copy them into new generic components without tokens. **Intentional profile exceptions:** uppercase `rail-label`/mobile index items, `clamp()` for page titles/mobile labels, inline pre-paint theme script (no CSP header currently).
+- Fonts self-hosted Geist + Geist Mono (`themes/firstfinger/static/fonts/*.woff2`), `@font-face` root-absolute `/fonts/...`, Geist preloaded; mono for labels/code. No CDN fonts.
+- **Theme model is system-only:** CSS switches via `@media (prefers-color-scheme: dark)` in `main.css`/`monochrome.css`; inline head script follows `matchMedia` and updates `data-theme=dark|light` + `<meta name=theme-color>` (`#faf9f6`/`#191919` monochrome) with change listener. `data-theme` is read for Mermaid init, **not CSS theming**; no user toggle/localStorage. A future explicit toggle needs `[data-theme]` CSS selectors, persistence, pre-paint resolution, and CSP review (inline script + JSON-LD + Mermaid currently unconstrained because `_headers` has no CSP).
 
-- Homepage (`/`): site intro, featured post, recent posts, archive preview, topic chips.
-- Archive `/posts/` + topic pages `/tags/...`: filterable tables with text filter + tag/section filters, keyboard rows, horizontal containment; search `/search/` uses Pagefind UI with filter/hints/clear and focus handling.
-- Posts `/slug/`: 700px article, sticky rail TOC from H2/H3 with active-link tracking + scroll sync, code copy buttons, callouts/`details`/tables horizontal scroll/gallery/audio/video/embeds/attachments/bookmarks, prev/next, footer. Retained flat `/<slug>/` URLs and page bundles must stay.
-- Artifact `/artifact/`: newest-first photo/video gallery from R2 index + Cloudflare Function (`functions/artifact/media.js`, `cdn.firstfinger.io`), batches of 12, lazy media with metadata width/height to reserve space, visible status/load-more, focus retention on button, original/ excluded.
-- About page (includes former Uses), 404, RSS/Atom/sitemap/JSON-LD/OG metadata.
+## Shell, navigation and screens
 
-## PWA status (partial; target Tier 1 shell)
+- Fixed desktop rail 248px (wordmark home, Archive, Topics, About, Artifact, contextual topics or on-page TOC with IntersectionObserver sync, Search `/` shortcut + `<kbd>/</kbd>`, RSS; rail internally scrolls). Primary links are exactly Archive/Topics/About/Artifact (Writing removed; About absorbed `/uses/`; `/uses/` alias → `/about/`).
+- At ≤880px rail hides; non-post pages show compact masthead (brand + Search/RSS icon links with 44×44 target) + sticky `.mobile-index` row (Archive/Topics/About/Artifact). Posts omit both (enforced by `scripts/check-site.py`); `baseof.html` adds `has-mobile-index`; `html:has(.has-mobile-index)` scroll-padding with safe-area.
+- `main.js`: compact breakpoint 880px; tucks after ≥24px cumulative downward travel past masthead height, returns after ≥16px upward travel, ignores small deltas, stays shown while focus in mobile index, tucks when focus in search/filter inputs; reduced motion kills transitions. `/` shortcut skips while typing in inputs/editable/on page with `#search`.
+- Focus: `:focus-visible` 2px outline offset 3px; `:active` press outline 140ms animation disabled under reduced motion; skip link `.skip` to `main#main[tabindex="-1"]`.
+- Homepage: intro, featured post, recent posts, archive preview, topic chips. Archive `/posts/` + topic pages: filter bar (All + top 10 tags as `aria-pressed`, text filter, empty state), table hides topic/time ≤700px. Search `/search/`: Pagefind UI/CSS loaded only on search layout, no autofocus, clear/Escape/focus helpers. About, 404, RSS/Atom/sitemap/JSON-LD/OG.
+- Artifact `/artifact/`: gallery loads `/artifact/media` (Cloudflare Pages Function `functions/artifact/media.js` using R2 binding `ARTIFACT_BUCKET=firstfinger` from `wrangler.toml`; `_routes.json` routes only `/artifact/media`). Batches of 12, newest-first descending keys; first image eager/high priority, others lazy/async; videos controls/playsInline/preload none; width/height set only when R2 custom metadata has positive ints; status `Showing N of M`, load-more `aria-disabled` + "All media loaded"; error copy "The gallery couldn’t load. Refresh the page to try again."; photos are plain `<figure><img>` (non-clickable). Function returns `{key,width,height}` no-store, excludes `artifact/original/` prefix; **unlisted ≠ private**: original objects remain publicly readable by direct URL. Preview needs operator R2 env (`scripts/preview-artifact.py`, never embed credentials).
 
-- Manifest exists (`static/site.webmanifest`) linked from `head.html` (`?v=3`): name/short_name/icons (`/favicon.png?v=4` 192, `/apple-touch-icon.png?v=4` 180), `theme_color`/`background_color` `#ffffff`, `display: "minimal-ui"`, `start_url: "/"`. **Issues/debt:** no `id`/`scope`/description, no 512×512 any or maskable icons, no adaptive theme-aware manifest colors, no `text/plain`/service worker; manifest icon paths query strings may not exist in build? verify; no service worker, offline page, install/update UX; no PWA at all beyond manifest+icons.
-- `static/_headers`: Cloudflare Pages headers incl nosniff, strict-origin-when-cross-origin, Permissions-Policy, HSTS preload, SAMEORIGIN. `_redirects` and `_routes.json` configure Pages/Functions; preserve.
-- Target: Tier 1 shell — complete manifest (id/scope/description/512 any+maskable icons, theme colors matching monochrome brand), service worker caching only shell/static/hashed assets/offline fallback, network-only Pagefind/API/Functions/R2 media, no private caches (public blog, but keep functions/admin routes out), update-safe registration, offline page identical brand. Must account for Cloudflare Pages routing (`_redirects`, `_routes.json`) and function routes; don't intercept `/artifact` media index fetch or break search Pagefind chunks; `check-pwa.mjs` static gate only after SW exists.
+## PWA status (partial; Tier-1 target if owner approves)
 
-## Build, verification and release constraints
+- `static/site.webmanifest` linked from `head.html` (`?v=3`, icons `?v=4`): name/short_name, `start_url:"/"`, `display:"minimal-ui"`, theme/background `#ffffff`, icons `/favicon.png` 192, `/apple-touch-icon.png` 180. **Missing:** `id`, `scope`, `description`, 512 any PNG, 512 maskable PNG, brand-aligned theme/background (`#faf9f6` light; runtime dark meta swaps `#191919`); no service worker/registration/offline page/update UX. No SW headers in `_headers`; no CSP header.
+- Safe Tier-1 model: complete manifest (`id/scope "/"`, description, standalone or justify minimal-ui, 192/512 any + 512 maskable + Apple 180 from outlined triangle, root-absolute icon paths resolve, root theme_color `#faf9f6`, bump `?v` consistently) and link. Add static/build-generated `sw.js` with version/hash changed every deploy; cache `firstfinger-shell-*`, activate deletes only own old caches. Precache shell only: offline page (noindex, excluded sitemap/RSS/Pagefind, token-consistent), hashed main/monochrome/syntax CSS+JS, fonts, icons. Never precache article HTML or `pagefind/`; never intercept `/artifact/media`, `/pagefind/*`, `cdn.firstfinger.io`, non-GET, range, cross-origin. Navigation network-first → branded `/offline/` fallback; `/artifact/media` failure keeps inline error copy. Update waits; explicit "Reload for update" in About (keep footer minimal); `SKIP_WAITING` only via user/idle intent/controllerchange, never while typing search/filter/scroll; activate cleans only firstfinger caches. Cloudflare `_headers` add minimal `Cache-Control: no-cache` for `/sw.js` & `/site.webmanifest`; `_routes.json` stays `/artifact/media`; redirects still edge-handled. PWA requires separate owner approval; `check-pwa.mjs --tier shell` fails today by design.
 
-- Hugo Extended 0.161.1 + Pagefind 1.6.0 + Node 24 for lint/CI; Cloudflare Pages uses Node 20 for production build. `npm ci`; `npm run build` (Hugo then Pagefind; clears public/); never serve intermediate Hugo-only `public/` as release candidate. Local preview `npm run build:local` or `hugo server --buildDrafts` for writing (no Pagefind).
-- Gates from `AGENTS.md`/`docs/release.md`:
-  ```bash
-  npm run build
-  python3 scripts/check-site.py public
-  python3 scripts/check-post-rendering.py public
-  python3 scripts/check-links.py public
-  npx html-validate --config .htmlvalidate.json public/
-  ```
-  plus CI lint (markdownlint/prettier), 104 posts checked at 390/1440 for one H1/content/overflow/JS errors, disclosure states, home/archive/topics/term/search/About/Artifact/404 at 320/390/768/1440 light+dark, mobile bar at ≤880/touch+keyboard/320 fit/focus/reduced motion, skip link focus, search clear/Escape, archive filters. Report untested physical Safari/WebKit, external media, production-only 404 routing as limits.
-- **Release rule:** `main` is production and push triggers Cloudflare Pages; do not push/deploy/force-push without explicit owner approval. `backup` branch preserves previous brand/archive; don't rewrite/delete it. Local commit ≠ deployment. Current repo has **untracked post** (`content/posts/why-i-replaced-tailscale-with-wireguard/`) — preserve unrelated work; don't commit/stage it during theme edits.
+## Verification
 
-## Session contributions to merge
+```bash
+npm ci
+npm run build                       # bash scripts/build-with-search.sh: wipes public/, Hugo --gc --minify, then Pagefind
+python3 scripts/check-site.py public
+python3 scripts/check-post-rendering.py public
+python3 scripts/check-links.py public
+npx html-validate --config .htmlvalidate.json public/
+```
 
-Confirm current monochrome/signal brand rules and computed tokens, shell/navigation behavior, PWA intent (finish manifest/SW vs intentionally no PWA), release/test baseline, current untracked post ownership, and contradictions/gaps in Katachi v0.1 (e.g. prose/blog visual rules vs app rules; inline theme script/CSP; profile naming).
+- No unit/Playwright test suite in repo; CI `.github/workflows/lint.yml` adds TOML/JSON/YAML parse, prettier, editorconfig, markdownlint, shellcheck build script, `_headers` syntax, robots/sitemap/feeds/manifest/XML/atom assertions.
+- Baseline expected: `check-site.py` → “Checked metadata, sitemap, and RSS for 104 articles” (excludes untracked draft; enforces mobile bar on non-post pages/search/404 and forbids on posts); post rendering 104 posts/0 findings; links passes; html-validate 0. `hugo` may not be on PATH — use `HUGO_BIN=<hugo-0.161.1>`/direct; Node 24 for checks/CI, Cloudflare Pages uses Node 20; never publish Hugo-only `public/` (Pagefind required). Manual Playwright CLI checks: 320/390/768/1440 light+dark home/archive/topics/term/search/About/Artifact/404; posts 390/1440 one H1/no overflow/no JS errors; mobile bar touch/keyboard/focus/tuck-return/reduced motion; skip link; search clear/Escape; archive filters; disclosure states. Physical Safari/WebKit, external embeds/media, Cloudflare-only 404/redirects untested locally.
+
+## Release constraints
+
+`main` is production (push triggers Cloudflare Pages; do not push/deploy/force-push without owner approval; local commit ≠ deploy). `backup` remote branch (`dc433d9`) preserves previous brand/archive; local `release-backup/cbe1cc8` also exists; merged remote branch `origin/fix/artifact-static-photos` is stale; never delete/rewrite backup. Untracked draft post must remain untouched/preserved. PWA/service-worker work requires explicit owner decision.
+
+## Open follow-ups
+
+Optional DESIGN.md extraction; align manifest/link versions and complete PWA if approved; decide/keep system-only theme vs explicit toggle; add CSP when inline scripts verified/hashable; resolve literal token debt only if redesigning theme; stale remote merged branch cleanup separately. Keep contribution notes in sync after owner-approved changes.
