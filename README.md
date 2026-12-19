@@ -8,7 +8,7 @@ Katachi **composes with** the installed Impeccable skill: Impeccable handles per
 
 ## Status
 
-- `0.1.0` draft foundation: seven app profiles (all session-reviewed/merged or maintained seed; see `docs/HANDOFF.md`), eight eval cases (seven active, one provisional), static validators, research/evaluation docs, handoff briefs, and resolved decisions in `docs/DECISIONS.md`. Static gates + first trigger evaluation pass (`docs/EVALUATION_LOG.md`).
+- `0.1.0` draft foundation: seven app profiles (all reviewed/merged; see `docs/HANDOFF.md`), eight eval cases (seven active, one provisional), static validators, research/evaluation docs, handoff briefs, and resolved decisions in `docs/DECISIONS.md`. Static gates + first trigger evaluation pass (`docs/EVALUATION_LOG.md`).
 - Not yet completed: full model-in-the-loop capability evaluations, independent visual review (second trigger iteration + no release-gate pass yet), and account-wide OpenViking publication.
 - Local only: no Git remote configured, no push.
 

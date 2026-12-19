@@ -9,8 +9,8 @@
 - **Orva** session handoff completed and merged: `contributions/orva.md` → `references/apps/orva.md` + Vue/Tailwind/PWA/house/verification corrections (font/contrast debt recorded; `/web/` PWA scope).
 - **firstfinger** session handoff completed and merged: `contributions/firstfinger.md` → `references/apps/firstfinger.md` + Hugo/shared rules (system-only theme, CI chrome enforcement, lazy media, partial PWA scope/approval).
 - **Cairn** session handoff completed and merged: `contributions/cairn.md` → `references/apps/cairn.md` + React/Tailwind, PWA embed/CSP, write-only OIDC, responsive-table and verification rules (token/touch drift recorded).
-- `Reader` profile is seeded from the Reader repo (maintained here).
-- All seven app profiles have reviewed/merged session contributions or maintained seeds; resolved conflicts are recorded in `docs/DECISIONS.md`.
+- `Reader` profile is maintained and reviewed from the Reader repo (`main@9cc40d5`).
+- All seven app profiles have reviewed/merged session contributions or maintained reviews; resolved conflicts are recorded in `docs/DECISIONS.md`.
 
 ## Participant map
 
@@ -59,7 +59,7 @@ Track actual sends and responses here:
 
 | Session | Sent at | Session/run reference | Reply saved | Reviewed/merged |
 | --- | --- | --- | --- | --- |
-| Reader (maintainer) | n/a | this session | n/a | seeded; pending recheck |
+| Reader (maintainer) | n/a | this session (Reader repo, `main@9cc40d5`) | n/a | seeded; reviewed 2026-12-20 |
 | Buzz | 2026-12-20 | existing session `Buzz` (`opencode run --session`); background shell `sh_2902becc8001V6RDdPm6b5pqal` | `contributions/buzz.md` | 2026-12-20: profile reviewed; house/PWA/SvelteKit rules and `check-pwa` multi-manifest support updated |
 | STT | 2026-12-20 | existing session `STT` (`opencode run --session`); background shell `sh_290314c19001a0xx5ogfm5uSK4` | `contributions/stt.md` | 2026-12-20: Speak profile reviewed; house/Go-embed/PWA/verification rules updated |
 | Lab | 2026-12-20 | existing session `Lab` (`opencode run --session`); background shell `sh_29037a29200177GiL1775d7vad` | `contributions/lab.md` | 2026-12-20: scope split resolved (Ask Lab future, Homelab portal future idea, HA/Immich excluded); profile + shared rules updated |

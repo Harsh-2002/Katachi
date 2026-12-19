@@ -1,7 +1,7 @@
 ---
 app: reader
 name: Reader
-status: seed (pending Reader/session review)
+status: reviewed (Reader maintainer, 2026-12-20; main@9cc40d5)
 workspace: Reader
 stack: SvelteKit 3 / Svelte 5 / TypeScript strict / custom CSS tokens
 pwa_tier: full
@@ -45,6 +45,6 @@ Quiet single-owner reading library: **Operate** chrome with a **Read** surface. 
 
 `npm run check`, `npm run lint`, `npm run test`, `npm run build`, `npm run test:e2e`, `ael check --strict --depth`. Verify 320×568, 390×844, 768×1024, 1024×768, 1440×900, both themes, 200% zoom, keyboard/focus, reduced motion, synthetic fixtures; see Reader `DESIGN.md` accessibility section.
 
-## Session contributions to merge
+## Maintenance notes
 
-Confirm tokens/palette conventions, navigation patterns, offline download/sync rules, reader tone semantics, any new screens/decisions since last commit. Implement PWA/screen work with `references/stacks/sveltekit.md` + Impeccable context.
+Profile maintained from the Reader repository (current commit `9cc40d5`; local-only Katachi repo). Recheck tokens, navigation, offline/PWA rules and accessibility when Reader UI changes; implement PWA/screen work with `references/stacks/sveltekit.md` + Impeccable context. Reader production deployment/Pocket ID/library state is recorded in the Reader/Homelab runbooks, not in this skill.
