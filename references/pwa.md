@@ -1,12 +1,12 @@
 # PWA architecture and rules
 
-Katachi treats PWA as a safety-critical layer: cache only public shell assets; never leak private data into Cache Storage. App profiles define the PWA tier and identity; stack recipes give implementation notes.
+Katachi treats PWA as a safety-critical layer: cache only public shell assets; never leak private data into Cache Storage. App profiles define the PWA tier and identity; stack recipes give implementation notes. Use with `platforms.md` (iOS/Android install differences), `browsers.md` (Safari/Chrome support), `security.md` (service-worker/CSP/cache security) and `testing.md`. Run the checker as `node "$SKILL_DIR/scripts/check-pwa.mjs" ...` from the Katachi installed directory (or from this checkout).
 
 ## Tiers
 
 | Tier | Apps | Contract |
 | --- | --- | --- |
-| **Full offline (Tier 2)** | Reader, Buzz | Installable shell + versioned shell cache + explicit owner-scoped offline downloads and offline reading/playback; queued progress/annotation writes sync idempotently when online; logout purges offline stores. |
+| **Full offline (Tier 2)** | Reader, Buzz | Installable shell + versioned shell cache + explicit owner-scoped offline downloads and offline reading/playback; queued progress/annotation writes sync idempotently when online; logout clears offline stores by default (profile-documented account-scoped retention exception: Buzz downloads/offline audio invisible to other accounts and removable in Settings). |
 | **Shell offline (Tier 1)** | Speak/STT, Orva, Cairn; Lab/Ask Lab only if a UI is built | Installable shell + manifest/icons + shell precache + offline fallback page + clear offline states. No application/private data caching; all API/data requests network-only. Optional explicit draft save only if app requires it. |
 
 Partial manifests are not a completed tier: firstfinger has only a basic manifest/icons and no service worker/offline page; its Tier-1 shell remains a separately owner-approved target.
@@ -62,7 +62,7 @@ Do not downgrade Tier 2 when touching Reader/Buzz; do not introduce document/dat
 
 ## Static gate and browser validation
 
-Run `node scripts/check-pwa.mjs --root <app> --tier <full|shell>` and follow `references/verification.md`:
+Run `node "$SKILL_DIR/scripts/check-pwa.mjs" --root <app> --tier <full|shell>` and follow `references/verification.md`:
 
 - Manifest JSON valid, required icons exist (if icons path checked), scope/start correct.
 - Service worker exists, no `/api/`/private cache patterns, cleanup present, update-safe registration.

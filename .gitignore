@@ -4,3 +4,5 @@ evals/results/
 evals/workspaces/
 tests/.tmp/
 *.log
+.katachi-install.json
+*.bak-*

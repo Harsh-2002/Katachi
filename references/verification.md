@@ -1,14 +1,14 @@
 # Verification contract
 
-The rendered result is the evidence. Tests, types and lint are necessary gates but not proof that a UI works or fits.
+The rendered result is the evidence. Tests, types and lint are necessary gates but not proof that a UI works or fits. Use with `references/testing.md` (runnable layers/matrix/evidence hygiene), `accessibility.md`, `platforms.md`, `browsers.md`, `performance.md`, `security.md` and `pwa.md`. Skill scripts live under `$SKILL_DIR/scripts/` (resolve the installed skill directory, or run from this checkout); app commands run in the target repo.
 
-## Batched workflow (owner preference)
+## Batched workflow (default)
 
 1. Build the complete slice first.
 2. Inspect desktop + mobile together and both themes in one batched QA pass; fix all findings in one batch.
 3. Allow at most one confirmation pass, then stop polishing and report.
 
-Screenshots must use synthetic fixtures; never real household data, documents, files, credentials or tokens. Use Playwright CLI for browser checks. Close test browser sessions and remove temporary artifacts when done.
+Screenshots must use synthetic fixtures; never real household data, documents, files, credentials or tokens. Use the target repo's browser harness (Playwright/Playwright CLI/Puppeteer/Cypress/WebDriver or existing tests); no particular MCP is required. Close test browser sessions and remove temporary artifacts when done.
 
 ## Viewport and theme matrix
 
@@ -25,12 +25,13 @@ For every changed screen/state check:
 
 - No horizontal document overflow at 320px; wide tables/code scroll inside own container.
 - Safe-area padding and `dvh`/`svh` behavior; mobile bottom navigation/sheet not covered.
-- Touch targets ≥44px on coarse pointers; hover effects only on fine pointers.
+- Touch targets ≥44px effective hit area on coarse pointers (WCAG 2.2 2.5.8 AA minimum 24×24 CSS px with spacing/exceptions; WCAG 2.5.5 AAA/Apple 44pt; Material/Android 48dp per `platforms.md`); hover effects only on fine pointers.
 - Keyboard order logical, visible focus ring, dialogs trap/restore focus, Escape closes, skip link if shell complex.
-- Text/placeholder/status contrast meets app floor (AA; AAA target where app requires); status not color-only.
+- Text/placeholder/status contrast meets app floor (WCAG 2.2 AA: 4.5:1 text, 3:1 large/non-text; AAA target where app requires); status not color-only.
 - Reduced motion disables/shortens transitions and smooth scrolling.
 - Loading preserves layout (no CLS), skeletons match loaded geometry, refresh keeps content visible, errors are inline and recoverable.
 - Icons labelled (icon-only has accessible name); one `main`; headings semantic; forms labels/errors linked.
+- Screen-reader-likely structure and platform/browser behavior checked per `accessibility.md`/`platforms.md`/`browsers.md`; report emulation vs physical device honestly.
 
 ## PWA checks
 

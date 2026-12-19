@@ -37,7 +37,7 @@ Reviewed with the Lab session on 2026-12-20 (`contributions/lab.md`). The Lab pr
 | **Immich UI / other provider UIs** | Upstream app UI; Homelab handles deploy/upgrade. | **Excluded** unless a new owned app is explicitly commissioned. |
 | Architecture SVGs/Excalidraw diagrams | Documentation assets in Homelab. | Documentation, not app UI. |
 
-- **No Lab design identity exists.** Do not derive tokens from Speak, Homepage, Home Assistant, Orva, Cairn or Reader. Do not cite `Homelab/PRODUCT.md` or `.impeccable/surfaces/*` as Lab identity — they are AC-dashboard/architecture scoped.
+- **No Lab design identity exists.** Do not derive tokens from Speak, Homepage, Home Assistant, Orva, Cairn or Reader. Do not cite `Homelab/PRODUCT.md` or archived design surface briefs as Lab identity — they are AC-dashboard/architecture scoped.
 - **Single-repo boundary:** Ask Lab backend lives in Speak while deployment/Caddy/runbook and Homepage/HA config live in Homelab. Split cross-repo work explicitly: a Speak task owns backend/frontend; a Homelab task owns config/deploy/runbook; do not casually edit both from one app task. Future standalone UI gets its own repo.
 
 ## Ask Lab product truth (backend, current)

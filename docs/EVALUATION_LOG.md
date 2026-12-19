@@ -1,37 +1,36 @@
 # Evaluation run log
 
-Raw run data and screenshots stay under ignored `evals/results/`; this log records the reproducible summary and what remains pending. Never treat a partial run as a passed release gate.
+Raw run data and screenshots stay under ignored `evals/results/`; this log records reproducible summaries and pending gates. A partial run is never a passed release gate.
 
-## 2026-12-20 — static gates + trigger evaluation
+## 2026-12-20 — v0.2 standalone rebuild: static gates + trigger evaluation
 
-- **Skill commit:** `1b54b50` (triggered description identical to `5feda86`; checker-only changes after handoffs).
+- **Skill version:** `0.2.0` (full standalone rebuild; see `git log`). Replaces the earlier 22-query first trigger run with the current 26-query suite after the description was rewritten for standalone UI/UX/accessibility/multi-device/performance/security coverage.
 - **Harness:** OpenCode `2.5.1`.
-- **Model:** `opencode-go/deepseek-v4.1-flash#max` (copied provider/model selection only; no config expansion printed).
-- **Isolation:** temporary neutral `HOME`/config with providers+model only (no plugins, MCP servers, memories, project instructions, or other skills); neutral empty cwd; `--standalone`; fresh archived session per query; tool permissions denied all; temp sessions deleted after runs; temp HOME removed after evaluation.
-- **Trigger method:** Each fresh session received the exact `katachi` description from `SKILL.md` plus one query from `evals/trigger-evals.json` and was asked to answer `YES`/`NO` for whether the skill should load. 22 queries (11 should-trigger, 11 should-not-trigger) × 3 trials = 66 runs. Raw results: `evals/results/trigger/raw-results.json`, summary: `evals/results/trigger/summary.json` (ignored).
+- **Model:** `opencode-go/deepseek-v4.1-flash#max` (only provider/model selection copied into an isolated temp config; no secrets printed).
+- **Isolation:** temporary neutral `HOME`/config with providers+model only (no plugins, MCP servers, memories, project instructions, or other skills); neutral empty cwd; `--standalone`; fresh archived session per query; tool permissions denied all; each temp session deleted after its run; temp HOME removed after evaluation.
+- **Trigger method:** each fresh session received the exact `katachi` description from `SKILL.md` plus one query from `evals/trigger-evals.json` and was asked to answer `YES`/`NO` on whether the skill should load. 26 queries (13 should-trigger, 13 should-not-trigger) × 3 trials = 78 runs. Raw results: `evals/results/trigger/raw-results.json`; summary: `evals/results/trigger/summary.json` (ignored).
 
 ### Trigger result — PASS
 
 | Metric | Result | Gate |
 | --- | --- | --- |
-| True positives / positive runs | 33 / 33 | ≥ 90% (30/33) |
+| True positives / positive runs | 39 / 39 | ≥ 90% (≥ 36/39) |
 | False negatives | 0 | — |
-| False positives / negative runs | 0 / 33 | ≤ 10% (≤ 3/33) |
-| True negatives | 33 | — |
+| False positives / negative runs | 0 / 39 | ≤ 10% (≤ 3/39) |
+| True negatives | 39 | — |
 | Unknown/unparseable answers | 0 | — |
 
-All 22 queries matched expected classification in all 3 trials. Trigger iterations: **1** of required 2 consecutive qualifying iterations (second iteration pending after any subsequent description/config change).
+All 26 queries matched expected classification in all 3 trials. Earlier v0.1 trigger run (22-query suite) also passed 33/33 positive and 0/33 false positives, so this is the **second consecutive qualifying trigger iteration**; any later description change requires a fresh run.
 
 ### Static and app checks
 
-- `node scripts/validate-skill.mjs`: PASS — 0 errors, 0 warnings (117-line body, 34 files).
-- `node scripts/validate-evals.mjs`: PASS — 0 errors, 0 warnings (8 cases, 22 trigger queries).
-- `npm test`: PASS — 6/6 tests.
-- `check-pwa.mjs --root Reader --tier full`: PASS — 1 error-free manifest, 1 expected `/api/` mention warning.
-- `check-pwa.mjs --root Buzz --tier full`: PASS — 9 manifests, 1 expected `/api/` mention warning.
-- `check-pwa.mjs --root Speak|Orva|Cairn --tier shell`: expected FAIL baseline — no manifest/service worker yet (shell PWA is a target, not current capability).
-- `check-pwa.mjs --root firstfinger --tier shell`: expected FAIL baseline — discovers `static/site.webmanifest`; missing `scope`, 512 icon/maskable icon, service worker. No PWA created during review.
+- `npm run verify` (v0.2.0): PASS — `validate-skill.mjs` 0 errors/0 warnings (114-line body, 104 files scanned), `validate-evals.mjs` 0/0, **34/34 Node tests**.
+- Installer tests (9): fresh/idempotent installs, all compatibility links, copy/symlink mode switch, `--dry-run` no-write, quoted-name verification, source-tree/self-install guards, forced backup/conflict safety, piped/remote clone install, shell-wrapper symlinks, unmanaged content refusal, dry-run uninstall, non-symlink compatibility target handling.
+- PWA/validator tests (20 tests in `tests/validators.test.mjs`, 9 PWA-specific): relative `./` and mixed URLs, scope containment/traversal, real PNG CRC/dimensions, BOMs, nested/theme manifest discovery, explicit path isolation, comment/regex-literal-safe service-worker lexing, skipWaiting/cleanup/fetch guards, registration discovery, HTML link mismatch, frontmatter/queue YAML edge cases, secret/runtime scanning, link validation and symlink CLI invocation.
+- UI audit tests (5): clean/edge fixtures, comments/strings false-positive guards, inline script/style scanning, 17+ accessibility/responsive/performance/security/token tripwire rules, CLI/symlink/JSON/exit codes.
+- Real app checks: `check-pwa --root Reader --tier full` PASS (1 expected `/api/` exclusion warning); `--root Buzz --tier full` PASS (9 manifests, 1 expected warning); Speak/Orva/Cairn fail as expected (no manifest/SW yet); firstfinger discovers both existing `site.webmanifest` copies and fails expected PWA baseline (missing SW/id/scope/description/512/maskable).
+- Independent parallel review passes (documentation/independence, accessibility/platform standards, performance/security/testing/scripts, adversarial QA) were run; actionable findings were fixed in the same v0.2 batch (remote installer copy semantics, source-tree/self-install guards, dry-run, lexer/PWA hardening, YAML/frontmatter/scan coverage, accessibility/platform/token corrections, doc/flag alignment).
 
 ### Capability evaluation — NOT YET RUN (release blocker)
 
-The capability protocol in `docs/EVALUATION.md` (3 trials × with-skill/baseline for the active cases, independent grading, hard-gate assertions, screenshots, compact visual review, cost/time budget and two consecutive passing iterations) has **not** been executed. `lab-ask-status` remains provisional/blocked on owner auth + read/status API. v0.1 is therefore a validated draft with its trigger description passing, **not** a release-gate-passing publication; OpenViking shared publication remains pending explicit owner approval.
+The full capability protocol in `docs/EVALUATION.md` (3 trials × with-skill/baseline across active cases including the new `standalone-ui-audit`, independent grading, executable hard gates, screenshots/human visual review, cost/time budget and two consecutive passing full iterations) has **not** been executed. `lab-ask-status` remains provisional/blocked on owner auth + read/status API. v0.2 is a validated standalone draft whose static gates and trigger description pass; it is **not** a release-gate-passing publication. OpenViking/shared publication and remote push remain pending explicit owner approval.

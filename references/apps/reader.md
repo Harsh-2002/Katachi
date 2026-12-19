@@ -47,4 +47,4 @@ Quiet single-owner reading library: **Operate** chrome with a **Read** surface. 
 
 ## Maintenance notes
 
-Profile maintained from the Reader repository (current commit `9cc40d5`; local-only Katachi repo). Recheck tokens, navigation, offline/PWA rules and accessibility when Reader UI changes; implement PWA/screen work with `references/stacks/sveltekit.md` + Impeccable context. Reader production deployment/Pocket ID/library state is recorded in the Reader/Homelab runbooks, not in this skill.
+Profile maintained from the Reader repository (current commit `9cc40d5`; local-only Katachi repo). Recheck tokens, navigation, offline/PWA rules and accessibility when Reader UI changes; implement PWA/screen work with `references/stacks/sveltekit.md` and the Katachi design/UX/verification workflow. Reader production deployment/Pocket ID/library state is recorded in the Reader/Homelab runbooks, not in this skill.

@@ -1,6 +1,6 @@
 # Screen and state recipes
 
-Use the app profile for exact styling; these are the behavioral/structural expectations for all screens.
+Use with `craft.md` (design thesis/craft floor), `ux.md` (flows/IA/copy), `accessibility.md`, `platforms.md` and `browsers.md`. Use the app profile for exact styling; these are the behavioral/structural expectations for all screens.
 
 ## Screen modes
 
@@ -13,7 +13,7 @@ Use the app profile for exact styling; these are the behavioral/structural expec
 - Desktop: persistent sidebar/rail on wide screens with clear active marker; content uses a sensible max frame, not stretched edge-to-edge uncontrolled.
 - Tablet: header or rail appropriate to app; no confusing duplicate navigation.
 - Mobile: bottom tab bar (3–5 items) or top header + sheet; `env(safe-area-inset-bottom/top)` padding; body scroll vs fixed chrome managed deliberately with `dvh`/grid; no hidden horizontal overflow.
-- Active destination shares one clear language (accent tint / pill / marker) from tokens; keyboard focus visible. Provide skip-to-content where chrome is substantial.
+- Active destination shares one clear language (accent tint / pill / marker) from tokens and `aria-current="page"`; keyboard focus visible and never wholly hidden under sticky chrome. Provide skip-to-content where chrome is substantial.
 - Preserve loaded content and scroll position during data refresh; avoid layout shifts when async controls resolve.
 
 ## Auth and setup
@@ -38,7 +38,7 @@ Use the app profile for exact styling; these are the behavioral/structural expec
 - Per-page-type chrome contracts (e.g. posts omit mobile bar while non-post/search/404 include it) belong in static checks/CI as well as visual QA.
 - Sticky/floating bars use one directional scroll predicate with thresholds, focus-visible guards inside the bar, tuck-while-typing in inputs, and reduced-motion off switch; verify 320px fit and keyboard simultaneously.
 - Reading/editor surfaces: readable measure, page/scroll cues, progress saved durably, explicit font/theme controls where app supports; text selection and annotations accessible by keyboard/touch.
-- Media/player: persistent reservations for artwork/player controls (`px`-measured fixed chrome) to prevent reflow; playback controls accessible, queue/now-playing reachable; no update reload mid-playback/download/party.
+- Media/player: reserve intrinsic/aspect-ratio geometry for artwork/media so playback doesn't reflow; text-bearing control bars should use `min-height`/wrap or grow rather than fixed px boxes so 200% zoom, large text and long localization labels aren't clipped. Playback controls accessible, queue/now-playing reachable; no update reload mid-playback/download/party.
 - Recorder/voice (Speak): one dominant record action, unmistakable recording/transcribing/error states, offline message says transcription requires connection, transcript copy/save/retry inline; large touch targets and safe areas.
 - Ask Lab / async assistant surfaces: make request state legible (accepted/pending/approval-needed/result/unreachable/expired/failed) without pretending background push is instant or inventing progress percentages; the full reply may live in the Assistant chat while push is truncated plain text; result rendering sanitized, retry uses same request id; offline state says a connection is needed unless a new offline queue design exists.
 - Provider-native surfaces (Home Assistant, Immich): preserve native cards/theme/configuration; Katachi token/layout rules do not restyle them.
@@ -53,19 +53,20 @@ Use the app profile for exact styling; these are the behavioral/structural expec
 
 ## Forms and dialogs
 
-- Forms: labels above fields, constraints shown before error, inline errors after blur/submit, focus first invalid field; preserve values on failure; disable submit with progress text rather than silent.
+- Forms: labels above fields, constraints shown before error, inline errors after blur/submit, focus first invalid field; preserve values on failure; keep focus stable while busy — prefer `aria-disabled="true"` + JS guard + inline status/`aria-busy`; if using native `disabled`, move focus intentionally to announced status and restore/recover on failure. Preserve prior entries in multi-step flows and keep help locations consistent.
+- Mobile form keyboards: choose `inputmode`/`type`/`enterkeyhint`/`autocapitalize`/`autocomplete` appropriately (`one-time-code` for OTP; avoid `type=number` for codes/IDs/phone; allow paste/password managers/passkeys).
 - Form field font-size minimums must be real computed pixels (mostly 16px on coarse pointers to avoid iOS focus zoom), not nominal rem under a scaled root (e.g. Orva's 95% root makes `text-base` 15.2px; style.css pins 16px on coarse pointers).
-- Custom menus/selects: keyboard operable, fit viewport, single-line legible items. Prefer custom accessible controls/forms; native `<select>` allowed only where the app profile documents a tested styled platform-picker exception (e.g. Buzz `.select-pill`), never unstyled. Use one picker model app-wide; don't mix native selects with custom popover/drawer pickers.
-- Dialogs: native `<dialog>` or focus-managed implementation per stack/profile; explicit label/description; focus trap/restore; Escape/close; destructive confirm names the target; on mobile use full-screen sheet/bottom sheet with safe-area padding; avoid modal-first for simple inline tasks. Legacy `window.confirm` only as an app-profile exception; inline confirmation preferred for account unlink actions.
+- Custom menus/selects: native HTML `<select>` with a real label is the accessible/mobile default; use it unless there is a product requirement for a custom control. Custom combobox/listbox/popover controls need the full WAI-ARIA APG pattern, keyboard/typeahead/focus management, and screen-reader + mobile verification (APG is informative, not a UI kit; don't apply `menu` roles to site navigation). Avoid native `<select>` only where the profile documents a tested styled platform-picker exception (e.g. Buzz `.select-pill`); never mix competing custom picker models casually, and prefer platform-native pickers on mobile.
+- Dialogs: native `<dialog>` or focus-managed implementation per stack/profile; explicit label/description; focus trap/restore; Escape/close; destructive confirm names the target; on mobile use full-screen sheet/bottom sheet with safe-area padding; avoid modal-first for simple inline tasks. Busy confirmations may ignore accidental backdrop clicks but must keep an explicit Escape/cancel path or bounded timeout/error exit and explain “still in progress” — no unbounded keyboard trap. Legacy `window.confirm` only as an app-profile exception; inline confirmation preferred for account unlink actions.
 - Popovers direction-aware (don't jump off-screen); close on outside/Escape; restore focus.
 
 ## Tables, consoles and data
 
 - Neutral hairline structure; data numbers/counts/IDs in mono + tabular numerals; status via badge token variants with text.
-- Desktop table ↔ mobile card parity: every action/metadata available on mobile; wide tables scroll inside their own container, never page sideways. When a shared table stacks cells into cards below a breakpoint (Cairn `DataTable`), every metadata cell must carry the mobile label contract (`data-label`); title/actions stay unlabeled. Verify unknown/missing labels at 320–390px.
+- Desktop table ↔ mobile card parity: every action/metadata available on mobile; wide tables scroll inside their own container, never page sideways. When stacking cells into cards below a breakpoint (e.g. Cairn `DataTable`), labels must exist in the DOM (visible/visually hidden spans or accessible names) — CSS `content: attr(data-label)` is a visual cue, not a guaranteed accessible name; test VoiceOver/TalkBack and desktop NVDA. Prefer keeping the real table scrollable if stacking weakens semantics.
 - Skeleton rows match columns/cards; empty state teaches the next action; errors keep existing rows visible and place alert above.
 - Destructive/irreversible operations (delete bucket/key/function, rotate credential) explain effect, require explicit confirmation and show result; avoid “hero metric” template tiles.
-- Long values truncate with accessible full value (title/copy/detail), never silently lose data.
+- Long values truncate with a visible/focusable full-value path (copy/detail/expand with accessible name); `title` is optional supplementary hover text only and is not a reliable sole path for keyboard/touch/screen-reader users.
 
 ## PWA and offline surfaces
 

@@ -1,13 +1,44 @@
 {
   "name": "katachi",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Private house UI and PWA design skill for l3b apps",
+  "description": "Standalone UI/UX design, accessibility, multi-device, performance, security, PWA and UI-verification skill",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "katachi-install": "scripts/install.mjs"
+  },
   "scripts": {
     "validate": "node scripts/validate-skill.mjs",
     "validate:evals": "node scripts/validate-evals.mjs",
     "check:pwa": "node scripts/check-pwa.mjs",
-    "test": "node --test tests/"
-  }
+    "audit:ui": "node scripts/audit-ui.mjs",
+    "install:skill": "node scripts/install.mjs",
+    "test": "node --test tests/",
+    "verify": "node scripts/validate-skill.mjs && node scripts/validate-evals.mjs && npm test"
+  },
+  "files": [
+    "SKILL.md",
+    "README.md",
+    "install.sh",
+    "references",
+    "assets",
+    "scripts",
+    "tests",
+    "evals",
+    "docs"
+  ],
+  "keywords": [
+    "agent-skills",
+    "ui",
+    "ux",
+    "design-system",
+    "accessibility",
+    "wcag",
+    "pwa",
+    "performance",
+    "security"
+  ]
 }

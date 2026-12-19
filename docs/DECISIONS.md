@@ -4,18 +4,26 @@ Decisions confirmed through session handoffs and owner instructions. App-specifi
 
 ## Scope, ownership and stacks
 
-- Katachi composes with the installed Impeccable skill; Impeccable owns per-surface art direction/craft-floor, Katachi owns house rules, app identity, PWA architecture and evidence.
-- SvelteKit 3 + Svelte 5 + TypeScript is the default for **new** apps only. Existing apps keep their stacks: Reader/Buzz SvelteKit, Speak vanilla Go-embed, Orva Vue/Vite/Tailwind, Cairn React 19/Vite/Tailwind/Radix embedded in Rust, firstfinger Hugo/Pagefind/Cloudflare Pages.
+- **Katachi is a fully standalone skill (owner decision, 2026-12-20).** It does not invoke, bundle or require Impeccable or any other design skill/engine at runtime. Katachi owns its design workflow, craft floor, audit/critique rubric, UX/accessibility/platform/browser/performance/security/PWA/testing references, scripts and installer. Impeccable was consulted only as inspiration (Apache-2.0, Paul Bakaus); no external engine/binary is a dependency.
+- SvelteKit 3 + Svelte 5 + TypeScript is the default for **new** web apps only; other stacks are supported via recipes/generic rules and user preference. Existing apps keep their stacks: Reader/Buzz SvelteKit, Speak vanilla Go-embed, Orva Vue/Vite/Tailwind, Cairn React 19/Vite/Tailwind/Radix embedded in Rust, firstfinger Hugo/Pagefind/Cloudflare Pages.
 - Cross-repo work requires an explicit boundary; app sessions don't edit other repos or Homelab from a UI task.
 - Provider-native UIs (Home Assistant, Immich) are not reskinned; configuration/deploy tasks stay with provider tooling. A Homelab portal replacement is a future idea only.
-- Ask Lab UI/PWA is a future owned surface in Speak/new repo TBD; it is blocked on owner authentication plus a read/status API (only the POST relay exists today). Its v0.1 eval case is provisional; do not build UI from internal relay queues.
-- Katachi stays local at `/home/dev/Katachi` with no remote/push. App production pushes/deploys require explicit owner approval (firstfinger `main` push triggers Cloudflare Pages; Reader production deployment was already completed separately). OpenViking shared publication needs explicit owner approval after validation.
+- Ask Lab UI/PWA is a future owned surface in Speak/new repo TBD; it is blocked on owner authentication plus a read/status API (only the POST relay exists today). Its eval case is provisional; do not build UI from internal relay queues.
+- Katachi stays local with no remote/push unless the owner explicitly configures one. App production pushes/deploys require explicit owner approval (firstfinger `main` push triggers Cloudflare Pages; Reader production deployment was already completed separately). OpenViking/shared publication needs explicit owner approval after validation.
+
+## Installation, independence and tooling (v0.2)
+
+- Canonical install path is `<scope>/.agents/skills/katachi` (user `~/.agents/skills/katachi`, project `.agents/skills/katachi`), read by OpenCode, Codex CLI, Cursor, Copilot, Gemini and Agent Skills-compatible tools. Claude Code requires `~/.claude/skills/katachi`, installed as a symlink to the canonical path. Optional compatibility symlinks: `.cursor/skills`, `.gemini/skills`, `.copilot/skills` (user) / `.github/skills` (project for Copilot).
+- `install.sh` → `scripts/install.mjs` is the one-line installer (`--all`, `--agent`, `--scope`, `--copy`, `--symlink`, `--dest`, `--dry-run`, `--check`, `--uninstall`, `--force` with timestamped backup). Copy mode excludes `.git`, `evals/results`, `evals/workspaces`, node_modules and temp artifacts and writes a managed marker `.katachi-install.json`; symlink mode leaves the repo untouched.
+- All CLI scripts resolve real paths so invocation through installed symlinks is not a silent no-op; CLIs use strict argument parsing (missing/unknown option exit 2) and support `--json`/`--help` where appropriate.
+- Static UI auditing is an explicit tripwire (`scripts/audit-ui.mjs`) alongside `scripts/check-pwa.mjs`; neither replaces browser/axe/screen-reader/performance/security verification. Reference libraries cover UX, accessibility (WCAG 2.2/ARIA APG), Apple HIG/Android Material 3/macOS/desktop/browser compatibility, Core Web Vitals, OWASP security and test matrices.
+- Observed repo artifacts like `.impeccable/design.json` in existing apps are treated only as stale/optional repo sidecars, not a runtime dependency of Katachi.
 
 ## Tokens, themes and typography
 
-- Live token CSS + rendered behavior + scoped theme tests override stale `DESIGN.md` or `.impeccable/design.json` prose. Known drift is recorded debt, not compliance, and should be reconciled in the same follow-up.
+- Live token CSS + rendered behavior + scoped theme tests override stale `DESIGN.md` or design-sidecar prose. Known drift is recorded debt, not compliance, and should be reconciled in the same follow-up.
   - Orva: live `frontend/src/style.css` + `themeContrast.test.js` override stale `DESIGN.md` §2/§5; fonts are currently loaded from Google Fonts (not bundled) and control borders are below 3:1 — both recorded debt.
-  - Cairn: live `web/src/globals.css` uses a **neutral** `--ring` and live muted/input values, overriding stale “Focus Blue”/muted prose in `docs/design.md` and `.impeccable/design.json`.
+  - Cairn: live `web/src/globals.css` uses a **neutral** `--ring` and live muted/input values, overriding stale “Focus Blue”/muted prose in `docs/design.md` and the stale design sidecar JSON.
 - Both light and dark themes must be complete; explicit theme choice resolves pre-paint where provided. firstfinger is system-only (no toggle) and that is a valid profile contract; a future toggle must add selectors/persistence/pre-paint and CSP review.
 - CSP decides pre-paint implementation: Cairn's `script-src 'self'` forbids inline theme scripts, so any pre-paint theme init must be an external same-origin script; its current post-mount `.dark` application is recorded debt. Profiles with inline pre-paint scripts (Buzz, Orva, firstfinger) require CSP/drift checks.
 - Fonts must be bundled locally; no CDN runtime fonts. Orva's current Google Fonts link is explicitly debt, not an exception to copy.
@@ -27,7 +35,7 @@ Decisions confirmed through session handoffs and owner instructions. App-specifi
 - One picker interaction model per app. Orva uses `FilterSelect` (popover/drawer) only; `responsive.test.js` bans native `<select>` elsewhere. Native `<select>` (Buzz `.select-pill`) and native `<dialog>` are allowed only as profile-documented tested exceptions; never native `alert()`.
 - Legacy `window.confirm` is allowed only as a profile-documented exception (Buzz download actions); prefer accessible custom dialogs/inline confirmation.
 - High-gravity destructive actions use the app's confirmation ladder (Cairn `ConfirmDialog` → `TypedConfirmDialog` with exact-name gate, target-change reset, busy blocks dismissal, close after completion). Parameterized views key/reset state by route param and capture exact target identity.
-- Cairn's `backdrop-blur` mobile shell header and existing resting shadows (Orva) are profile-specific functional/current exceptions, not a house-wide license for decorative glass/shadow.
+- Cairn's `backdrop-blur` mobile shell header and existing resting shadows (Orva) are profile-specific functional/current exceptions, not a house-wide license for decorative glass/shadow. Buzz's input/select controls currently have no clear focus ring beyond a 1px line border — recorded accessibility debt (WCAG 2.4.7/1.4.11 concern) to fix, not an approved exception to copy.
 
 ## Storage, offline and PWA tiers
 

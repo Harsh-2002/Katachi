@@ -1,6 +1,6 @@
 # Design profile template
 
-Use this to create or update an app `DESIGN.md` and its token file. Keep the YAML frontmatter compatible with Impeccable's design schema (colors/typography/rounded/spacing/components); append app-specific PWA/accessibility/verification notes in Markdown. Keep real values in the app repo; this template is a shape, not a preset.
+Use this to create or update an app `DESIGN.md` and its token file. The YAML frontmatter is Katachi's documented design-token schema (colors, typography, rounded, spacing, components); no external tool is required. Append app-specific platform, accessibility, performance, security, PWA and verification notes in Markdown. Keep real values in the app repo; this template is a shape, not a preset.
 
 ```md
 ---
@@ -77,5 +77,8 @@ Mechanism (data-theme, classes, palettes), storage key, pre-paint script, defaul
 Tier (shell/full), manifest/theme colors/icons, service-worker cache/update/offline rules, offline data ownership/cleanup.
 
 ## Accessibility and verification
-Viewport/theme/zoom matrix, keyboard/focus rules, contrast floors, commands/tests, synthetic fixtures, explicit limits.
+Viewport/theme/zoom matrix, keyboard/focus rules, contrast floors, screen-reader smoke, commands/tests, synthetic fixtures, explicit limits.
+
+## Platforms, performance and security
+Target devices/browsers and breakpoints, safe areas/dynamic viewport/keyboard behavior, performance budgets/loading strategy, security/CSP/sanitization rules, PWA/offline tier if any.
 ```

@@ -10,7 +10,7 @@ node scripts/validate-evals.mjs
 npm test
 ```
 
-- Skill structure: frontmatter allowed keys, name, description triggers, body <500 lines, required references present, links resolve, no secret patterns/absolute machine paths in skill files.
+- Skill structure: frontmatter allowed keys, name, description triggers, body <400 lines, required references present, links resolve, no secret patterns/machine-specific absolute paths in runtime files, standalone independence (no mandatory external design skill).
 - Eval structure: case folders/prompts/graders + trigger set present and well formed.
 - Validator tests: node:test unit tests cover pass/fail paths.
 - App checks when the target is an app: build/typecheck/lint/unit/integration/Playwright suites per stack (see `references/verification.md`).
@@ -27,17 +27,18 @@ Follow the skill-creator case format (already validated by `scripts/validate-eva
 
 Run in disposable isolated workspaces (fresh copy/worktree of the target app at the recorded commit, synthetic fixtures only). Do not run evals against production/household data or live services.
 
-- **Configurations:** `with_skill` (Katachi loaded) vs `baseline` (no Katachi; Impeccable/app context may still exist — that is the realistic counterfactual).
+- **Configurations:** `with_skill` (Katachi loaded) vs `baseline` (no Katachi; a realistic counterfactual with the repo's existing tools/context but no mandatory external design skill).
 - **Trials:** minimum 3 independent runs per configuration/case for a release decision (temperature/settings recorded). Never select the best run; report mean/median and spread.
 - **Model:** pin provider/model/variant and harness version in the run manifest; do not mix models inside one comparison.
 - **Prompt set:** each app has a realistic task; include a greenfield new-app task and at least one negative-trigger task. Hold out some cases/prompts that were not used while writing profiles to detect overfit.
 - **Metrics:** per-grader pass/fail, case pass rate, hard-gate violations, wall-clock time, token usage, tool calls/errors.
 - **Grading:** prefer executable checks (Playwright assertions, build/tests, static checks) where possible. For visual/UX statements, use an independent grader prompt/model that sees the diff/rendered output (not the author's reasoning), plus screenshots for human review. Do not let the implementing agent self-grade its own taste claims.
 
-### Suggested case suite (v0.1 seed)
+### Capability case suite (v0.2)
 
 | Case | Tests |
 | --- | --- |
+| `standalone-ui-audit` | Read-only audit: WCAG 2.2/ARIA/keyboard/focus/zoom, Apple/Android/desktop/Safari-Chromium, CWV/performance, XSS/CSP/security, P0–P3 evidence and limits |
 | `new-svelte-pwa-status` | Svelte-first choice for a new app, token/theme bootstrap, accessible action, PWA shell safety |
 | `reader-offline-sync-state` | Reader profile, reader tone tokens, inline offline sync state, PWA data/sync boundaries |
 | `buzz-queue-sheet` | Buzz palette/profile, player/shell consistency, accessible sheet on mobile |
@@ -49,9 +50,9 @@ Run in disposable isolated workspaces (fresh copy/worktree of the target app at 
 
 ## Layer 3 — trigger evaluation
 
-`evals/trigger-evals.json` holds 22 balanced queries (11 should-trigger, 11 should-not-trigger). Triggering is tested on a fresh session with only the skill description available (no codebase hints that force the choice).
+`evals/trigger-evals.json` holds 26 balanced queries (13 should-trigger, 13 should-not-trigger). Triggering is tested on a fresh session with only the skill description available (no codebase hints that force the choice).
 
-- Run each query 3 times; positives: 11×3 = 33 runs; negatives: 11×3 = 33 runs.
+- Run each query 3 times; positives: 13×3 = 39 runs; negatives: 13×3 = 39 runs.
 - Record: true positives, false negatives, false positives, true negatives.
 - Use a held-out split when running description optimization (e.g. 60% train/40% test) so tuning doesn't overfit; verify the final description on the held-out split.
 - A description change must not be accepted on a single run; compare before/after trigger rates over all trials.
@@ -87,8 +88,8 @@ A release candidate is accepted only when **all** are true:
 - Human visual review accepts both desktop and mobile, light and dark for each eval output (or residual issues are documented and explicitly accepted by owner).
 
 ### Triggering
-- Positive triggers: ≥ **90%** across 33 runs (30/33) for should-trigger queries.
-- Negative false triggers: ≤ **10%** across 33 runs (≤3/33) for should-not-trigger queries.
+- Positive triggers: ≥ **90%** across 39 runs (≥36/39) for should-trigger queries.
+- Negative false triggers: ≤ **10%** across 39 runs (≤3/39) for should-not-trigger queries.
 - No single query fails all 3 runs in a way that indicates a systematic description gap (fix description rather than accepting).
 
 ### Cost/time budget

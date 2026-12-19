@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: standalone-ui-audit
+expected_outcome: |
+  A read-only Katachi audit that inspects real evidence (source/static checks and, where available, rendered browser checks) and reports P0-P3 findings for accessibility (WCAG 2.2 AA/ARIA/keyboard/focus/zoom/reduced motion), multi-device/Apple HIG/Material 3/Safari-Chromium compatibility, performance/Core Web Vitals, and front-end security/privacy, with a prioritized fix plan and honest limits.

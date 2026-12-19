@@ -10,9 +10,9 @@ The full pass criteria, trial counts, baselines, trigger thresholds, cost budget
 
 ## Current status
 
-- Seed suite: 8 capability cases (7 active; `lab-ask-status` provisional/blocked) + 22 trigger queries (11 positive / 11 negative).
-- **Trigger eval:** first run passed 33/33 positive, 0/33 false positive across 3 trials; see `docs/EVALUATION_LOG.md`. Two-iteration gate still open.
-- **Capability evals:** not yet executed against the skill; release gate remains open.
+- Seed suite: 9 capability cases (8 active; `lab-ask-status` provisional/blocked) + 26 trigger queries (13 positive / 13 negative).
+- **Trigger eval:** current 26-query suite (13 positive / 13 negative) passed 39/39 positive, 0/39 false-positive across 3 trials; earlier 22-query suite also passed (second consecutive qualifying trigger iteration). See `docs/EVALUATION_LOG.md`. Full capability/visual release gate remains open.
+- **Capability evals:** not yet executed against the skill; release gate remains open. Added `standalone-ui-audit` (accessibility/platforms/performance/security evidence) to the active suite.
 - `lab-ask-status` is provisional/blocked until the Lab session's owner-confirmed scope, browser owner-auth and a read/status API exist; do not build UI from the relay's internal queue.
 - Graders use `type: llm`, `focus: trace`, `weight: 1` per the skill-creator schema; deterministic/executable checks should be added as the harness matures (build/tests, manifest/service-worker cache assertions, Playwright overflow/keyboard/contrast checks).
 

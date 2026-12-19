@@ -1,5 +1,7 @@
 # Session handoffs and merge protocol
 
+> Historical record of the original cross-session profile reviews. Katachi is now a standalone skill (see `docs/DECISIONS.md`); this file is documentation, not a runtime dependency.
+
 ## Status
 
 - Foundation repo created and validated locally.

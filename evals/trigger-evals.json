@@ -20,5 +20,9 @@
   {"query": "update the deployment runbook with the new container digest", "should_trigger": false},
   {"query": "research Pocket ID OIDC discovery and token endpoint behaviour", "should_trigger": false},
   {"query": "fix the firstfinger mobile article overflow and make the search page focus behave properly", "should_trigger": true},
-  {"query": "write a new firstfinger post about why WireGuard replaced Tailscale", "should_trigger": false}
+  {"query": "audit my checkout screen for VoiceOver labels, Safari keyboard focus, Core Web Vitals and CSP problems", "should_trigger": true},
+  {"query": "design a tablet layout for my Android notes app following Material 3 and make it accessible", "should_trigger": true},
+  {"query": "write a new firstfinger post about why WireGuard replaced Tailscale", "should_trigger": false},
+  {"query": "tune the PostgreSQL query plan for the backup jobs table", "should_trigger": false},
+  {"query": "write a bash script to rotate nginx access logs", "should_trigger": false}
 ]

@@ -1,120 +1,117 @@
 ---
 name: katachi
-description: "House UI and PWA design system for l3b apps and new projects. Use whenever building, redesigning, styling, or reviewing a screen, component, shell, theme, responsive layout, form, dialog, table, empty/loading/error/offline state, or PWA behavior in Reader, Buzz, Speak/STT, Ask Lab, Orva, Cairn, the firstfinger blog, or any new app that should feel native to the same operator. Covers framework choice (Svelte-first for new work), tokens and light/dark themes, navigation, mobile sheets, accessibility, PWA manifests and service workers, offline/update safety, and desktop/mobile verification. Use even when the user only says 'make this screen look right'. Do not use for backend-only work, API contracts, database migrations, or prose writing."
+description: "Standalone UI/UX design, accessibility, multi-device, performance, security, PWA and UI-verification skill for building, auditing, fixing and testing apps and sites. Use whenever creating a new app or screen from an idea, redesigning or polishing UI, improving UX or copy, auditing UI quality, fixing accessibility/keyboard/contrast/responsive issues, designing for iPhone/iPad/Android/Mac/desktop browsers including Safari/WebKit and Chrome, implementing an installable PWA/offline shell, or measuring/checking performance and front-end security. Covers design systems/tokens, light and dark themes, responsive shells, Apple HIG and Material 3 conventions, WCAG 2.2/ARIA patterns, browser compatibility, Core Web Vitals, CSP/XSS/session safety, testing scripts and evidence. Works independently with any coding agent; do not use for backend-only work such as API contracts, database migrations, queues or prose writing."
 ---
 
 # Katachi
 
-Katachi (`形`, form/shape) is the owner's private house design and PWA system. It makes UI decisions consistent across projects while preserving each app's own identity. It is not a generic component library and not a replacement for the `impeccable` skill — **compose with it**.
+Katachi (`形` — form, shape, appearance) is a **fully independent** house UI/UX/design/PWA/quality skill. It owns its complete workflow, design floor, references, audit tools and tests; it does **not** invoke, bundle or require Impeccable or another design skill. Use it for any project, with any agent (OpenCode, Codex, Claude Code, Cursor, Copilot, Gemini, or Agent Skills-compatible tools).
 
-## Read first
+## If the user gives you an idea
 
-1. Resolve the target app from the current repository. Load its profile from `references/apps/`.
-2. Load `references/house-rules.md`, then the relevant stack recipe in `references/stacks/`.
-3. Load the `impeccable` skill and follow its `context` + craft workflow for the target surface before editing UI. Impeccable owns per-surface art direction and craft-floor; Katachi owns house rules, app identity, PWA architecture, and completion evidence.
-4. When the task touches install, offline behavior, service workers, caching, or updates, load `references/pwa.md`.
-5. Before claiming completion, follow `references/verification.md` and run the scripts below.
+1. Read the target repo context: `PRODUCT.md`/README, `DESIGN.md`, token CSS/theme files, routes/components, platform and stack. If an app profile matches (table below), read it; otherwise use `references/starter-profile.md`.
+2. Load `references/house-rules.md` and `references/craft.md` (design thesis + craft floor + audit rubric). Load `references/accessibility.md` for every UI task; `references/ux.md` for flows/copy; `references/platforms.md` and `references/browsers.md` for multi-device/Apple/Android/desktop/Safari-Chrome concerns; `references/performance.md`/`references/security.md` when relevant; `references/pwa.md` for install/offline/service-worker; stack recipe in `references/stacks/`; `references/testing.md` + `references/verification.md` before claiming done.
+3. Define a 3–6 line design thesis and create/update `PRODUCT.md`/`DESIGN.md`/tokens before components if the project has no visual system. Use `assets/design-profile.template.md`.
+4. Build the responsive shell first, then the task surface and states, then PWA/offline behavior per tier, then verify with real rendered evidence.
+5. Don't stop for non-blocking decisions: make reasonable in-scope choices and record them. Ask only when missing credentials/owner decisions or a destructive action blocks you.
 
-If the repository has live token CSS, a `DESIGN.md`, and/or a design sidecar, read them alongside the profile. Live tokens, tests and rendered behavior win when docs are stale (e.g. Cairn/Orva design docs disagree with live CSS); preserve the live app, record drift as debt, and reconcile docs in a follow-up rather than implementing stale prose.
+## Context and source-of-truth rules
+
+- **Live tokens, tests and rendered behavior win** over stale docs/sidecars. If `DESIGN.md` disagrees with live CSS or tests, treat docs as debt and reconcile them in the same follow-up; never author new UI from stale prose.
+- A repo with no design system gets a neutral standalone starter identity (`references/starter-profile.md`) or an identity specified by the user; don't paste one app's skin onto another.
+- Existing app repositories keep their framework and identity. Never rewrite an app's stack just to match a default.
+- Work only in the target repository unless the request explicitly includes another repo; provider-native UIs (Home Assistant, Immich) keep native styling. Never put secrets, credentials, private bucket URLs, household/personal data or private files in code, fixtures, screenshots or logs—use synthetic fixtures.
+
+## Modes and task routing
+
+| Mode / request | What to do | Key references |
+| --- | --- | --- |
+| **Build new app/screen/site** | Choose/reuse identity, write profile/tokens, build adaptive shell + states, test | `craft.md`, `screens.md`, `starter-profile.md`, `platforms.md`, `accessibility.md`, stack recipe |
+| **Fix/refine existing UI** | Read context + rendered evidence, change at token/component/shell level, batch verification | `house-rules.md`, `craft.md`, `testing.md`, app profile |
+| **Audit/review** | Read-only unless asked to fix; inspect rendered evidence/source; report P0–P3 severity + scores + fix plan | `craft.md` (§4), `accessibility.md`, `platforms.md`, `browsers.md`, `performance.md`, `security.md`, `testing.md` |
+| **Test/verify** | Run skill checks + app checks + browser/a11y/perf/security evidence; report limits honestly | `testing.md`, `verification.md`, scripts below |
+| **UX/copy/flow improvement** | Map job/flows, reduce friction, tighten states/errors/permissions/IA/copy, test with tasks | `ux.md`, `screens.md`, `craft.md` |
+| **Accessibility remediation** | WCAG 2.2 AA pass, semantic/keyboard/focus/labels/contrast/motion/screen-reader protocol | `accessibility.md`, `platforms.md` |
+| **Multi-device/platform adaptation** | iPhone/iPad/Android/Mac/desktop adaptive layouts, safe areas, gestures, dynamic type, shortcuts | `platforms.md`, `browsers.md`, `screens.md` |
+| **Performance/security review** | Measure CWV/perf budgets; CSP/XSS/auth/storage/SW/cache checks | `performance.md`, `security.md`, `pwa.md` |
+| **PWA implement/harden** | Tier shell/full, manifest/icons/theme-color, SW cache/update/offline, production-binary check | `pwa.md`, stack recipe, `check-pwa.mjs` |
+| **Design system/profile** | Create/tighten `PRODUCT.md`, `DESIGN.md`, tokens, themes, component/state inventory | `assets/design-profile.template.md`, `starter-profile.md`, `house-rules.md` |
+| **Find/install/verify skill** | Use README one-line installer/check; scripts resolve through symlinks; no external skill dependency | `README.md`, `scripts/install.mjs`, `testing.md` |
 
 ## Operating contract
 
-- Work only in the target app repository. Cross-repo surfaces follow the app profile's ownership split (e.g. Ask Lab backend/frontend in Speak, deployment/Caddy/runbook in Homelab); never edit another app or the Homelab repository from an app task unless the request explicitly includes that repo.
-- Provider-native apps (e.g. Home Assistant dashboards, Immich) are out of scope for reskinning: preserve their native UI/theme/configuration; Katachi only applies to owned interfaces or an explicitly commissioned new app.
-- Tokens only: colors, spacing, radii, shadows, type and motion come from the live token source / `DESIGN.md`, never ad-hoc values in components. Keep design docs and tokens in parity (token/doc drift is a UI bug, not a license to invent values).
-- Never put secrets, credentials, private bucket URLs, household data or personal documents in UI, fixtures, screenshots, or logs. Use synthetic fixtures.
-- Preserve existing identity and product behavior. Refinement keeps scope; redesign replaces the visual world only when asked.
-- Keep the owner's feedback loop bounded: build the complete slice first, then inspect desktop + mobile and both themes in one batched pass, fix findings in one batch, allow at most one confirmation pass, then stop polishing.
-- Do not claim a platform result from emulation. Desktop Chromium/WebKit checks are not physical iPhone/Android acceptance.
-
-## Framework and language choice
-
-Default for **new** apps or standalone UI: **SvelteKit 3 + Svelte 5 + TypeScript strict**, scoped component CSS with shared CSS custom-property tokens, locally bundled fonts. Prefer this unless the user asks otherwise.
-
-| Situation | Use |
-| --- | --- |
-| New app/site/PWA | SvelteKit 3 + Svelte 5; `adapter-node` as a service or `adapter-static` when embedded in Go/Rust; custom token CSS (no Tailwind by default) |
-| Existing SvelteKit app (Reader, Buzz) | Keep app conventions; add token/PWA/house fixes in place |
-| Existing Go + embedded vanilla UI (Speak) | Keep vanilla HTML/CSS/JS + Go embed; add build-time PWA manifest/precache recipe |
-| Existing Vue 3 + Tailwind v4 (Orva) | Keep Vue/Tailwind CSS-first `@theme` tokens and app conventions |
-| Existing React + Tailwind v4 + Radix/shadcn (Cairn) | Keep React/Tailwind/Radix and console component vocabulary |
-| New UI embedded in Go/Rust service | SvelteKit `adapter-static` with base-path fallback, or vanilla if the UI is truly one page; embed hashed assets |
-
-Never rewrite an app's framework just to match a preference. If a new project will be embedded in an existing binary, confirm build/deploy packaging before choosing the adapter.
-
-## Modes
-
-### 1. Build a new screen or app
-
-1. State the product purpose, user, device context and screen mode (`Operate`, `Read`, `Persuade`, or `Experience`; homelab apps are mostly Operate/Read).
-2. Select an app profile or define a new identity: palette pair (light/dark), accent, semantic colors, font families, radii, spacing, motion.
-3. Create or update `DESIGN.md` and a token file before components. Use `assets/design-profile.template.md` and the app's existing pattern.
-4. Build the responsive shell first (desktop, tablet, mobile), then content, then states: default, hover/focus, active, disabled, loading, empty, error, offline/unauth where relevant.
-5. Add the PWA baseline from `references/pwa.md`: manifest, icons, theme-color, installable shell, offline page, service worker that never caches private/API responses unless the profile defines an explicit offline model.
-6. Verify with `references/verification.md`.
-
-### 2. Refine an existing UI
-
-Load the app profile and current `DESIGN.md`/tokens. Run Impeccable `context` for the target route/file. Make the smallest coherent change that satisfies the request and house rules; fix token drift at the token, not in one component. Inspect rendered desktop + mobile + both themes before and after; batch findings once.
-
-### 3. PWA implement or harden
-
-1. Choose a PWA tier in `references/pwa.md` (shell-only or full offline with explicit downloads/sync).
-2. Inspect existing manifest, icons, registration, service worker, update UI and offline routes before changing them.
-3. Apply the stack recipe and run `node scripts/check-pwa.mjs --root <app> --tier <shell|full>`.
-4. Exercise offline, update waiting, and unavailable-network states in a real browser; confirm no private/API response enters Cache Storage and no update reload interrupts active work.
-
-### 4. Audit / review
-
-Review against the app profile, house rules, accessibility, responsive widths and PWA rules. Report concrete findings with file/route and severity; do not silently redesign while auditing. Use `references/verification.md`.
+- **Craft and UX first:** every screen has a clear job, hierarchy, readable typography, bounded feedback and the required states (loading, empty, error, offline, unauth/expired, success, destructive confirm). Fix causes, not symptoms.
+- **Tokens only:** colors, spacing, radii, shadows, type and motion come from the app's live token source/`DESIGN.md`; no ad-hoc component palette values. Complete light and dark themes, designed together.
+- **Accessibility is non-negotiable:** semantic HTML/landmarks, accessible `aria-current` on active destinations, keyboard operation, visible focus/restore, accessible names/labels, effective ≥44px touch targets on coarse pointers (24×24 WCAG 2.2 AA minimum with spacing exceptions; 48dp Material/44pt Apple targets), WCAG 2.2 AA contrast (4.5:1 text, 3:1 large/non-text), reduced motion/transparency, reflow at 320px/200% zoom, screen-reader-friendly states. See `accessibility.md`.
+- **Multi-device by default:** adapt content to compact/medium/expanded classes, respect iOS/Android/macOS/desktop conventions, safe areas/dynamic viewport, pointer vs touch, keyboard shortcuts, dynamic type and software keyboards. Chrome/Chromium, Safari/WebKit and Firefox support follow `platforms.md`/`browsers.md`.
+- **Performance and security are part of UI:** guard Core Web Vitals (font/image/layout/JS/animation budgets), no blocking third-party scripts/fonts, sanitize untrusted HTML/Markdown, safe URL/CSP/header/storage practices, no secrets/private data in browser storage/logs/cache. See `performance.md`/`security.md`.
+- **PWA safety:** cache only public shell/hashed static assets; never cache `/api/*`, auth HTML, document/object streams, private responses or credentials. Installable shell must still degrade honestly offline. See `pwa.md`.
+- **Honest verification:** desktop emulation is not physical iPhone/Android; static scripts are tripwires, not proof of contrast/keyboard/ARIAs/layout. Report commands, routes/viewports/themes/states checked, and limitations.
+- **No external design-skill dependency:** do not tell the user to install or invoke Impeccable/another engine. Katachi's references and scripts stand alone; if a tool like Playwright/axe/Lighthouse is unavailable, use the repo's existing suite and record the gap.
 
 ## Non-negotiable house rules
 
-- No decorative gradients, glassmorphism, marketing hero sections, generic card dashboards, nested cards, gradient text, emoji chrome, or animated flourishes. Profile-documented functional/art-derived gradients (e.g. Buzz cover-tone/progress/masks) are allowed.
-- No ad-hoc hard-coded palette values in components. Every color/spacing/radius change goes through tokens; pre-paint inline mirrors are permitted only with a drift test/CSP check defined by the stack profile.
-- Both light and dark themes must be complete and verified; respect system preference and explicit choice where offered. Resolve theme before first paint where stack/CSP permits; under `script-src 'self'` use an external same-origin pre-paint script, or record post-mount flash as debt; a system-only theme is valid when profile-documented.
-- Every interactive control is keyboard reachable, has visible focus, a real label (or `aria-label` for icon-only), and an effective ≥44px touch hit area on coarse pointers (boxes may be visually compact with bounded tested hit areas per profile).
-- Dialogs/sheets/menus/popovers have accessible labels, focus trap/restore and Escape/close. Prefer custom controls; native `<dialog>` is allowed when accessible, and a styled native `<select>` or legacy `confirm()` only where the app profile documents a tested exception. Never use native `alert()` in app UI.
-- No horizontal page overflow at 320px; use dynamic viewport units (`dvh`/`svh`), safe-area insets, and real scroll containers for wide content.
-- Skeleton/placeholder geometry matches loaded content; preserve loaded content on refresh; inline errors name the problem and recovery; no layout-shifting spinners.
-- Motion is short (120–220ms), purposeful (state/opacity/transform; avoid animating content layout). Profile-documented shell geometry transitions (e.g. Buzz sidebar collapse 180ms, disabled on first load/reduced motion) are allowed.
-- PWA service workers cache only the app shell/hashed public assets. Never cache `/api/*`, auth/session pages, document streams, credentials, or private responses; explicit offline downloads are owner-scoped. Default logout clears user data; an app profile may explicitly retain namespaced downloads with account isolation and a remove control.
-- Use real content and synthetic fixtures in screenshots; never expose household data.
+- No decorative gradients, gradient text, glassmorphism, marketing hero sections/card dashboards/hero-metric tiles, nested cards, fake status metrics, emoji-as-chrome, or bouncy motion. Profile-documented functional/art-derived gradients (e.g. cover/progress/masks) are the only exceptions.
+- No horizontal page overflow at 320px; use `dvh`/`svh` with fallbacks, `env(safe-area-inset-*)` with `viewport-fit=cover`, and real scroll containers for wide tables/code.
+- Forms: persistent labels (not placeholder-only), constraints before errors, inline linked errors with recovery, preserve input on failure, 16px+ computed font on coarse pointers, no paste blocking.
+- Dialogs/sheets/menus: labelled, focus trap/restore, Escape close, mobile-safe sheet layout, no keyboard trap; destructive actions name exact target + consequence; typed confirmation gates reset on target change, avoid accidental backdrop dismissal while busy, and keep an explicit Escape/cancel path or bounded timeout/error exit so a hung operation never traps keyboard users.
+- Busy submits keep focus stable (`aria-disabled` + guard and inline status/`aria-busy` preferred; if native `disabled` is used, move focus to an announced status and restore/recover on failure).
+- Preferred accessible inputs: native labelled controls (`<select>`, `<dialog>`, inputs) first; custom comboboxes/widgets only for a real need and full WAI-ARIA APG keyboard/screen-reader/mobile testing.
+- Motion 120–220ms, state/opacity/transform; respect `prefers-reduced-motion` across every utility; never animate layout width/height/padding or reload mid-work.
+- Skeleton geometry matches loaded content; refreshes preserve content; loading/empty/error/offline states are inline and recoverable; use dedicated transient toasts only when the app already does and never for sole errors.
+- All app builds pass their real typecheck/lint/tests; all UI changes pass the relevant browser/a11y/performance/security checks and are inspected in a batched pass (desktop + mobile, both themes).
+- Skill/package validation: keep `SKILL.md` <400 lines, all referenced files present, links resolve, portable paths (no host-specific absolute paths in runtime files), no secrets/private data in any committed artifact, and no runtime dependency on another design skill/engine.
 
-## App profiles
+## App profiles and generic starter
 
-| App | Profile | Workspace | Identity |
+| App | Profile | Workspace | Identity / focus |
 | --- | --- | --- | --- |
 | Reader | `references/apps/reader.md` | `Reader` | Daylight/Lamplight, Geist + Literata/Newsreader, sage/amber; reading library + full offline PWA |
-| Buzz | `references/apps/buzz.md` | `Buzz` | Mono default + Classic/Ocean/Lilac day/night palettes; music shell/player + full PWA |
-| Speak | `references/apps/speak.md` | `Speak` | Voice notes + stats, Inter + Noto Devanagari, warm off-white/near-black; Go-embedded vanilla UI, shell PWA target (reviewed) |
-| Lab / Ask Lab | `references/apps/lab.md` | `Speak` / `Homelab` / new repo TBD | Reviewed: Ask Lab UI/PWA future (no UI yet, needs auth/read API), Homelab portal future idea; HA/Immich excluded |
-| Orva | `references/apps/orva.md` | `Orva` | Warm graphite/violet night + paper day, Inter/JetBrains Mono; operator console, shell PWA target (reviewed; font/contrast debt) |
-| Cairn | `references/apps/cairn.md` | `Cairn` | Plain-Spoken Utility: neutral Geist, hairline borders, neutral primary + neutral focus ring; React/rust_embed console, shell PWA target (reviewed; token/touch drift recorded) |
-| firstfinger | `references/apps/firstfinger.md` | `firstfinger` | Hugo local theme, Geist/Geist Mono, warm-paper/charcoal monochrome signal/index brand; reading blog + archive/artifact/search, partial PWA (reviewed) |
+| Buzz | `references/apps/buzz.md` | `Buzz` | Mono default + day/night palettes; music shell/player + full PWA |
+| Speak | `references/apps/speak.md` | `Speak` | Voice notes + stats, Inter/Noto Devanagari, warm off-white/near-black; Go-embedded vanilla UI, shell PWA target |
+| Lab / Ask Lab | `references/apps/lab.md` | `Speak`/`Homelab`/TBD | Ask Lab UI/PWA future (no UI; needs auth/read API), Homelab portal future idea; HA/Immich excluded |
+| Orva | `references/apps/orva.md` | `Orva` | Warm graphite/violet night + paper day, Inter/JetBrains Mono; operator console, shell PWA target (font/contrast debt recorded) |
+| Cairn | `references/apps/cairn.md` | `Cairn` | Plain-Spoken Utility: neutral Geist, hairline borders, neutral focus ring; React/rust_embed console, shell PWA target (drift recorded) |
+| firstfinger | `references/apps/firstfinger.md` | `firstfinger` | Hugo local theme, Geist/Geist Mono, warm-paper/charcoal monochrome signal/index; reading blog + archive/artefact/search, partial PWA |
+| Any other project | `references/starter-profile.md` | current repo | Neutral accessible starter identity; then adapt to user's brand/platform |
 
-For an app not listed, use `references/stacks/sveltekit.md` and create a profile before implementation.
+For an existing repo with its own `DESIGN.md`/tokens, follow those. Stack recipes in `references/stacks/` cover SvelteKit, vanilla Go-embed, Vue/Tailwind, React/Tailwind/Radix and Hugo; for other stacks apply the same token/shell/accessibility/PWA/testing rules using the framework's idiomatic patterns.
 
 ## Scripts and checks
 
-```bash
-# Validate this skill package (structure, frontmatter, references, forbidden patterns)
-node scripts/validate-skill.mjs
+Resolve the skill directory once (works through install symlinks):
 
-# Static PWA audit for an app (manifest/icons/service-worker cache safety)
-node scripts/check-pwa.mjs --root <app-dir> --tier shell
-node scripts/check-pwa.mjs --root <app-dir> --tier full
+```bash
+SKILL_DIR="${SKILL_DIR:-$HOME/.agents/skills/katachi}"
+# If running inside the source checkout, SKILL_DIR may be the checkout path.
 ```
 
-Run the target app's own checks too (`npm run check`, `npm run lint`, tests/build, Go/Rust tests). The scripts are gates and tripwires, not proof of design quality — inspect rendered output.
+```bash
+# Validate the Katachi skill package + evals + tests
+node "$SKILL_DIR/scripts/validate-skill.mjs"
+node "$SKILL_DIR/scripts/validate-evals.mjs"
+node --test "$SKILL_DIR/tests/"
+
+# Install/verify/update Katachi for agents
+node "$SKILL_DIR/scripts/install.mjs" --check --all
+node "$SKILL_DIR/scripts/install.mjs" --all
+
+# Static UI tripwire (a11y, responsive, perf, security, tokens) on an app
+node "$SKILL_DIR/scripts/audit-ui.mjs" --root <app-dir> [--format json] [--strict]
+# Static PWA gate (shell/full) — pair with production-build browser checks
+node "$SKILL_DIR/scripts/check-pwa.mjs" --root <app-dir> --tier shell|full
+```
+
+- Run target-app commands too (typecheck/lint/unit/integration/build/Playwright/e2e, Go/Rust tests; see `references/verification.md` and app profile).
+- `audit-ui.mjs` and `check-pwa.mjs` are zero-dependency static tripwires; runtime layout, contrast, ARIA behavior, installability, offline behavior and screen-reader experience need real browser/device tests in `references/testing.md`.
+- `install.sh` is the one-line cross-agent installer wrapper (canonical `~/.agents/skills/katachi` + Claude/Cursor/Gemini/Copilot compatibility links; `--copy` for self-contained install; `--dry-run`/`--check`/`--uninstall`).
 
 ## Definition of done
 
 A UI task is complete only when:
 
-1. The target app's build/type/lint/tests pass (or the relevant non-UI service tests remain green).
-2. Desktop + mobile at the app's reference sizes, both themes, and 320px/200% text zoom have been inspected with no overflow or clipped content.
-3. Keyboard order, focus visibility/restoration, labels, contrast, reduced motion, and effective touch hit areas pass.
-4. PWA requirements for the tier are met and verified when the task touches install/offline/service-worker behavior.
-5. The result uses app tokens/profile identity, not generic defaults or another app's theme.
-6. Evidence is recorded as commands run, routes checked and any remaining limitations. No claim beyond what was verified.
+1. The target app's relevant build/typecheck/lint/unit/integration/e2e checks pass (or unavailable suites are explicitly reported).
+2. Changed routes/states have been inspected in a batched pass at 320/390 mobile, tablet and desktop widths, both themes, 200% text zoom/reflow, reduced motion, keyboard/focus and screen-reader-relevant structure.
+3. No horizontal overflow, clipped controls/text, console errors, missing labels, keyboard traps, contrast failures, focus loss or architecture/platform violations remain.
+4. Performance and security checks relevant to the change are measured/verified; PWA tier rules hold when applicable; no secrets/private data in UI/storage/logs/caches/screenshots.
+5. The result uses the app's tokens/profile identity (not another app's skin), respects platform and browser conventions, and is documented with commands run, evidence and remaining limitations.

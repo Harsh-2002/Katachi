@@ -37,7 +37,7 @@ Self-hosted music library/player PWA built around Liked Songs and instant simila
 - Spacing 4/8/12/16/24/32/48; radii 8/12/16/pill; control 44px; gutter steps 430/600/1280/1920; section gaps 600/1024/1440; frame cap 1920px. Fixed chrome px: tabs 60, mini-player 64, rail 72, sidebar 232, player-height 64 (`calc(64px + safe-bottom)` ≥600, `calc(96px + safe-bottom)` ≥1024); short landscape phone (<600px & <500px) uses smaller tabs/mini-player; `html.player-idle` collapses phone mini-player to 0.
 - Breakpoints: <600 phone bottom tabs; 600–1023 icon rail 72px; ≥1024 sidebar expanded 232/collapsed 72. **1024–1151px defaults to collapsed 72px rail** unless explicit `music.sidebar.collapsed='0'` (`sidebar.svelte.ts`, commit `394167c`). Collapse animates width/margin-left 180ms only on user action (`html.sidebar-animating`), disabled on first load/reduced motion — documented exception to the no-layout-animation rule. Some older tests assert expanded 232px at 1024 (pre-existing baseline drift; reconcile tests/docs, don't regress the intentional compact behavior).
 - Player: phone fixed above tabs, hidden idle; ≥600 spans from rail/left edge at bottom, ≥1024 drops duplicate elapsed at 1024–1279 and shows 16px seek strip above 80px row/48px cover. Now Playing ≥1024 is fixed-height `100dvh` two-pane with 48px top bar, right panel width 400/384/360 at 1440/1280/1024, art max 520/480/360; uses cover-tone backdrop (`NowPlayingBackdrop.svelte`).
-- No automatic input focus; inputs/selects use 1px line border without focus ring, while buttons/links/switches/tabs keep visible focus rings; hover gated on `(hover:hover) and (pointer:fine)`; coarse controls ≥44px; safe-area + `svh`/`dvh`; reduced-motion tested.
+- No automatic input focus; inputs/selects use 1px line border without a clear focus ring while buttons/links/switches/tabs keep visible focus rings. **Record this as accessibility debt/exception to fix (WCAG 2.4.7/1.4.11 likely concern), not a rule to copy.** Hover is gated on `(hover:hover) and (pointer:fine)`; coarse controls ≥44px; safe-area + `svh`/`dvh`; reduced-motion tested.
 
 ## Screens and states
 
@@ -70,4 +70,4 @@ Baseline caveat observed by Buzz session on 2026-12-17/18 (clean `9e97013`): def
 
 ## Open follow-ups
 
-Fix stale Buzz docs/tests/scripts (`docs/ARCHITECTURE.md` offline cap/paths/likes, `frontend/scripts/README.md` launch images, “Music” naming drift); add formal `DESIGN.md` via Impeccable/Katachi; update `check-pwa.mjs` for multi-manifest/app.html (done in Katachi with Buzz review); reconcile baseline test drift separately from current work.
+Fix stale Buzz docs/tests/scripts (`docs/ARCHITECTURE.md` offline cap/paths/likes, `frontend/scripts/README.md` launch images, “Music” naming drift); add formal `DESIGN.md` via Katachi conventions; update `check-pwa.mjs` for multi-manifest/app.html (done in Katachi with Buzz review); reconcile baseline test drift separately from current work.
