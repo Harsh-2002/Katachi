@@ -96,7 +96,7 @@ A release candidate is accepted only when **all** are true:
 
 ### Release hygiene
 - Two consecutive evaluation iterations meet the criteria (no single-run pass).
-- Each six-app profile reviewed by its contributing session or explicitly marked pending; Lab scope resolved or explicitly excluded from v0.1.
+- Each app profile reviewed by its contributing session or explicitly marked pending; Lab scope resolved or explicitly excluded from v0.1.
 - `docs/HANDOFF.md` status updated with actual contributions and provenance; no claim that a session contributed before its response is received and reviewed.
 - All test sessions, worktrees, browser sessions and temp artifacts cleaned up.
 - Private local repo commits clean; no remote/push unless the owner asks. OpenViking shared publication only after approval.

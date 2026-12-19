@@ -67,7 +67,7 @@ A single "looks good" run is not evidence. Use layers: deterministic static gate
 - PWA capability claims from desktop emulation are not physical-device acceptance (especially iOS standalone/background audio).
 - The initial validators cannot judge visual quality or actual runtime installability; browser and model evals must back them.
 
-- Firstfinger was added to the participant list on owner request after the initial six; its profile is seeded (Hugo/monochrome blog, partial PWA) and awaits its session contribution.
+- Firstfinger was added to the participant list on owner request after the initial six; its Hugo/monochrome signal-index profile and partial-PWA review are complete and merged (`contributions/firstfinger.md`).
 - The canonical skill is local at `/home/dev/Katachi`, symlinked into `~/.agents/skills/katachi`; no GitHub remote/push or account-wide OpenViking publication has been created.
 
 ## 5. Current status
