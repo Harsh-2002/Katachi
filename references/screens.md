@@ -47,7 +47,7 @@ Use the app profile for exact styling; these are the behavioral/structural expec
 
 - Group by user-facing task, not by internal subsystem. Short labels/summaries; disclosure for advanced details when appropriate.
 - Theme/appearance: system/light/dark (plus app palettes) immediately previews and persists; no flash; labels show active choice.
-- Write-only/auth-gated panels: never display a saved secret; show explicit set/not-set/replace/clear states, permission-gated sections hidden on 401/403/404 (not misleading retry), inline status/errors with focus.
+- Write-only/auth-gated panels: never display a saved secret; show explicit set/not-set/replace/clear states, env-managed read-only banners with Save hidden, permission-gated sections hidden on 401/403/404 (not misleading retry), inline status/errors with focus. SSO/OIDC login is a full-page redirect, not XHR; callback errors use static allowlisted copy, and a failed SSO status probe hides SSO without blocking local fallback.
 - Destructive zone is isolated with exact consequence copy and confirmation. Never mix destructive controls casually among neutral settings.
 - Storage/backup/auth statuses show real state (enabled/configured/storage up/down) and recovery action; errors inline in the relevant section.
 
@@ -62,17 +62,17 @@ Use the app profile for exact styling; these are the behavioral/structural expec
 ## Tables, consoles and data
 
 - Neutral hairline structure; data numbers/counts/IDs in mono + tabular numerals; status via badge token variants with text.
-- Desktop table ↔ mobile card parity: every action/metadata available on mobile; wide tables scroll inside their own container, never page sideways.
+- Desktop table ↔ mobile card parity: every action/metadata available on mobile; wide tables scroll inside their own container, never page sideways. When a shared table stacks cells into cards below a breakpoint (Cairn `DataTable`), every metadata cell must carry the mobile label contract (`data-label`); title/actions stay unlabeled. Verify unknown/missing labels at 320–390px.
 - Skeleton rows match columns/cards; empty state teaches the next action; errors keep existing rows visible and place alert above.
 - Destructive/irreversible operations (delete bucket/key/function, rotate credential) explain effect, require explicit confirmation and show result; avoid “hero metric” template tiles.
 - Long values truncate with accessible full value (title/copy/detail), never silently lose data.
 
 ## PWA and offline surfaces
 
-- Offline page uses app identity, lists explicitly downloaded items (if tier supports), clear status and reconnect/retry action; no blank white page.
+- Offline page uses app identity, lists explicitly downloaded items (if tier supports), clear status and reconnect/retry action; no blank white page. Tier-1 embedded SPAs may use a cached shell or static fallback asset instead of a history route (Cairn hash router / rust_embed has no SPA fallback; unknown paths 404).
 - Offline indicator/banner appears near affected section; read-only controls explain “Connect to change” rather than silently failing.
 - Do not remove offline/privacy/error guidance at narrow widths via `display:none`; keep essential state in the main line/live region (Speak's `status-sub` gap is debt to fix).
-- Update waiting: inline Settings/About control (“Reload for update”); auto-apply only when hidden/idle and no active work. Use one centralized `busy` predicate covering every active state rather than ad-hoc checks.
+- Update waiting: inline control in the profile's documented location (“Reload for update” in Settings/About, or sidebar footer/System card where no Settings/About route exists); auto-apply only when hidden/idle and no active work. Use one centralized `busy` predicate covering every active state rather than ad-hoc checks.
 - Install guidance: non-nagging, in Settings/About; iOS share-sheet instructions where applicable; don't fake Android install prompts on unsupported browsers.
 - Offline downloads show progress, verify checksum/size, store owner-scoped, allow remove/clear with confirmation; logout clears offline data.
 

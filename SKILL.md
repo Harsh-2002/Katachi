@@ -15,13 +15,13 @@ Katachi (`形`, form/shape) is the owner's private house design and PWA system. 
 4. When the task touches install, offline behavior, service workers, caching, or updates, load `references/pwa.md`.
 5. Before claiming completion, follow `references/verification.md` and run the scripts below.
 
-If the repository has a `DESIGN.md` and/or token file, that is the app's design source of truth. Read it alongside the profile; if they disagree, preserve the live app and update the profile after confirming.
+If the repository has live token CSS, a `DESIGN.md`, and/or a design sidecar, read them alongside the profile. Live tokens, tests and rendered behavior win when docs are stale (e.g. Cairn/Orva design docs disagree with live CSS); preserve the live app, record drift as debt, and reconcile docs in a follow-up rather than implementing stale prose.
 
 ## Operating contract
 
 - Work only in the target app repository. Cross-repo surfaces follow the app profile's ownership split (e.g. Ask Lab backend/frontend in Speak, deployment/Caddy/runbook in Homelab); never edit another app or the Homelab repository from an app task unless the request explicitly includes that repo.
 - Provider-native apps (e.g. Home Assistant dashboards, Immich) are out of scope for reskinning: preserve their native UI/theme/configuration; Katachi only applies to owned interfaces or an explicitly commissioned new app.
-- Tokens only: colors, spacing, radii, shadows, type and motion come from the app's token file / `DESIGN.md`, never ad-hoc values in components.
+- Tokens only: colors, spacing, radii, shadows, type and motion come from the live token source / `DESIGN.md`, never ad-hoc values in components. Keep design docs and tokens in parity (token/doc drift is a UI bug, not a license to invent values).
 - Never put secrets, credentials, private bucket URLs, household data or personal documents in UI, fixtures, screenshots, or logs. Use synthetic fixtures.
 - Preserve existing identity and product behavior. Refinement keeps scope; redesign replaces the visual world only when asked.
 - Keep the owner's feedback loop bounded: build the complete slice first, then inspect desktop + mobile and both themes in one batched pass, fix findings in one batch, allow at most one confirmation pass, then stop polishing.
@@ -72,8 +72,8 @@ Review against the app profile, house rules, accessibility, responsive widths an
 
 - No decorative gradients, glassmorphism, marketing hero sections, generic card dashboards, nested cards, gradient text, emoji chrome, or animated flourishes. Profile-documented functional/art-derived gradients (e.g. Buzz cover-tone/progress/masks) are allowed.
 - No ad-hoc hard-coded palette values in components. Every color/spacing/radius change goes through tokens; pre-paint inline mirrors are permitted only with a drift test/CSP check defined by the stack profile.
-- Both light and dark themes must be complete and verified; respect system preference and explicit choice, resolve theme before first paint.
-- Every interactive control is keyboard reachable, has visible focus, a real label (or `aria-label` for icon-only), and ≥44px touch target on coarse pointers.
+- Both light and dark themes must be complete and verified; respect system preference and explicit choice where offered. Resolve theme before first paint where stack/CSP permits; under `script-src 'self'` use an external same-origin pre-paint script, or record post-mount flash as debt; a system-only theme is valid when profile-documented.
+- Every interactive control is keyboard reachable, has visible focus, a real label (or `aria-label` for icon-only), and an effective ≥44px touch hit area on coarse pointers (boxes may be visually compact with bounded tested hit areas per profile).
 - Dialogs/sheets/menus/popovers have accessible labels, focus trap/restore and Escape/close. Prefer custom controls; native `<dialog>` is allowed when accessible, and a styled native `<select>` or legacy `confirm()` only where the app profile documents a tested exception. Never use native `alert()` in app UI.
 - No horizontal page overflow at 320px; use dynamic viewport units (`dvh`/`svh`), safe-area insets, and real scroll containers for wide content.
 - Skeleton/placeholder geometry matches loaded content; preserve loaded content on refresh; inline errors name the problem and recovery; no layout-shifting spinners.
@@ -90,7 +90,7 @@ Review against the app profile, house rules, accessibility, responsive widths an
 | Speak | `references/apps/speak.md` | `Speak` | Voice notes + stats, Inter + Noto Devanagari, warm off-white/near-black; Go-embedded vanilla UI, shell PWA target (reviewed) |
 | Lab / Ask Lab | `references/apps/lab.md` | `Speak` / `Homelab` / new repo TBD | Reviewed: Ask Lab UI/PWA future (no UI yet, needs auth/read API), Homelab portal future idea; HA/Immich excluded |
 | Orva | `references/apps/orva.md` | `Orva` | Warm graphite/violet night + paper day, Inter/JetBrains Mono; operator console, shell PWA target (reviewed; font/contrast debt) |
-| Cairn | `references/apps/cairn.md` | `Cairn` | Plain-Spoken Utility: neutral Geist, hairline borders, neutral primary; console, shell PWA target |
+| Cairn | `references/apps/cairn.md` | `Cairn` | Plain-Spoken Utility: neutral Geist, hairline borders, neutral primary + neutral focus ring; React/rust_embed console, shell PWA target (reviewed; token/touch drift recorded) |
 | firstfinger | `references/apps/firstfinger.md` | `firstfinger` | Hugo local theme, Geist/Geist Mono, warm-paper/charcoal monochrome signal/index brand; reading blog + archive/artifact/search, partial PWA (reviewed) |
 
 For an app not listed, use `references/stacks/sveltekit.md` and create a profile before implementation.
@@ -114,7 +114,7 @@ A UI task is complete only when:
 
 1. The target app's build/type/lint/tests pass (or the relevant non-UI service tests remain green).
 2. Desktop + mobile at the app's reference sizes, both themes, and 320px/200% text zoom have been inspected with no overflow or clipped content.
-3. Keyboard order, focus visibility/restoration, labels, contrast, reduced motion, and touch targets pass.
+3. Keyboard order, focus visibility/restoration, labels, contrast, reduced motion, and effective touch hit areas pass.
 4. PWA requirements for the tier are met and verified when the task touches install/offline/service-worker behavior.
 5. The result uses app tokens/profile identity, not generic defaults or another app's theme.
 6. Evidence is recorded as commands run, routes checked and any remaining limitations. No claim beyond what was verified.

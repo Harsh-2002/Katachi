@@ -9,12 +9,14 @@ Katachi treats PWA as a safety-critical layer: cache only public shell assets; n
 | **Full offline (Tier 2)** | Reader, Buzz | Installable shell + versioned shell cache + explicit owner-scoped offline downloads and offline reading/playback; queued progress/annotation writes sync idempotently when online; logout purges offline stores. |
 | **Shell offline (Tier 1)** | Speak/STT, Orva, Cairn; Lab/Ask Lab only if a UI is built | Installable shell + manifest/icons + shell precache + offline fallback page + clear offline states. No application/private data caching; all API/data requests network-only. Optional explicit draft save only if app requires it. |
 
+Partial manifests are not a completed tier: firstfinger has only a basic manifest/icons and no service worker/offline page; its Tier-1 shell remains a separately owner-approved target.
+
 Do not downgrade Tier 2 when touching Reader/Buzz; do not introduce document/data caching into Tier 1 apps.
 
 ## Manifest baseline
 
 - Required fields: `name`, `short_name`, `description`, `id`, `start_url`, `scope`, `display: "standalone"` (or minimal-ui where justified), `background_color`, `theme_color`, icons.
-- Icons: at least 192×192 and 512×512 PNG `purpose: "any"`, plus 512×512 maskable PNG; matching Apple touch icon/favicon; colors follow app identity (Reader/Buzz dark charcoal etc.). For apps with a non-root base path, use relative icon paths (e.g. Orva under `/web/`) so files resolve inside scope.
+- Icons: at least 192×192 and 512×512 PNG `purpose: "any"`, plus 512×512 maskable PNG; matching Apple touch icon/favicon; colors follow app identity (Reader/Buzz dark charcoal etc.). For apps with a non-root base path, use relative icon paths (e.g. Orva under `/web/`) so files resolve inside scope. For an arbitrary-root embedded hash-router app (Cairn `base: "./"`, `rust_embed`), use `./`-relative manifest/start/scope/icon URLs, emit manifest/SW/offline files into the embedded dist, and never assume a history SPA fallback or `/offline` route.
 - Link manifest from HTML (`<link rel="manifest" ...>`); set `<meta name="theme-color">` and update it with active theme where supported.
 - `viewport-fit=cover` for full-bleed mobile shell; safe-area padding in CSS (`env(safe-area-inset-*)` requires viewport-fit=cover to work in iOS standalone).
 - Multi-palette manifests: when the app ships per-palette manifests (e.g. Buzz's eight), keep `id`, name, start/scope, display, icon sizes/purpose/geometry and shortcut structure identical; only theme/background and palette-specific icon `src` paths may differ. Validate every manifest, not just the default.
@@ -24,11 +26,12 @@ Do not downgrade Tier 2 when touching Reader/Buzz; do not introduce document/dat
 
 1. Cache name is versioned (`<app>-shell-<version>` or active cache pointer pattern); `activate` deletes only that app's old caches. Never delete unrelated caches.
 2. `install` precaches the app shell and static/hashed assets; handle individual asset failure gracefully (fallback shell), never cache `/api/*`, auth/login/setup HTML, document originals/streams, or responses with auth/private data.
-3. Navigation: network-first with offline fallback page (`/offline` or app equivalent); static immutable assets: cache-first; APIs/data: always network, never cached by SW.
+3. Navigation: network-first with offline fallback page (`/offline`, route equivalent, or cached public shell/static fallback asset for hash/embedded apps); static immutable assets: cache-first; APIs/data: always network, never cached by SW. Bypass full-page auth/SSO/OIDC callbacks, share links, live event streams and embedded function paths before any navigation fallback; never intercept `/api/*`.
 4. Updates: install waits; `skipWaiting` only via explicit user action or after idle/hidden safety check with no active upload/download/recording/playback/annotation/dirty form; no automatic mid-work reload. Expose inline “Reload for update” in Settings/About.
 5. Do not cache third-party/cross-origin requests; guard `event.request.method === 'GET'`, URL origin/scope and path. Ignore range/partial requests or stream responses safely; document offline model.
 6. Logging/errors are non-sensitive; service worker checksum/version comes from build, not hard-coded user data.
 7. Dev vs production: avoid SW registration/caching in dev unless needed; test production build; stale caches must never mask new code after release.
+8. CSP decides theme init: inline pre-paint scripts are forbidden under `script-src 'self'` (e.g. Cairn); use an external same-origin script or record post-mount theme application as debt. SW registration/script must be self-origin and allowed by CSP; `style-src 'unsafe-inline'` does not permit inline scripts.
 
 ## Offline datasets (Tier 2)
 
@@ -46,7 +49,7 @@ Do not downgrade Tier 2 when touching Reader/Buzz; do not introduce document/dat
 ## Update UX
 
 - First install: do not treat existing active worker as an update.
-- Provide inline update ready indicator/button in the profile's documented location (Reader Settings/About; Buzz Settings → App) and `postMessage({type:'SKIP_WAITING'})`, then reload only after controllerchange/user intent.
+- Provide inline update ready indicator/button in the profile's documented location (Reader Settings/About; Buzz Settings → App; Cairn sidebar footer or System card where no Settings route exists) and `postMessage({type:'SKIP_WAITING'})`, then reload only after controllerchange/user intent.
 - Auto-apply only if hidden/idle and a **complete centralized busy predicate** says no active work. Current examples: Reader no upload/export/annotation/offline work; Buzz no audio/radio/download job/Party room; Speak no recording/paused/uploading/transcribing/queued/finalizing; future Ask Lab pending/unsent form state counts as busy. Never reload during an upload/offline download/annotation save/recording/transcription/dirty form.
 - A blocked/unfinished job can hold updates; keep a manual “Reload for update” path in Settings/About (location per profile: Reader Settings/About, Buzz Settings → App).
 

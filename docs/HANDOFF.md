@@ -8,8 +8,9 @@
 - **Lab** session handoff completed and merged: `contributions/lab.md` → `references/apps/lab.md` + provider-native/cross-repo/privacy/async-state rules. Ask Lab UI/PWA remains a future surface pending owner auth/read API; HA/Immich excluded; Homelab portal is a future idea.
 - **Orva** session handoff completed and merged: `contributions/orva.md` → `references/apps/orva.md` + Vue/Tailwind/PWA/house/verification corrections (font/contrast debt recorded; `/web/` PWA scope).
 - **firstfinger** session handoff completed and merged: `contributions/firstfinger.md` → `references/apps/firstfinger.md` + Hugo/shared rules (system-only theme, CI chrome enforcement, lazy media, partial PWA scope/approval).
+- **Cairn** session handoff completed and merged: `contributions/cairn.md` → `references/apps/cairn.md` + React/Tailwind, PWA embed/CSP, write-only OIDC, responsive-table and verification rules (token/touch drift recorded).
 - `Reader` profile is seeded from the Reader repo (maintained here).
-- `Cairn` profile is a **seed draft** awaiting its session's contribution and review.
+- All seven app profiles have reviewed/merged session contributions or maintained seeds; resolved conflicts are recorded in `docs/DECISIONS.md`.
 
 ## Participant map
 
@@ -64,6 +65,6 @@ Track actual sends and responses here:
 | Lab | 2026-12-20 | existing session `Lab` (`opencode run --session`); background shell `sh_29037a29200177GiL1775d7vad` | `contributions/lab.md` | 2026-12-20: scope split resolved (Ask Lab future, Homelab portal future idea, HA/Immich excluded); profile + shared rules updated |
 | Orva | 2026-12-20 | existing session `Orva` (`opencode run --session`); background shell `sh_2903cfb12001hI4TySFPZey3w0` | `contributions/orva.md` | 2026-12-20: profile reviewed; Vue/Tailwind, PWA base-path, control-ladder, font/contrast and verification rules updated |
 | firstfinger | 2026-12-20 | existing session `firstfinger` (`opencode run --session`); background shell `sh_290466798001a9CCZt3bHH1T6N` | `contributions/firstfinger.md` | 2026-12-20: profile reviewed; Hugo/shared rules updated; Cairn remains |
-| Cairn | not yet | — | — | — |
+| Cairn | 2026-12-20 | existing session `Cairn` (`opencode run --session`); background shell `sh_2904a967a001HKYO0gOyq1sQgn` | `contributions/cairn.md` | 2026-12-20: profile reviewed; React/Tailwind, PWA embed/CSP, OIDC, table and verification rules updated |
 
 Dispatch sequentially; record the real run reference/outcome for each session. Any temporary/test sessions created during later evaluations must be deleted when finished.

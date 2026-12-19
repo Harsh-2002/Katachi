@@ -8,8 +8,8 @@ Katachi **composes with** the installed Impeccable skill: Impeccable handles per
 
 ## Status
 
-- `0.1.0` foundation: draft skill, seven app profiles (Buzz + Speak + Lab + Orva + firstfinger reviewed/merged; Cairn pending contribution), eight eval cases, static validators, research/evaluation docs, handoff briefs.
-- Not yet completed: contribution/review from the remaining session (`Cairn`), full model-in-the-loop evaluations, and account-wide OpenViking publication.
+- `0.1.0` foundation: draft skill, seven app profiles (all session-reviewed/merged or maintained seed; see `docs/HANDOFF.md`), eight eval cases, static validators, research/evaluation docs, handoff briefs, and resolved decisions in `docs/DECISIONS.md`.
+- Not yet completed: full model-in-the-loop capability/trigger evaluations and human visual review, and account-wide OpenViking publication.
 - Local only: no Git remote configured, no push.
 
 ## Layout
@@ -34,6 +34,7 @@ evals/                         # case prompts/graders + trigger-evals.json + pro
 docs/
   RESEARCH.md                  # research findings and naming decision
   EVALUATION.md                # how to test the skill rigorously at scale
+  DECISIONS.md                 # resolved profile exceptions and cross-session decisions
   HANDOFF.md                   # per-session contribution briefs and merge protocol
 ```
 
