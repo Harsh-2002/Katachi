@@ -5,15 +5,25 @@ import { fileURLToPath } from 'node:url';
 
 const MANIFEST_CANDIDATES = [
   'manifest.webmanifest',
+  'site.webmanifest',
   'static/manifest.webmanifest',
+  'static/site.webmanifest',
   'public/manifest.webmanifest',
+  'public/site.webmanifest',
   'frontend/static/manifest.webmanifest',
+  'frontend/static/site.webmanifest',
   'frontend/public/manifest.webmanifest',
+  'frontend/public/site.webmanifest',
   'frontend/manifest.webmanifest',
+  'frontend/site.webmanifest',
   'web/public/manifest.webmanifest',
+  'web/public/site.webmanifest',
   'web/static/manifest.webmanifest',
+  'web/static/site.webmanifest',
   'web/manifest.webmanifest',
-  'src/manifest.webmanifest'
+  'web/site.webmanifest',
+  'src/manifest.webmanifest',
+  'src/site.webmanifest'
 ];
 const SW_CANDIDATES = [
   'src/service-worker/index.ts',
@@ -34,6 +44,7 @@ const SW_CANDIDATES = [
 const HTML_CANDIDATES = ['index.html', 'src/app.html', 'frontend/index.html', 'frontend/src/app.html', 'web/index.html', 'web/app.html'];
 const PUBLIC_DIRS = ['static', 'public', 'frontend/static', 'frontend', 'frontend/public', 'web/public', 'web/static', 'src'];
 const EXTRA_MANIFEST_DIRS = ['manifests', 'static/manifests', 'frontend/static/manifests', 'frontend/public/manifests', 'web/public/manifests', 'web/static/manifests'];
+const THEME_STATIC_DIRS = ['themes'];
 
 function parseArgs(argv) {
   const out = { tier: 'shell', json: false };
@@ -96,8 +107,8 @@ function validateManifest(manifest, root, manifestPath, add) {
   const base = path.dirname(manifestPath);
   for (const icon of icons) {
     if (!icon?.src || /^https?:/.test(icon.src)) continue;
-    const src = icon.src.replace(/^\//, '');
-    const candidates = [path.join(base, icon.src), ...rootDirs.map((d) => path.join(d, src))];
+    const srcPath = (icon.src || '').split(/[?#]/)[0].replace(/^\//, '');
+    const candidates = [path.join(base, srcPath), ...rootDirs.map((d) => path.join(d, srcPath))];
     if (!candidates.some((p) => fs.existsSync(p))) {
       add('warning', 'manifest', `icon file not found next to manifest/public dirs: ${icon.src}`);
     }
@@ -116,7 +127,7 @@ export function checkPwa({ root, tier = 'shell', manifest, serviceWorker }) {
   const resolvedRoot = path.resolve(root);
   if (!fs.existsSync(resolvedRoot)) return { ok: false, errors: [{ rule: 'root', message: `root not found: ${resolvedRoot}` }], warnings, info, manifest: null, serviceWorker: null };
 
-  const manifestPath = findFirst(resolvedRoot, MANIFEST_CANDIDATES, manifest);
+  let manifestPath = findFirst(resolvedRoot, MANIFEST_CANDIDATES, manifest);
   const manifestPaths = [];
   if (manifestPath) manifestPaths.push(path.resolve(manifestPath));
   for (const relDir of EXTRA_MANIFEST_DIRS) {
@@ -125,7 +136,27 @@ export function checkPwa({ root, tier = 'shell', manifest, serviceWorker }) {
     for (const name of fs.readdirSync(dir).sort()) {
       if (!/\.webmanifest$/i.test(name)) continue;
       const p = path.resolve(dir, name);
-      if (!manifestPaths.includes(p)) manifestPaths.push(p);
+      if (!manifestPaths.includes(p)) {
+        manifestPaths.push(p);
+        if (!manifestPath) manifestPath = p;
+      }
+    }
+  }
+  // Theme-based static sites (e.g. Hugo `themes/<name>/static/*.webmanifest`).
+  for (const relDir of THEME_STATIC_DIRS) {
+    const themesDir = path.join(resolvedRoot, relDir);
+    if (!fs.existsSync(themesDir) || !fs.statSync(themesDir).isDirectory()) continue;
+    for (const theme of fs.readdirSync(themesDir).sort()) {
+      const staticDir = path.join(themesDir, theme, 'static');
+      if (!fs.existsSync(staticDir) || !fs.statSync(staticDir).isDirectory()) continue;
+      for (const name of fs.readdirSync(staticDir).sort()) {
+        if (!/\.webmanifest$/i.test(name)) continue;
+        const p = path.resolve(staticDir, name);
+        if (!manifestPaths.includes(p)) {
+          manifestPaths.push(p);
+          if (!manifestPath) manifestPath = p;
+        }
+      }
     }
   }
   let manifestData = null;
@@ -145,7 +176,22 @@ export function checkPwa({ root, tier = 'shell', manifest, serviceWorker }) {
     }
   }
 
-  const swPath = findFirst(resolvedRoot, SW_CANDIDATES, serviceWorker);
+  let swPath = findFirst(resolvedRoot, SW_CANDIDATES, serviceWorker);
+  if (!swPath && !serviceWorker) {
+    for (const relDir of THEME_STATIC_DIRS) {
+      const themesDir = path.join(resolvedRoot, relDir);
+      if (!fs.existsSync(themesDir) || !fs.statSync(themesDir).isDirectory()) continue;
+      for (const theme of fs.readdirSync(themesDir).sort()) {
+        const staticDir = path.join(themesDir, theme, 'static');
+        for (const name of ['sw.js', 'service-worker.js']) {
+          const p = path.join(staticDir, name);
+          if (fs.existsSync(p)) { swPath = p; break; }
+        }
+        if (swPath) break;
+      }
+      if (swPath) break;
+    }
+  }
   if (!swPath) {
     add('error', 'service-worker', 'no service worker found');
   } else {

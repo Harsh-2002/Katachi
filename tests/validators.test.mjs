@@ -87,6 +87,39 @@ test('PWA checker accepts a valid shell PWA fixture', () => {
   assert.ok(result.serviceWorker?.endsWith('sw.js'));
 });
 
+test('PWA checker discovers theme site.webmanifest and ignores icon query strings', () => {
+  const dir = tempDir('katachi-pwa-theme-');
+  write(dir, 'themes/demo/static/site.webmanifest', JSON.stringify({
+    name: 'Theme Fixture',
+    short_name: 'Fixture',
+    description: 'Synthetic theme fixture',
+    id: '/',
+    start_url: '/',
+    scope: '/',
+    display: 'minimal-ui',
+    background_color: '#faf9f6',
+    theme_color: '#faf9f6',
+    icons: [
+      { src: '/favicon.png?v=4', sizes: '192x192', type: 'image/png', purpose: 'any' },
+      { src: '/icon-512.png?v=4', sizes: '512x512', type: 'image/png', purpose: 'any' },
+      { src: '/icon-maskable-512.png?v=4', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+    ]
+  }));
+  for (const file of ['favicon.png', 'icon-512.png', 'icon-maskable-512.png']) {
+    write(dir, `themes/demo/static/${file}`, 'synthetic');
+  }
+  write(dir, 'themes/demo/static/sw.js', `
+    const CACHE_NAME = 'theme-shell-v1';
+    self.addEventListener('install', (event) => event.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(['/', '/offline.html']))));
+    self.addEventListener('activate', (event) => event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))));
+    self.addEventListener('fetch', (event) => { if (event.request.method !== 'GET') return; event.respondWith(fetch(event.request).catch(() => caches.match('/offline.html'))); });
+  `);
+  const result = checkPwa({ root: dir, tier: 'shell' });
+  assert.equal(result.ok, true, JSON.stringify(result, null, 2));
+  assert.ok(result.manifest?.endsWith('themes/demo/static/site.webmanifest'));
+  assert.equal(result.warnings.some((w) => /icon file not found/.test(w.message)), false);
+});
+
 test('PWA checker rejects missing manifest/worker and unsafe API caching', () => {
   const empty = tempDir('katachi-pwa-empty-');
   const missing = checkPwa({ root: empty, tier: 'shell' });
