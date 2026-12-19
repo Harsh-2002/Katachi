@@ -1,0 +1,63 @@
+# PWA architecture and rules
+
+Katachi treats PWA as a safety-critical layer: cache only public shell assets; never leak private data into Cache Storage. App profiles define the PWA tier and identity; stack recipes give implementation notes.
+
+## Tiers
+
+| Tier | Apps | Contract |
+| --- | --- | --- |
+| **Full offline (Tier 2)** | Reader, Buzz | Installable shell + versioned shell cache + explicit owner-scoped offline downloads and offline reading/playback; queued progress/annotation writes sync idempotently when online; logout purges offline stores. |
+| **Shell offline (Tier 1)** | Speak/STT, Lab/Ask Lab, Orva, Cairn | Installable shell + manifest/icons + shell precache + offline fallback page + clear offline states. No application/private data caching; all API/data requests network-only. Optional explicit draft save only if app requires it. |
+
+Do not downgrade Tier 2 when touching Reader/Buzz; do not introduce document/data caching into Tier 1 apps.
+
+## Manifest baseline
+
+- Required fields: `name`, `short_name`, `description`, `id`, `start_url`, `scope`, `display: "standalone"` (or minimal-ui where justified), `background_color`, `theme_color`, icons.
+- Icons: at least 192×192 and 512×512 PNG `purpose: "any"`, plus 512×512 maskable PNG; matching Apple touch icon/favicon; colors follow app identity (Reader/Buzz dark charcoal etc.).
+- Link manifest from HTML (`<link rel="manifest" ...>`); set `<meta name="theme-color">` and update it with active theme where supported.
+- `viewport-fit=cover` for full-bleed mobile shell; safe-area padding in CSS.
+- Buzz-style palette manifests: if the app ships per-palette manifests, keep start/scope/display/icons identical and only theme/background/identity differ.
+- Optional shortcuts only for real top-level destinations (e.g. Library, Notes); no fake shortcuts.
+
+## Service worker rules
+
+1. Cache name is versioned (`<app>-shell-<version>` or active cache pointer pattern); `activate` deletes only that app's old caches. Never delete unrelated caches.
+2. `install` precaches the app shell and static/hashed assets; handle individual asset failure gracefully (fallback shell), never cache `/api/*`, auth/login/setup HTML, document originals/streams, or responses with auth/private data.
+3. Navigation: network-first with offline fallback page (`/offline` or app equivalent); static immutable assets: cache-first; APIs/data: always network, never cached by SW.
+4. Updates: install waits; `skipWaiting` only via explicit user action or after idle/hidden safety check with no active upload/download/recording/playback/annotation/dirty form; no automatic mid-work reload. Expose inline “Reload for update” in Settings/About.
+5. Do not cache third-party/cross-origin requests; guard `event.request.method === 'GET'`, URL origin/scope and path. Ignore range/partial requests or stream responses safely; document offline model.
+6. Logging/errors are non-sensitive; service worker checksum/version comes from build, not hard-coded user data.
+7. Dev vs production: avoid SW registration/caching in dev unless needed; test production build; stale caches must never mask new code after release.
+
+## Offline datasets (Tier 2)
+
+- Downloads are explicit user actions (`Keep offline` / download button), not ambient background scraping.
+- Store bytes + metadata + checksum + source version in IndexedDB per authenticated owner; verify size/SHA-256; atomic commit after download; show progress/errors inline.
+- Offline annotations/progress: owner/document-scoped outbox with timestamps/idempotent server updates; deletion tombstones; sync retries; never overwrite newer server state silently.
+- Clearing/removing/sign-out removes offline records and metadata (and caches/session-by-scope); warn before clearing.
+- Offline page lists available downloaded items with remove/read actions, explains when nothing is available; no leaked owner data when signed out.
+- Note limits honestly: browser storage eviction, iOS standalone behavior and background audio cannot be certified from desktop emulation.
+
+## Update UX
+
+- First install: do not treat existing active worker as an update.
+- Provide inline update ready indicator/button in Settings/About; `postMessage({type:'SKIP_WAITING'})` then reload only after controllerchange/user intent.
+- Auto-apply only if hidden/idle and no busy operation per app profile (Reader: no upload/export/annotation/offline work; Buzz: no audio/download/party; Speak: no recording/upload).
+- Never reload during an upload/offline download/annotation save/form dirty state.
+
+## Stack pointers
+
+- SvelteKit: `references/stacks/sveltekit.md` — Reader's `$service-worker` build assets + `PwaManager`; Buzz's `build-precache` embedded manifest + `static/sw.js`.
+- Go embedded vanilla: `references/stacks/vanilla-go-embed.md` — generate versioned shell manifest at build time; keep static handlers and Go embed in sync.
+- Vue/Vite: `references/stacks/vue-tailwind.md` — generate precache manifest at Vite build; no dev caching.
+- React/Vite: `references/stacks/react-tailwind.md` — same, verify CSP/embedded Rust asset serving and no API caching.
+
+## Static gate and browser validation
+
+Run `node scripts/check-pwa.mjs --root <app> --tier <full|shell>` and follow `references/verification.md`:
+
+- Manifest JSON valid, required icons exist (if icons path checked), scope/start correct.
+- Service worker exists, no `/api/`/private cache patterns, cleanup present, update-safe registration.
+- Production build served; Chromium/WebKit check: SW registers, `GET /` works offline fallback, API requests fail cleanly online-only, no console/SW errors, private responses not in Cache Storage, update flow doesn't interrupt busy state.
+- Installability/Javascript offline tests are proxies only; physical iPhone/Android checks are separate and must be stated as untested when not performed.

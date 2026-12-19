@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: orva-settings-panel
+expected_outcome: |
+  Orva gains a Settings subsection using existing semantic tokens/components, complete day/night contrast, accessible progress and typed restore confirmation naming the exact target, inline errors, correct control ladder/touch targets, and tests/browser verification in both themes and screen sizes.

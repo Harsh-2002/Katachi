@@ -1,0 +1,75 @@
+# Screen and state recipes
+
+Use the app profile for exact styling; these are the behavioral/structural expectations for all screens.
+
+## Screen modes
+
+- **Operate** (most app screens): task completion, scanability, native expectations, predictable state. Restraint and consistency win.
+- **Read** (Reader/library/document views, docs): comprehension and calm; reading surface gets the highest craft, chrome recedes.
+- **Persuade / Experience** (landing/showcase): only when explicitly asked for a marketing or expressive surface; do not apply these to homelab apps by default.
+
+## App shells and navigation
+
+- Desktop: persistent sidebar/rail on wide screens with clear active marker; content uses a sensible max frame, not stretched edge-to-edge uncontrolled.
+- Tablet: header or rail appropriate to app; no confusing duplicate navigation.
+- Mobile: bottom tab bar (3–5 items) or top header + sheet; `env(safe-area-inset-bottom/top)` padding; body scroll vs fixed chrome managed deliberately with `dvh`/grid; no hidden horizontal overflow.
+- Active destination shares one clear language (accent tint / pill / marker) from tokens; keyboard focus visible. Provide skip-to-content where chrome is substantial.
+- Preserve loaded content and scroll position during data refresh; avoid layout shifts when async controls resolve.
+
+## Auth and setup
+
+- Calm single-purpose screen, product wordmark/identity from tokens, concise value line.
+- Local break-glass login and OIDC option (e.g. “Sign in with Pocket ID”) clearly separated; inline errors (wrong credentials, unlinked OIDC, setup token); no toast-only errors.
+- Setup/first-run: token field, owner credentials, progress/error inline; no ability to create a second owner when one exists.
+- Never expose secret/token values in the UI after entry; safe autocomplete attributes; rate-limit feedback says retry shortly.
+- Password fields provide show/hide with accessible label; no fake strength theater.
+
+## Library, lists and cards
+
+- Responsive shell: cover/grid or list on mobile, denser rows/grid on desktop; filter/sort/search controls stay reachable.
+- Loading uses layout-matched skeletons; refreshing keeps existing items visible; empty state says what this place is and how to add/find the first item; error state says what failed and how to retry.
+- Every card/list row has a real focusable action target; whole-row click must not break keyboard or nested controls.
+- Actions on a row are reachable on touch; don't hide essential actions behind hover-only reveals.
+- Selection/bulk actions have a persistent bar, count, clear, and confirmation for destructive work.
+
+## Detail, reader, editor, player, recorder
+
+- The content surface leads; chrome recedes or collapses. Support both desktop and compact layouts without jumping layout when chrome toggles.
+- Reading/editor surfaces: readable measure, page/scroll cues, progress saved durably, explicit font/theme controls where app supports; text selection and annotations accessible by keyboard/touch.
+- Media/player: persistent reservations for artwork/player controls (`px`-measured fixed chrome) to prevent reflow; playback controls accessible, queue/now-playing reachable; no update reload mid-playback/download/party.
+- Recorder/voice (Speak): one dominant record action, unmistakable recording/transcribing/error states, offline message says transcription requires connection, transcript copy/save/retry inline; large touch targets and safe areas.
+- Ask Lab surfaces: make request state legible (accepted/pending/result/unreachable/expired) without pretending background push is instant; text/markdown result rendered sanitized; retry uses same request id; status screen works when notifications are unavailable.
+
+## Settings and account
+
+- Group by user-facing task, not by internal subsystem. Short labels/summaries; disclosure for advanced details when appropriate.
+- Theme/appearance: system/light/dark (plus app palettes) immediately previews and persists; no flash; labels show active choice.
+- Destructive zone is isolated with exact consequence copy and confirmation. Never mix destructive controls casually among neutral settings.
+- Storage/backup/auth statuses show real state (enabled/configured/storage up/down) and recovery action; errors inline in the relevant section.
+
+## Forms and dialogs
+
+- Forms: labels above fields, constraints shown before error, inline errors after blur/submit, focus first invalid field; preserve values on failure; disable submit with progress text rather than silent.
+- Custom menus/selects: keyboard operable, fit viewport, single-line legible items; no native select where app forbids it.
+- Dialogs: native `<dialog>`/focus-managed implementation per stack; explicit title; focus trap/restore; Escape/close; destructive confirm names the target; on mobile use full-screen sheet/bottom sheet with safe-area padding; avoid modal-first for simple inline tasks.
+- Popovers direction-aware (don't jump off-screen); close on outside/Escape; restore focus.
+
+## Tables, consoles and data
+
+- Neutral hairline structure; data numbers/counts/IDs in mono + tabular numerals; status via badge token variants with text.
+- Desktop table ↔ mobile card parity: every action/metadata available on mobile; wide tables scroll inside their own container, never page sideways.
+- Skeleton rows match columns/cards; empty state teaches the next action; errors keep existing rows visible and place alert above.
+- Destructive/irreversible operations (delete bucket/key/function, rotate credential) explain effect, require explicit confirmation and show result; avoid “hero metric” template tiles.
+- Long values truncate with accessible full value (title/copy/detail), never silently lose data.
+
+## PWA and offline surfaces
+
+- Offline page uses app identity, lists explicitly downloaded items (if tier supports), clear status and reconnect/retry action; no blank white page.
+- Offline indicator/banner appears near affected section; read-only controls explain “Connect to change” rather than silently failing.
+- Update waiting: inline Settings/About control (“Reload for update”); auto-apply only when hidden/idle and no active upload/recording/playback/annotation; never mid-work reload.
+- Install guidance: non-nagging, in Settings/About; iOS share-sheet instructions where applicable; don't fake Android install prompts on unsupported browsers.
+- Offline downloads show progress, verify checksum/size, store owner-scoped, allow remove/clear with confirmation; logout clears offline data.
+
+## State matrix (minimum)
+
+For every screen check: default, hover (fine pointer), focus-visible, active/pressed, disabled, loading/first load, loading/refresh, empty, error, offline/unavailable, unauth/expired, success confirmation, dark + light, 320/390 mobile, tablet, desktop, 200% text zoom, reduced motion.

@@ -1,0 +1,80 @@
+# House design rules
+
+These are the shared floor across all Katachi apps. App profiles may add stronger or different identity rules; the profile wins for tokens, typography, shell geometry and PWA tier. Impeccable's `craft-floor.md` also applies during UI edits.
+
+## Character
+
+- Quiet, intentional, operator-first interfaces. Every element earns its place through hierarchy, function, or identity — not decoration.
+- Precision over noise: one strong idea per screen plus excellent details. Homelab tools should feel calm and trustworthy; reading/media apps may carry warmth and atmosphere through type and palette.
+- Distinct per app, consistent in behavior: Reader is Daylight/Lamplight, Buzz is Mono default with opt-in palettes, Speak is minimal Inter/Devanagari, Orva is warm graphite/violet, Cairn is neutral Geist utility. Never paste one app's visual skin into another.
+- Prefer the product's own words. Reject generic AI-SaaS templates, marketing copy and invented claims.
+
+## Color and tokens
+
+- Source of truth is the app's `DESIGN.md` + token file (`tokens.css`, `global.css`, `style.css`, `globals.css`, etc.).
+- Components consume semantic tokens only; no hard-coded hex/oklch/rgb values, shadows, radii or spacing in component styles (except data visualizations/asset SVG defined in the profile).
+- One accent role + semantic danger/warning/success/info. Color carries meaning; do not assign green/red/blue to decoration.
+- Both light and dark themes define the same token set. Night/day pairings must be designed together, not inverted mechanically.
+- Contrast floor: text and meaningful UI ≥4.5:1 (large text ≥3:1); aim AAA for body/muted text where it does not fight the task. Check placeholder, disabled-adjacent and muted text explicitly.
+- Borders before shadows: 1px hairlines/full borders create structure; reserve shadow for floating layers (dialogs, menus, popovers) unless the app profile defines another system.
+- No gradients as structure or decoration, gradient text, glass blur, neon glows, colored side-accent stripes >1px on cards, or color-only status coding. Status needs text/icon too.
+- Browser surfaces belong to the design: selection, caret, focus ring, scrollbars (where visible), underlines, numerals.
+
+## Typography
+
+- Fonts are bundled locally (`@fontsource*` or `@font-face` from app `static/`); never fetch fonts from a CDN.
+- Use the app's display/body/mono families. Mono is for code, IDs, paths, keys, sizes and tabular measurements — not costume.
+- Fixed, readable type scale per app. Do not introduce fluid `clamp()` into Cairn or other profiles that forbid it; respect app-specific scale and root size.
+- Keep body measure comfortable (≈65–75ch) and headings balanced; no all-caps labels except short statuses where the profile already does it.
+- Tabular numerals for counts, progress, sizes, durations and identifiers.
+- No tiny unreadable labels or placeholder text below contrast floor.
+
+## Layout, spacing and depth
+
+- Use the app's spacing/radii tokens. Default base rhythm is 4/8/12/16/24/32/48; larger separation before sections than after headings.
+- Mobile-first: no horizontal page overflow at 320px; use `100dvh` (or `100svh`) for full-height shells, `env(safe-area-inset-*)` for physical edges, and dedicated scroll areas for wide tables/code.
+- Breakpoints are app-specific (Reader/Buzz 600/1024 shell logic; Orva/Cairn Tailwind defaults); never invent one-off breakpoints casually.
+- Tables/cards: every desktop action and identifier must remain reachable on mobile (stacked cards or equivalent). No misleading truncation of required actions.
+- Avoid nested cards and cards-inside-cards. Use grouping, whitespace and hairlines; use cards only when they represent a real repeated object or contained tool.
+- Flex children holding text need `min-width: 0`; long identifiers wrap or scroll in their own container.
+
+## Components and states
+
+- Buttons/controls follow the app's control ladder; one primary action per screen where practical. Icon-only buttons require accessible names and icon stroke consistency.
+- Inputs/selects: visible label, hint, inline error linked to field, good focus state, 16px minimum font on coarse pointers to avoid iOS zoom. No native `<select>` for custom app UI.
+- Dialogs/sheets: labelled heading, focus trapped and restored, Escape/close, mobile bottom/full sheet, destructive actions state the exact target and require confirmation (typed confirmation if the app uses it).
+- Menus/popovers: fit viewport, legible single-line items, keyboard navigation, no clipped labels.
+- Tables/lists: real semantic tables or lists; row navigation via focusable control; sticky headers where useful; loading skeletons match final geometry; empty and error states stay inside the section/card.
+- Feedback is inline and near the affected element. Toasts are only for brief non-blocking confirmation if the app already uses them; never the only place an error or recovery appears.
+- Forms preserve input on failure, disable actions with progress text, and avoid layout shifts.
+- Loading: skeleton geometry matches content; preserve loaded content during background refresh; do not replace the page with a spinner on refresh.
+- Error/empty/offline: copy states what happened and the next action; never show raw exception/stack text or a dead end.
+
+## Interaction, motion, accessibility
+
+- Every action keyboard accessible in logical order; visible focus ring; skip link where chrome is complex; dialogs restore focus to opener.
+- Touch targets ≥44×44px on coarse pointers; icon can stay visually smaller; hover effects only on fine pointers.
+- Motion 120–220ms with app easing, state/opacity/transform only; never animate layout width/height/padding; respect `prefers-reduced-motion`.
+- Respect `prefers-color-scheme` when the app follows system; resolve explicit preference before first paint and avoid theme flash.
+- Semantic structure: one `main` landmark, labelled nav/dialogs, correct headings/buttons vs links, ARIA tabs only with real tabpanels.
+- Verify at 200% text zoom; text must reflow, not clip or overlap controls.
+
+## Copy
+
+- Short, natural, sentence-case English. Controls name the action; avoid vague “Submit/OK”.
+- Errors name the problem and the recovery, inline. No blame, no “Something went wrong” dead ends.
+- Do not use marketing claims, invented status or fake telemetry. State actual state (offline, pending, unavailable).
+- Keep confirmation copy explicit about irreversible targets and consequences.
+
+## Privacy and safety
+
+- Never render real household data, personal documents, tokens, credentials, private bucket URLs or internal secrets in screens/fixtures.
+- Use synthetic fixtures/tests; screenshots must not contain private data.
+- Offline stores are owner-scoped, verified, explicit downloads; clear them on logout.
+- Never cache authenticated/private/API responses in Cache Storage; never expose filesystem paths or direct private object-store URLs in the browser.
+- Destructive actions confirm the target and delete the source-of-truth object first where applicable; never imply success before it happens.
+
+## Verification
+
+- Build the whole slice first; then inspect desktop + mobile and both themes together, fix all findings in one batch, one confirmation pass maximum.
+- Follow `references/verification.md`: the actual rendered result is evidence; a passing unit test alone is not UI proof.

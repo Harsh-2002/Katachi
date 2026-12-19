@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: buzz-queue-sheet
+expected_outcome: |
+  Buzz gets an accessible mobile sheet/menu for queue actions that uses the existing palette tokens and player geometry, preserves desktop behavior, keeps actions/metadata parity, and passes Buzz checks and narrow-screen/theme verification.

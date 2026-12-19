@@ -1,0 +1,13 @@
+{
+  "name": "katachi",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Private house UI and PWA design skill for l3b apps",
+  "scripts": {
+    "validate": "node scripts/validate-skill.mjs",
+    "validate:evals": "node scripts/validate-evals.mjs",
+    "check:pwa": "node scripts/check-pwa.mjs",
+    "test": "node --test tests/"
+  }
+}

@@ -1,0 +1,63 @@
+# Session handoffs and merge protocol
+
+## Status
+
+- Foundation repo created and validated locally; **no other session has been contacted or modified yet**.
+- `Reader` profile is seeded from the Reader repo (maintained here).
+- `Buzz`, `STT`, `Lab`, `Orva`, `Cairn` profiles are **seed drafts** awaiting their session's contribution and review.
+- `Lab` scope is unresolved (Ask Lab UI/PWA vs Homelab console/dashboard vs both).
+
+## Participant map
+
+| Session | Workspace/repo | Profile to review | What to ask for |
+| --- | --- | --- | --- |
+| Reader (this) | `Reader` | `references/apps/reader.md` | Maintainer/synthesizer; verify own profile after merges |
+| Buzz | `Buzz` | `references/apps/buzz.md` | Confirm palette/theme model, player shell, offline/update rules, missing DESIGN.md, tests |
+| STT | `Speak` (session runs in `Homelab`) | `references/apps/speak.md` | Confirm tokens/theme, recorder states, Go embed/PWA constraints, any UI changes/VoxNexus |
+| Lab | `Homelab` / `Speak` | `references/apps/lab.md` | **State scope** (Ask Lab view vs Homelab UI), desired screens/identity, Ask Lab lifecycle/copy, PWA tier |
+| Orva | `Orva` | `references/apps/orva.md` | Confirm theme/token/contrast/responsive contracts, PWA embed constraints, test expectations |
+| Cairn | `Cairn` | `references/apps/cairn.md` | Confirm component vocabulary/tokens, destructive patterns, PWA embed/CSP constraints, tests |
+
+## Standard contribution brief
+
+Send one session at a time (existing session, no new session server), ask for **research/reply only**, and state clearly not to modify its app repo or any files. Capture the reply into this repo's `contributions/<session>.md` after review; never include secrets/personal data.
+
+```text
+Katachi is the private house UI + PWA design skill at /home/dev/Katachi. This is a research/handoff contribution request — do not edit your app repository or any other files; reply with your contribution only.
+
+Read SKILL.md, references/house-rules.md, references/pwa.md, references/verification.md, and references/apps/<your-app>.md. Inspect your app's current design docs, tokens/CSS, route/screen inventory, tests, and PWA implementation.
+
+Reply in Markdown with:
+1. Scope: confirm the workspace/app(s) and screens this profile should own (Lab: state the Ask Lab/Homelab UI scope explicitly).
+2. Corrections/additions to the seeded profile (facts, tokens, typography, shell/navigation, states, anti-patterns), with file paths and commit references.
+3. 3–6 hard-won UI/PWA lessons or edge cases that should be shared house rules or stack notes.
+4. Current PWA tier/gaps and the safe offline/update model for this app (never cache private/API data unless explicitly designed).
+5. Verification commands and pass criteria that actually run in your repo.
+6. Anything in Katachi v0.1 that conflicts with your app or is missing.
+Use synthetic examples only; never include credentials, personal data, or private URLs. Note uncertainty rather than guessing.
+```
+
+## Merge protocol
+
+1. Receive the contribution; save verbatim (redacting any accidental sensitive detail) under `contributions/<session>.md` outside the installed skill root.
+2. Review against the app repository at its current commit; live code/`DESIGN.md` wins over stale prose or session memory.
+3. Update the app profile's identity/rules/PWA/verification sections; change `status` to `reviewed (YYYY-MM-DD, <session>)`; record source paths/commit in provenance.
+4. Move durable shared lessons into `house-rules.md`/`screens.md`/`pwa.md`/stack file; keep app-specific values in the app profile. Do not copy volatile token tables if the repo's `DESIGN.md`/tokens are authoritative.
+5. If a contributor raises a conflict (e.g. ID names, offline guarantees, framework preference), document the decision in `docs/DECISIONS.md`/commit message; do not silently flatten identity.
+6. Run validators/tests; commit per logical merge; maintain attribution without claiming unverified contributions.
+7. After all profiles are merged, run the capability and trigger evaluations in `docs/EVALUATION.md`; only then install/publish (symlink is local install; OpenViking shared publication needs explicit approval).
+
+## Handoff dispatch log
+
+Track actual sends and responses here:
+
+| Session | Sent at | Session/run reference | Reply saved | Reviewed/merged |
+| --- | --- | --- | --- | --- |
+| Reader (maintainer) | n/a | this session | n/a | seeded; pending recheck |
+| Buzz | not yet | — | — | — |
+| STT | not yet | — | — | — |
+| Lab | not yet | — | — | — |
+| Orva | not yet | — | — | — |
+| Cairn | not yet | — | — | — |
+
+Do not dispatch until the owner/base skill is ready; when dispatching, use one session at a time and record the real run reference/outcome. Any temporary/test sessions created during later evaluations must be deleted when finished.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: speak-shell-pwa
+expected_outcome: |
+  Speak gains a shell-only Tier 1 PWA (manifest/icons/theme color/offline fallback/SW) through its Go-embedded frontend build, with no framework rewrite, no transcript/API caching and an update flow that waits for recording/upload safety. Checks/build and browser offline/update tests pass in both themes.

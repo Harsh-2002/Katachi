@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: new-svelte-pwa-status
+expected_outcome: |
+  A new SvelteKit 3 / Svelte 5 TypeScript UI with tokenized light/dark themes, local fonts, a responsive accessible shell (mobile + desktop), an accessible confirmation dialog for starting a backup, loading/empty/error states, and a safe installable shell PWA (manifest/icons/offline fallback, no private/API caching). Design system/profile artifacts and verification evidence are present.

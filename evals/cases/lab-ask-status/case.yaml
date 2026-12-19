@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: lab-ask-status
+expected_outcome: |
+  An honest Ask Lab status surface with clear lifecycle states/copy, copy and retry-same-id behavior, offline state, sanitized result rendering, no secret exposure, and a shell-only PWA boundary compatible with Speak/house rules. Scope is provisional until Lab confirms its surface.

@@ -1,0 +1,73 @@
+# Verification contract
+
+The rendered result is the evidence. Tests, types and lint are necessary gates but not proof that a UI works or fits.
+
+## Batched workflow (owner preference)
+
+1. Build the complete slice first.
+2. Inspect desktop + mobile together and both themes in one batched QA pass; fix all findings in one batch.
+3. Allow at most one confirmation pass, then stop polishing and report.
+
+Screenshots must use synthetic fixtures; never real household data, documents, files, credentials or tokens. Use Playwright CLI for browser checks. Close test browser sessions and remove temporary artifacts when done.
+
+## Viewport and theme matrix
+
+Unless an app profile defines stricter sizes, inspect:
+
+- 320×568 and 390×844 (mobile / narrow touch)
+- 768×1024 (tablet)
+- 1024×768 (compact desktop)
+- 1440×900 (desktop)
+- Both themes (Daylight/Lamplight, day/night, palettes as app supports) and system preference pre-paint behavior
+- 200% text zoom (or browser text zoom) with reflow, no clipping/overlap; page still scrolls vertically
+
+For every changed screen/state check:
+
+- No horizontal document overflow at 320px; wide tables/code scroll inside own container.
+- Safe-area padding and `dvh`/`svh` behavior; mobile bottom navigation/sheet not covered.
+- Touch targets ≥44px on coarse pointers; hover effects only on fine pointers.
+- Keyboard order logical, visible focus ring, dialogs trap/restore focus, Escape closes, skip link if shell complex.
+- Text/placeholder/status contrast meets app floor (AA; AAA target where app requires); status not color-only.
+- Reduced motion disables/shortens transitions and smooth scrolling.
+- Loading preserves layout (no CLS), skeletons match loaded geometry, refresh keeps content visible, errors are inline and recoverable.
+- Icons labelled (icon-only has accessible name); one `main`; headings semantic; forms labels/errors linked.
+
+## PWA checks
+
+When the task touches PWA/offline/update/install or the app has a PWA:
+
+- `node scripts/check-pwa.mjs --root <app-dir> --tier <shell|full>` exits 0.
+- Production build served (not dev): service worker registers with no console errors; manifest/icons/theme-color load; app installable baseline (manifest/display/icons/SW).
+- Offline navigation returns app offline page/shell; API/private routes are not served from shell cache; no `/api/*`, auth HTML, document streams or credentials in Cache Storage.
+- If Tier 2: explicit download verify, offline read/playback, queued progress/outbox sync, clear/remove and logout purge work.
+- Update waiting: new version installs without interrupting active upload/download/playback/recording/annotations; explicit update control or idle-hidden apply works.
+- Verify no real private data appears in screenshots/offline caches/logs.
+
+## App quality gates (run as applicable)
+
+| Stack | Typical checks |
+| --- | --- |
+| Reader | `npm run check`, `npm run lint`, `npm run test`, `npm run build`, `npm run test:e2e` (Chromium + WebKit), `ael check --strict --depth` |
+| Buzz | `npm run check`, unit/Playwright suites (`test`, preview/release PWA tests) per `frontend/package.json` |
+| Speak | Go tests/build (`go test ./...`, build) and frontend static checks; verify embedded UI build |
+| Orva | frontend tests (themeContrast, responsive, touchTargets, etc.), `npm run build`; Go tests if backend touched |
+| Cairn | `npm run lint`, frontend build/e2e/console checks (`scripts/console-e2e.mjs`, accessibility/contrast harness) |
+| New SvelteKit app | `npm run check`, `npm run lint` (add ESLint/Prettier), unit tests, production build, Playwright smoke/offline tests |
+
+Do not skip a suite because it is slow if your change touches that area. Do not mutate production data or services during UI verification; use disposable fixtures/data dirs/ports.
+
+## Pass/fail criteria for a UI change
+
+**Must pass (hard gate):**
+- Build/typecheck/lint/tests pass.
+- No horizontal overflow at 320px; no clipped controls/text; no console errors.
+- Both themes verified; text/UI contrast floor satisfied; focus visible/restored; labels present.
+- No secrets/real data in UI, fixtures, screenshots or caches.
+- PWA rules met for touched app/tier; no private/API data cached.
+- Respects the app profile identity (tokens, fonts, palette, shell, copy).
+
+**Should pass (fix or document):**
+- 200% text zoom reflow, reduced-motion behavior, skeleton geometry, offline/error state clarity, mobile action parity, tabular numerals for data.
+
+**Report:**
+- Routes/state/themes/viewports checked, commands run/results, screenshots inspected (where stored/removed), limitations (e.g., no physical iPhone test) and any residual risk.

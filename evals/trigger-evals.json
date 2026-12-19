@@ -1,0 +1,22 @@
+[
+  {"query": "make the Reader settings page feel cleaner on a phone and keep both themes consistent", "should_trigger": true},
+  {"query": "add a mobile queue sheet to Buzz without breaking the desktop player", "should_trigger": true},
+  {"query": "make Speak installable on my iPhone without caching transcripts", "should_trigger": true},
+  {"query": "build a new private backup dashboard PWA in Svelte for my homelab", "should_trigger": true},
+  {"query": "the Orva deployments table overflows on small screens — fix it and keep the dark and day themes right", "should_trigger": true},
+  {"query": "the Cairn delete bucket dialog needs clearer copy and a safer confirmation", "should_trigger": true},
+  {"query": "review the new settings screen for contrast, focus, and empty states", "should_trigger": true},
+  {"query": "why does Reader reload while I'm annotating after a deploy? fix the PWA update flow", "should_trigger": true},
+  {"query": "create a simple notes app screen that matches our house UI style", "should_trigger": true},
+  {"query": "our new dashboard's light theme looks like inverted dark mode — fix the design tokens and mobile layout", "should_trigger": true},
+  {"query": "add a REST endpoint that deletes a document and its S3 object safely", "should_trigger": false},
+  {"query": "write a SQLite migration for the jobs table", "should_trigger": false},
+  {"query": "run the backtest for a 20/50 moving-average strategy on RELIANCE", "should_trigger": false},
+  {"query": "summarise the architecture docs into a short README", "should_trigger": false},
+  {"query": "fix the Go context cancellation leak in the Speak transcription worker", "should_trigger": false},
+  {"query": "configure Caddy to reverse proxy the new service on port 443", "should_trigger": false},
+  {"query": "optimise the SQLite VACUUM INTO backup query", "should_trigger": false},
+  {"query": "write unit tests for the token matching helper", "should_trigger": false},
+  {"query": "update the deployment runbook with the new container digest", "should_trigger": false},
+  {"query": "research Pocket ID OIDC discovery and token endpoint behaviour", "should_trigger": false}
+]

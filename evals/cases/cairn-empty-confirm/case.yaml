@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: cairn-empty-confirm
+expected_outcome: |
+  Cairn uses its neutral hairline/Geist system and shared components for a calm teaching empty state and an explicit typed-delete confirmation naming the bucket and consequence, with keyboard/focus, mobile/desktop, light/dark and existing checks passing.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: reader-offline-sync-state
+expected_outcome: |
+  Reader preserves its token system and Daylight/Lamplight + reader tone rules, presents pending/offline/sync-failed state inline near the affected area, provides a clear retry/sync action with honest status, and keeps offline data owner-scoped and safe. Verification covers both themes, mobile/desktop, keyboard/focus and reduced motion.
