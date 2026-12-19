@@ -70,7 +70,7 @@ sources:
 ## Verification
 
 ```bash
-cd /home/dev/Cairn/web
+cd web
 npm ci
 npm run lint          # eslint + browser-path-regression + node --test download-filename/policy/console-state/live-stream-race/markdown-bounds/oidc
 npm run build         # tsc -b && vite build → web/dist/index.html referencing ./assets/...
