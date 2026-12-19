@@ -44,14 +44,15 @@ Use the app profile for exact styling; these are the behavioral/structural expec
 
 - Group by user-facing task, not by internal subsystem. Short labels/summaries; disclosure for advanced details when appropriate.
 - Theme/appearance: system/light/dark (plus app palettes) immediately previews and persists; no flash; labels show active choice.
+- Write-only/auth-gated panels: never display a saved secret; show explicit set/not-set/replace/clear states, permission-gated sections hidden on 401/403/404 (not misleading retry), inline status/errors with focus.
 - Destructive zone is isolated with exact consequence copy and confirmation. Never mix destructive controls casually among neutral settings.
 - Storage/backup/auth statuses show real state (enabled/configured/storage up/down) and recovery action; errors inline in the relevant section.
 
 ## Forms and dialogs
 
 - Forms: labels above fields, constraints shown before error, inline errors after blur/submit, focus first invalid field; preserve values on failure; disable submit with progress text rather than silent.
-- Custom menus/selects: keyboard operable, fit viewport, single-line legible items; no native select where app forbids it.
-- Dialogs: native `<dialog>`/focus-managed implementation per stack; explicit title; focus trap/restore; Escape/close; destructive confirm names the target; on mobile use full-screen sheet/bottom sheet with safe-area padding; avoid modal-first for simple inline tasks.
+- Custom menus/selects: keyboard operable, fit viewport, single-line legible items. Prefer custom accessible controls/forms; native `<select>` allowed only where the app profile documents a tested styled platform-picker exception (e.g. Buzz `.select-pill`), never unstyled.
+- Dialogs: native `<dialog>` or focus-managed implementation per stack/profile; explicit label/description; focus trap/restore; Escape/close; destructive confirm names the target; on mobile use full-screen sheet/bottom sheet with safe-area padding; avoid modal-first for simple inline tasks. Legacy `window.confirm` only as an app-profile exception; inline confirmation preferred for account unlink actions.
 - Popovers direction-aware (don't jump off-screen); close on outside/Escape; restore focus.
 
 ## Tables, consoles and data

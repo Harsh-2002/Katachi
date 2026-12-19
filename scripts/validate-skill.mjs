@@ -132,10 +132,10 @@ export function validateSkill(root) {
       }
     }
   }
-  // A skill must not depend on machine-specific absolute paths (docs/README may document local install).
+  // A skill must not depend on machine-specific absolute paths (docs/README/contributions may document local paths).
   for (const file of [skillPath, ...files]) {
     const rel = relative(root, file);
-    if (rel.startsWith('docs/') || rel === 'README.md' || rel.startsWith('evals/') || rel.startsWith('tests/')) continue;
+    if (rel.startsWith('docs/') || rel.startsWith('contributions/') || rel === 'README.md' || rel.startsWith('evals/') || rel.startsWith('tests/')) continue;
     const text = fs.readFileSync(file, 'utf8');
     if (/\/home\/dev\//.test(text)) add('warning', 'absolute-path', `${rel} contains /home/dev path; keep skill files portable`);
   }

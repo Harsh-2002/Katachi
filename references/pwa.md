@@ -17,7 +17,7 @@ Do not downgrade Tier 2 when touching Reader/Buzz; do not introduce document/dat
 - Icons: at least 192×192 and 512×512 PNG `purpose: "any"`, plus 512×512 maskable PNG; matching Apple touch icon/favicon; colors follow app identity (Reader/Buzz dark charcoal etc.).
 - Link manifest from HTML (`<link rel="manifest" ...>`); set `<meta name="theme-color">` and update it with active theme where supported.
 - `viewport-fit=cover` for full-bleed mobile shell; safe-area padding in CSS.
-- Buzz-style palette manifests: if the app ships per-palette manifests, keep start/scope/display/icons identical and only theme/background/identity differ.
+- Multi-palette manifests: when the app ships per-palette manifests (e.g. Buzz's eight), keep `id`, name, start/scope, display, icon sizes/purpose/geometry and shortcut structure identical; only theme/background and palette-specific icon `src` paths may differ. Validate every manifest, not just the default.
 - Optional shortcuts only for real top-level destinations (e.g. Library, Notes); no fake shortcuts.
 
 ## Service worker rules
@@ -35,14 +35,15 @@ Do not downgrade Tier 2 when touching Reader/Buzz; do not introduce document/dat
 - Downloads are explicit user actions (`Keep offline` / download button), not ambient background scraping.
 - Store bytes + metadata + checksum + source version in IndexedDB per authenticated owner; verify size/SHA-256; atomic commit after download; show progress/errors inline.
 - Offline annotations/progress: owner/document-scoped outbox with timestamps/idempotent server updates; deletion tombstones; sync retries; never overwrite newer server state silently.
-- Clearing/removing/sign-out removes offline records and metadata (and caches/session-by-scope); warn before clearing.
-- Offline page lists available downloaded items with remove/read actions, explains when nothing is available; no leaked owner data when signed out.
+- Clearing/removing/sign-out clears offline records and metadata by default. Profile-documented exception: Buzz retains downloads/offline audio namespaced per account across sign-out/account switch (inaccessible to other accounts, removable in Settings) while purging catalog/art caches. Never share/download cache keys across accounts.
+- Offline likes/progress writes may be optimistic/queued (idempotent, last-write conflict policy stated); server remains authoritative. Do not call all offline mutations read-only when a profile implements an outbox.
+- Offline page lists available downloaded items with remove/read actions, explains when nothing is available; no leaked owner data when signed out; avoid hard-coded fallback colors (tokenize or document emergency fallback).
 - Note limits honestly: browser storage eviction, iOS standalone behavior and background audio cannot be certified from desktop emulation.
 
 ## Update UX
 
 - First install: do not treat existing active worker as an update.
-- Provide inline update ready indicator/button in Settings/About; `postMessage({type:'SKIP_WAITING'})` then reload only after controllerchange/user intent.
+- Provide inline update ready indicator/button in the profile's documented location (Reader Settings/About; Buzz Settings → App) and `postMessage({type:'SKIP_WAITING'})`, then reload only after controllerchange/user intent.
 - Auto-apply only if hidden/idle and no busy operation per app profile (Reader: no upload/export/annotation/offline work; Buzz: no audio/download/party; Speak: no recording/upload).
 - Never reload during an upload/offline download/annotation save/form dirty state.
 

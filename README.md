@@ -8,8 +8,8 @@ Katachi **composes with** the installed Impeccable skill: Impeccable handles per
 
 ## Status
 
-- `0.1.0` foundation: draft skill, six seeded app profiles (Lab scope pending confirmation), static validators, eval cases, research/evaluation docs, handoff briefs.
-- Not yet completed: contributions/reviews from the other five sessions (`Buzz`, `STT`, `Lab`, `Orva`, `Cairn`), full model-in-the-loop evaluations, and account-wide OpenViking publication.
+- `0.1.0` foundation: draft skill, six seeded app profiles (Buzz reviewed/merged; Lab scope pending; Reader/STT/Orva/Cairn pending contributions), static validators, eval cases, research/evaluation docs, handoff briefs.
+- Not yet completed: contributions/reviews from the remaining sessions (`STT`, `Lab`, `Orva`, `Cairn`), full model-in-the-loop evaluations, and account-wide OpenViking publication.
 - Local only: no Git remote configured, no push.
 
 ## Layout
@@ -24,6 +24,7 @@ references/
   stacks/                      # sveltekit, vanilla-go-embed, vue-tailwind, react-tailwind
   apps/                        # reader, buzz, speak, lab, orva, cairn
 assets/design-profile.template.md
+contributions/                 # raw reviewed session handoff replies (e.g. buzz.md)
 scripts/
   validate-skill.mjs           # structure/frontmatter/links/secrets validator
   validate-evals.mjs           # eval case + trigger set validator

@@ -36,8 +36,8 @@ For every changed screen/state check:
 
 When the task touches PWA/offline/update/install or the app has a PWA:
 
-- `node scripts/check-pwa.mjs --root <app-dir> --tier <shell|full>` exits 0.
-- Production build served (not dev): service worker registers with no console errors; manifest/icons/theme-color load; app installable baseline (manifest/display/icons/SW).
+- `node scripts/check-pwa.mjs --root <app-dir> --tier <shell|full>` exits 0; when an app ships multiple manifests (Buzz) all are validated, and profile-specific browser suites remain authoritative for generated icons/precache content.
+- Production build served (not dev): service worker registers with no console errors; manifest/icons/theme-color load; app installable baseline (manifest/display/icons/SW). Native/embedded builds (Go/Rust) verify SW/manifest headers and base path in the served binary.
 - Offline navigation returns app offline page/shell; API/private routes are not served from shell cache; no `/api/*`, auth HTML, document streams or credentials in Cache Storage.
 - If Tier 2: explicit download verify, offline read/playback, queued progress/outbox sync, clear/remove and logout purge work.
 - Update waiting: new version installs without interrupting active upload/download/playback/recording/annotations; explicit update control or idle-hidden apply works.
@@ -48,13 +48,15 @@ When the task touches PWA/offline/update/install or the app has a PWA:
 | Stack | Typical checks |
 | --- | --- |
 | Reader | `npm run check`, `npm run lint`, `npm run test`, `npm run build`, `npm run test:e2e` (Chromium + WebKit), `ael check --strict --depth` |
-| Buzz | `npm run check`, unit/Playwright suites (`test`, preview/release PWA tests) per `frontend/package.json` |
+| Buzz | `npm run check`, `npm run test:unit`, `npm run build`, `npm test`, `npm run test:preview`, `npm run test:release`, targeted OIDC/login/settings suites; baseline drift is recorded in profile |
 | Speak | Go tests/build (`go test ./...`, build) and frontend static checks; verify embedded UI build |
 | Orva | frontend tests (themeContrast, responsive, touchTargets, etc.), `npm run build`; Go tests if backend touched |
 | Cairn | `npm run lint`, frontend build/e2e/console checks (`scripts/console-e2e.mjs`, accessibility/contrast harness) |
 | New SvelteKit app | `npm run check`, `npm run lint` (add ESLint/Prettier), unit tests, production build, Playwright smoke/offline tests |
 
 Do not skip a suite because it is slow if your change touches that area. Do not mutate production data or services during UI verification; use disposable fixtures/data dirs/ports.
+
+For integrated apps, run the profile's real browser suites in addition to static checks. Record pre-existing baseline failures separately: rerun failed specs on a fresh fixture state and compare with the clean baseline commit before calling something a regression (shared mutable fixtures can cascade failures).
 
 ## Pass/fail criteria for a UI change
 

@@ -17,7 +17,7 @@ These are the shared floor across all Katachi apps. App profiles may add stronge
 - Both light and dark themes define the same token set. Night/day pairings must be designed together, not inverted mechanically.
 - Contrast floor: text and meaningful UI ≥4.5:1 (large text ≥3:1); aim AAA for body/muted text where it does not fight the task. Check placeholder, disabled-adjacent and muted text explicitly.
 - Borders before shadows: 1px hairlines/full borders create structure; reserve shadow for floating layers (dialogs, menus, popovers) unless the app profile defines another system.
-- No gradients as structure or decoration, gradient text, glass blur, neon glows, colored side-accent stripes >1px on cards, or color-only status coding. Status needs text/icon too.
+- No decorative gradients as structure, gradient text, glass blur, neon glows, colored side-accent stripes >1px on cards, or color-only status coding. Functional/art-derived gradients documented by an app profile (Buzz cover-tone backdrop, progress meters, edge masks; Reader cover/content color) are allowed. Status needs text/icon too.
 - Browser surfaces belong to the design: selection, caret, focus ring, scrollbars (where visible), underlines, numerals.
 
 ## Typography
@@ -41,8 +41,9 @@ These are the shared floor across all Katachi apps. App profiles may add stronge
 ## Components and states
 
 - Buttons/controls follow the app's control ladder; one primary action per screen where practical. Icon-only buttons require accessible names and icon stroke consistency.
-- Inputs/selects: visible label, hint, inline error linked to field, good focus state, 16px minimum font on coarse pointers to avoid iOS zoom. No native `<select>` for custom app UI.
-- Dialogs/sheets: labelled heading, focus trapped and restored, Escape/close, mobile bottom/full sheet, destructive actions state the exact target and require confirmation (typed confirmation if the app uses it).
+- Inputs/selects: visible label, hint, inline error linked to field, good focus state, 16px minimum font on coarse pointers to avoid iOS zoom. Prefer custom accessible controls; native `<dialog>` is allowed with labels/focus management, and a styled native `<select>` only where the app profile documents a tested platform-picker exception (e.g. Buzz `.select-pill`).
+- Dialogs/sheets: labelled heading, focus trapped and restored, Escape/close, mobile bottom/full sheet, destructive actions state the exact target and require confirmation (typed confirmation where the app uses it, inline confirmation preferred for account linking; legacy `window.confirm` only as an app-profile exception). Never use native `alert()`.
+- Write-only/secret surfaces (OIDC client secrets etc.): never echo a stored secret; expose explicit states (`Secret set`, `No secret stored`, replace/clear), disable conflicting controls while typing, show permission-gated sections only when authorized (hide on 401/403/404 with honest messaging; Retry only for transport errors), and keep focus on inline error/status.
 - Menus/popovers: fit viewport, legible single-line items, keyboard navigation, no clipped labels.
 - Tables/lists: real semantic tables or lists; row navigation via focusable control; sticky headers where useful; loading skeletons match final geometry; empty and error states stay inside the section/card.
 - Feedback is inline and near the affected element. Toasts are only for brief non-blocking confirmation if the app already uses them; never the only place an error or recovery appears.
@@ -54,7 +55,7 @@ These are the shared floor across all Katachi apps. App profiles may add stronge
 
 - Every action keyboard accessible in logical order; visible focus ring; skip link where chrome is complex; dialogs restore focus to opener.
 - Touch targets ≥44×44px on coarse pointers; icon can stay visually smaller; hover effects only on fine pointers.
-- Motion 120–220ms with app easing, state/opacity/transform only; never animate layout width/height/padding; respect `prefers-reduced-motion`.
+- Motion 120–220ms with app easing, state/opacity/transform; never animate content layout width/height/padding. A deliberate shell-geometry transition (e.g. desktop sidebar collapse) is allowed only if profile-documented, user-triggered and disabled on first load/reduced motion. Respect `prefers-reduced-motion`.
 - Respect `prefers-color-scheme` when the app follows system; resolve explicit preference before first paint and avoid theme flash.
 - Semantic structure: one `main` landmark, labelled nav/dialogs, correct headings/buttons vs links, ARIA tabs only with real tabpanels.
 - Verify at 200% text zoom; text must reflow, not clip or overlap controls.
@@ -70,7 +71,7 @@ These are the shared floor across all Katachi apps. App profiles may add stronge
 
 - Never render real household data, personal documents, tokens, credentials, private bucket URLs or internal secrets in screens/fixtures.
 - Use synthetic fixtures/tests; screenshots must not contain private data.
-- Offline stores are owner-scoped, verified, explicit downloads; clear them on logout.
+- Offline stores are owner-scoped and verified; default logout/account removal clears them. Retained downloads require explicit profile policy, strict account namespacing, inaccessibility to other accounts, and a remove/clear control (Buzz exception).
 - Never cache authenticated/private/API responses in Cache Storage; never expose filesystem paths or direct private object-store URLs in the browser.
 - Destructive actions confirm the target and delete the source-of-truth object first where applicable; never imply success before it happens.
 

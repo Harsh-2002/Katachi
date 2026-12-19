@@ -69,15 +69,15 @@ Review against the app profile, house rules, accessibility, responsive widths an
 
 ## Non-negotiable house rules
 
-- No gradients, glassmorphism, marketing hero sections, generic card dashboards, nested cards, gradient text, emoji chrome, or animated flourishes.
-- No ad-hoc hard-coded palette values in components. Every color/spacing/radius change goes through tokens.
+- No decorative gradients, glassmorphism, marketing hero sections, generic card dashboards, nested cards, gradient text, emoji chrome, or animated flourishes. Profile-documented functional/art-derived gradients (e.g. Buzz cover-tone/progress/masks) are allowed.
+- No ad-hoc hard-coded palette values in components. Every color/spacing/radius change goes through tokens; pre-paint inline mirrors are permitted only with a drift test/CSP check defined by the stack profile.
 - Both light and dark themes must be complete and verified; respect system preference and explicit choice, resolve theme before first paint.
 - Every interactive control is keyboard reachable, has visible focus, a real label (or `aria-label` for icon-only), and ≥44px touch target on coarse pointers.
-- Custom accessible dialogs/sheets/menus/popovers; never native `<select>`, `alert()`, or `confirm()` for app UI. Preserve focus and return it on close.
+- Dialogs/sheets/menus/popovers have accessible labels, focus trap/restore and Escape/close. Prefer custom controls; native `<dialog>` is allowed when accessible, and a styled native `<select>` or legacy `confirm()` only where the app profile documents a tested exception. Never use native `alert()` in app UI.
 - No horizontal page overflow at 320px; use dynamic viewport units (`dvh`/`svh`), safe-area insets, and real scroll containers for wide content.
 - Skeleton/placeholder geometry matches loaded content; preserve loaded content on refresh; inline errors name the problem and recovery; no layout-shifting spinners.
-- Motion is short (120–220ms), purposeful (state/opacity/transform, never layout size), and collapses under `prefers-reduced-motion: reduce`.
-- PWA service workers cache only the app shell/hashed public assets. Never cache `/api/*`, auth/session pages, document streams, credentials, or private responses; explicit offline downloads are owner-scoped and cleared on logout.
+- Motion is short (120–220ms), purposeful (state/opacity/transform; avoid animating content layout). Profile-documented shell geometry transitions (e.g. Buzz sidebar collapse 180ms, disabled on first load/reduced motion) are allowed.
+- PWA service workers cache only the app shell/hashed public assets. Never cache `/api/*`, auth/session pages, document streams, credentials, or private responses; explicit offline downloads are owner-scoped. Default logout clears user data; an app profile may explicitly retain namespaced downloads with account isolation and a remove control.
 - Use real content and synthetic fixtures in screenshots; never expose household data.
 
 ## App profiles

@@ -31,8 +31,9 @@ const SW_CANDIDATES = [
   'web/static/sw.js',
   'web/src/service-worker.ts'
 ];
-const HTML_CANDIDATES = ['index.html', 'src/app.html', 'frontend/index.html', 'web/index.html', 'web/app.html'];
+const HTML_CANDIDATES = ['index.html', 'src/app.html', 'frontend/index.html', 'frontend/src/app.html', 'web/index.html', 'web/app.html'];
 const PUBLIC_DIRS = ['static', 'public', 'frontend/static', 'frontend', 'frontend/public', 'web/public', 'web/static', 'src'];
+const EXTRA_MANIFEST_DIRS = ['manifests', 'static/manifests', 'frontend/static/manifests', 'frontend/public/manifests', 'web/public/manifests', 'web/static/manifests'];
 
 function parseArgs(argv) {
   const out = { tier: 'shell', json: false };
@@ -116,15 +117,31 @@ export function checkPwa({ root, tier = 'shell', manifest, serviceWorker }) {
   if (!fs.existsSync(resolvedRoot)) return { ok: false, errors: [{ rule: 'root', message: `root not found: ${resolvedRoot}` }], warnings, info, manifest: null, serviceWorker: null };
 
   const manifestPath = findFirst(resolvedRoot, MANIFEST_CANDIDATES, manifest);
+  const manifestPaths = [];
+  if (manifestPath) manifestPaths.push(path.resolve(manifestPath));
+  for (const relDir of EXTRA_MANIFEST_DIRS) {
+    const dir = path.join(resolvedRoot, relDir);
+    if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) continue;
+    for (const name of fs.readdirSync(dir).sort()) {
+      if (!/\.webmanifest$/i.test(name)) continue;
+      const p = path.resolve(dir, name);
+      if (!manifestPaths.includes(p)) manifestPaths.push(p);
+    }
+  }
   let manifestData = null;
-  if (!manifestPath) {
+  if (!manifestPaths.length) {
     add('error', 'manifest', 'no manifest.webmanifest found');
   } else {
-    try {
-      manifestData = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-      validateManifest(manifestData, resolvedRoot, manifestPath, add);
-    } catch (error) {
-      add('error', 'manifest', `manifest JSON invalid: ${error.message}`);
+    for (const p of manifestPaths) {
+      const rel = relativeOrName(resolvedRoot, p);
+      const fileAdd = (severity, rule, message) => add(severity, rule, `${rel}: ${message}`);
+      try {
+        const data = JSON.parse(fs.readFileSync(p, 'utf8'));
+        if (p === manifestPaths[0]) manifestData = data;
+        validateManifest(data, resolvedRoot, p, fileAdd);
+      } catch (error) {
+        add('error', 'manifest', `${rel}: manifest JSON invalid: ${error.message}`);
+      }
     }
   }
 
@@ -194,6 +211,7 @@ export function checkPwa({ root, tier = 'shell', manifest, serviceWorker }) {
     root: resolvedRoot,
     tier,
     manifest: manifestPath ? relativeOrName(resolvedRoot, manifestPath) : null,
+    manifests: manifestPaths.map((p) => relativeOrName(resolvedRoot, p)),
     serviceWorker: swPath ? relativeOrName(resolvedRoot, swPath) : null,
     errors,
     warnings,
@@ -216,7 +234,7 @@ function main() {
   if (args.json) {
     console.log(JSON.stringify(result, null, 2));
   } else {
-    console.log(`${result.ok ? 'PASS' : 'FAIL'} check-pwa: ${result.root} (tier=${result.tier}) manifest=${result.manifest ?? 'missing'} sw=${result.serviceWorker ?? 'missing'} — ${result.errors.length} errors, ${result.warnings.length} warnings`);
+    console.log(`${result.ok ? 'PASS' : 'FAIL'} check-pwa: ${result.root} (tier=${result.tier}) manifests=${result.manifests?.length ?? 0} (${result.manifest ?? 'missing'}) sw=${result.serviceWorker ?? 'missing'} — ${result.errors.length} errors, ${result.warnings.length} warnings`);
     for (const e of result.errors) console.log(`  ERROR ${e.rule}: ${e.message}`);
     for (const w of result.warnings) console.log(`  WARN  ${w.rule}: ${w.message}`);
   }

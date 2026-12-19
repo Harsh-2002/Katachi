@@ -2,9 +2,10 @@
 
 ## Status
 
-- Foundation repo created and validated locally; **no other session has been contacted or modified yet**.
+- Foundation repo created and validated locally.
+- **Buzz** session handoff completed and merged: `contributions/buzz.md` → `references/apps/buzz.md` + house/PWA/SvelteKit/script corrections.
 - `Reader` profile is seeded from the Reader repo (maintained here).
-- `Buzz`, `STT`, `Lab`, `Orva`, `Cairn` profiles are **seed drafts** awaiting their session's contribution and review.
+- `STT`, `Lab`, `Orva`, `Cairn` profiles are **seed drafts** awaiting their session's contribution and review.
 - `Lab` scope is unresolved (Ask Lab UI/PWA vs Homelab console/dashboard vs both).
 
 ## Participant map
@@ -54,7 +55,7 @@ Track actual sends and responses here:
 | Session | Sent at | Session/run reference | Reply saved | Reviewed/merged |
 | --- | --- | --- | --- | --- |
 | Reader (maintainer) | n/a | this session | n/a | seeded; pending recheck |
-| Buzz | not yet | — | — | — |
+| Buzz | 2026-12-20 | existing session `Buzz` (`opencode run --session`); background shell `sh_2902becc8001V6RDdPm6b5pqal` | `contributions/buzz.md` | 2026-12-20: profile reviewed; house/PWA/SvelteKit rules and `check-pwa` multi-manifest support updated |
 | STT | not yet | — | — | — |
 | Lab | not yet | — | — | — |
 | Orva | not yet | — | — | — |
