@@ -7,7 +7,7 @@ Katachi treats PWA as a safety-critical layer: cache only public shell assets; n
 | Tier | Apps | Contract |
 | --- | --- | --- |
 | **Full offline (Tier 2)** | Reader, Buzz | Installable shell + versioned shell cache + explicit owner-scoped offline downloads and offline reading/playback; queued progress/annotation writes sync idempotently when online; logout purges offline stores. |
-| **Shell offline (Tier 1)** | Speak/STT, Lab/Ask Lab, Orva, Cairn | Installable shell + manifest/icons + shell precache + offline fallback page + clear offline states. No application/private data caching; all API/data requests network-only. Optional explicit draft save only if app requires it. |
+| **Shell offline (Tier 1)** | Speak/STT, Orva, Cairn; Lab/Ask Lab only if a UI is built | Installable shell + manifest/icons + shell precache + offline fallback page + clear offline states. No application/private data caching; all API/data requests network-only. Optional explicit draft save only if app requires it. |
 
 Do not downgrade Tier 2 when touching Reader/Buzz; do not introduce document/data caching into Tier 1 apps.
 

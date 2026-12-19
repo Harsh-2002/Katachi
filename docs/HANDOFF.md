@@ -5,9 +5,9 @@
 - Foundation repo created and validated locally.
 - **Buzz** session handoff completed and merged: `contributions/buzz.md` → `references/apps/buzz.md` + house/PWA/SvelteKit/script corrections.
 - **Speak** session handoff completed and merged: `contributions/stt.md` → `references/apps/speak.md` + house/Go-embed/PWA/verification corrections.
+- **Lab** session handoff completed and merged: `contributions/lab.md` → `references/apps/lab.md` + provider-native/cross-repo/privacy/async-state rules. Ask Lab UI/PWA remains a future surface pending owner auth/read API; HA/Immich excluded; Homelab portal is a future idea.
 - `Reader` profile is seeded from the Reader repo (maintained here).
-- `Lab`, `Orva`, `Cairn` profiles are **seed drafts** awaiting their session's contribution and review.
-- `Lab` scope is unresolved (Ask Lab UI/PWA vs Homelab console/dashboard vs both).
+- `Orva`, `Cairn` profiles are **seed drafts** awaiting their session's contribution and review.
 
 ## Participant map
 
@@ -58,7 +58,7 @@ Track actual sends and responses here:
 | Reader (maintainer) | n/a | this session | n/a | seeded; pending recheck |
 | Buzz | 2026-12-20 | existing session `Buzz` (`opencode run --session`); background shell `sh_2902becc8001V6RDdPm6b5pqal` | `contributions/buzz.md` | 2026-12-20: profile reviewed; house/PWA/SvelteKit rules and `check-pwa` multi-manifest support updated |
 | STT | 2026-12-20 | existing session `STT` (`opencode run --session`); background shell `sh_290314c19001a0xx5ogfm5uSK4` | `contributions/stt.md` | 2026-12-20: Speak profile reviewed; house/Go-embed/PWA/verification rules updated |
-| Lab | not yet | — | — | — |
+| Lab | 2026-12-20 | existing session `Lab` (`opencode run --session`); background shell `sh_29037a29200177GiL1775d7vad` | `contributions/lab.md` | 2026-12-20: scope split resolved (Ask Lab future, Homelab portal future idea, HA/Immich excluded); profile + shared rules updated |
 | Orva | not yet | — | — | — |
 | Cairn | not yet | — | — | — |
 

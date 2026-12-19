@@ -8,6 +8,7 @@ These are the shared floor across all Katachi apps. App profiles may add stronge
 - Precision over noise: one strong idea per screen plus excellent details. Homelab tools should feel calm and trustworthy; reading/media apps may carry warmth and atmosphere through type and palette.
 - Distinct per app, consistent in behavior: Reader is Daylight/Lamplight, Buzz is Mono default with opt-in palettes, Speak is minimal Inter/Devanagari, Orva is warm graphite/violet, Cairn is neutral Geist utility. Never paste one app's visual skin into another.
 - Prefer the product's own words. Reject generic AI-SaaS templates, marketing copy and invented claims.
+- Do not skin a third-party app whose interaction model the owner rejected; replace with an owned app only when commissioned. Conversely, keep provider-native UI that the owner explicitly preserves (Home Assistant, Immich); configuration/deploy work is not permission to restyle them.
 
 ## Color and tokens
 
@@ -71,8 +72,8 @@ These are the shared floor across all Katachi apps. App profiles may add stronge
 
 ## Privacy and safety
 
-- Never render real household data, personal documents, tokens, credentials, private bucket URLs or internal secrets in screens/fixtures.
-- Use synthetic fixtures/tests; screenshots must not contain private data.
+- Never commit or share real household data, personal documents, tokens, credentials, private bucket URLs or internal secrets in repositories, shared fixtures or shared screenshots. Shared/committed examples use synthetic fixtures; owner-only local verification on live private surfaces is allowed only when kept in protected/ignored local paths and never shared/committed.
+- Use synthetic fixtures/tests; screenshots in shared artifacts must not contain private data.
 - Never put credentials or private data in persistent storage. Product/route renames must not silently rename or wipe storage keys; inventory localStorage/IndexedDB/cache keys and migrate or keep backward reads (`asr-*` in Speak, legacy `music-theme` in Buzz).
 - Offline stores are owner-scoped and verified; default logout/account removal clears them. Retained downloads require explicit profile policy, strict account namespacing, inaccessibility to other accounts, and a remove/clear control (Buzz exception).
 - Never cache authenticated/private/API responses in Cache Storage; never expose filesystem paths or direct private object-store URLs in the browser.

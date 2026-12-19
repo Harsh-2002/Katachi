@@ -61,11 +61,11 @@ A single "looks good" run is not evidence. Use layers: deterministic static gate
 
 ## 4. Open scope and limits
 
-- **Lab** profile scope is unresolved: Ask Lab currently has no dedicated UI/PWA (relay/shortcut/push only) while the `Lab` session also operates in Homelab. The Lab handoff asks the session to state its UI scope before we finalize its profile and PWA tier.
+- **Lab** scope resolved by its session: Ask Lab UI/PWA is a future owned surface that needs first an owner-authenticated read/status API (only POST relay exists today); Homelab portal replacement is a future idea only; Home Assistant and Immich provider-native UIs are excluded from Katachi reskinning. No Lab repo/design identity exists yet.
 - Buzz/Speak lack a formal `DESIGN.md`; this is an opportunity for their sessions to contribute one via Katachi/Impeccable conventions.
 - PWA capability claims from desktop emulation are not physical-device acceptance (especially iOS standalone/background audio).
 - The initial validators cannot judge visual quality or actual runtime installability; browser and model evals must back them.
 
 ## 5. Current status
 
-Research was read-only. This repository now holds the v0.1 foundation. The **Buzz** and **Speak/STT** session handoffs are complete and merged (`contributions/buzz.md`, `contributions/stt.md` → profiles and shared rule/script corrections). No other OpenCode sessions have been messaged or changed yet; remaining handoff briefs and merge protocol are in `docs/HANDOFF.md`.
+Research was read-only. This repository now holds the v0.1 foundation. The **Buzz**, **Speak/STT**, and **Lab** session handoffs are complete and merged (`contributions/{buzz,stt,lab}.md` → profiles and shared rule/script corrections). No other OpenCode sessions have been messaged or changed yet; remaining handoff briefs and merge protocol are in `docs/HANDOFF.md`.

@@ -38,7 +38,8 @@ Use the app profile for exact styling; these are the behavioral/structural expec
 - Reading/editor surfaces: readable measure, page/scroll cues, progress saved durably, explicit font/theme controls where app supports; text selection and annotations accessible by keyboard/touch.
 - Media/player: persistent reservations for artwork/player controls (`px`-measured fixed chrome) to prevent reflow; playback controls accessible, queue/now-playing reachable; no update reload mid-playback/download/party.
 - Recorder/voice (Speak): one dominant record action, unmistakable recording/transcribing/error states, offline message says transcription requires connection, transcript copy/save/retry inline; large touch targets and safe areas.
-- Ask Lab surfaces: make request state legible (accepted/pending/result/unreachable/expired) without pretending background push is instant; text/markdown result rendered sanitized; retry uses same request id; status screen works when notifications are unavailable.
+- Ask Lab / async assistant surfaces: make request state legible (accepted/pending/approval-needed/result/unreachable/expired/failed) without pretending background push is instant or inventing progress percentages; the full reply may live in the Assistant chat while push is truncated plain text; result rendering sanitized, retry uses same request id; offline state says a connection is needed unless a new offline queue design exists.
+- Provider-native surfaces (Home Assistant, Immich): preserve native cards/theme/configuration; Katachi token/layout rules do not restyle them.
 
 ## Settings and account
 

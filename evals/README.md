@@ -11,7 +11,7 @@ The full pass criteria, trial counts, baselines, trigger thresholds, cost budget
 ## Current status
 
 - Seed suite defined; **not yet executed** against the skill.
-- `lab-ask-status` is provisional until the Lab session confirms its UI/PWA scope.
+- `lab-ask-status` is provisional/blocked until the Lab session's owner-confirmed scope, browser owner-auth and a read/status API exist; do not build UI from the relay's internal queue.
 - Graders use `type: llm`, `focus: trace`, `weight: 1` per the skill-creator schema; deterministic/executable checks should be added as the harness matures (build/tests, manifest/service-worker cache assertions, Playwright overflow/keyboard/contrast checks).
 
 ## Running (future harness)

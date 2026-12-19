@@ -19,7 +19,8 @@ If the repository has a `DESIGN.md` and/or token file, that is the app's design 
 
 ## Operating contract
 
-- Work only in the target app repository. Never edit another app or the Homelab repository from an app task.
+- Work only in the target app repository. Cross-repo surfaces follow the app profile's ownership split (e.g. Ask Lab backend/frontend in Speak, deployment/Caddy/runbook in Homelab); never edit another app or the Homelab repository from an app task unless the request explicitly includes that repo.
+- Provider-native apps (e.g. Home Assistant dashboards, Immich) are out of scope for reskinning: preserve their native UI/theme/configuration; Katachi only applies to owned interfaces or an explicitly commissioned new app.
 - Tokens only: colors, spacing, radii, shadows, type and motion come from the app's token file / `DESIGN.md`, never ad-hoc values in components.
 - Never put secrets, credentials, private bucket URLs, household data or personal documents in UI, fixtures, screenshots, or logs. Use synthetic fixtures.
 - Preserve existing identity and product behavior. Refinement keeps scope; redesign replaces the visual world only when asked.
@@ -87,7 +88,7 @@ Review against the app profile, house rules, accessibility, responsive widths an
 | Reader | `references/apps/reader.md` | `Reader` | Daylight/Lamplight, Geist + Literata/Newsreader, sage/amber; reading library + full offline PWA |
 | Buzz | `references/apps/buzz.md` | `Buzz` | Mono default + Classic/Ocean/Lilac day/night palettes; music shell/player + full PWA |
 | Speak | `references/apps/speak.md` | `Speak` | Voice notes + stats, Inter + Noto Devanagari, warm off-white/near-black; Go-embedded vanilla UI, shell PWA target (reviewed) |
-| Lab / Ask Lab | `references/apps/lab.md` | `Homelab` / `Speak` | Scope pending Lab session confirmation; Ask Lab request/result surface + Homelab conventions |
+| Lab / Ask Lab | `references/apps/lab.md` | `Speak` / `Homelab` / new repo TBD | Reviewed: Ask Lab UI/PWA future (no UI yet, needs auth/read API), Homelab portal future idea; HA/Immich excluded |
 | Orva | `references/apps/orva.md` | `Orva` | Warm graphite/violet night + paper day, Inter/JetBrains Mono; operator console, shell PWA target |
 | Cairn | `references/apps/cairn.md` | `Cairn` | Plain-Spoken Utility: neutral Geist, hairline borders, neutral primary; console, shell PWA target |
 
