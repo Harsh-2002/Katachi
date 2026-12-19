@@ -14,9 +14,9 @@ Do not downgrade Tier 2 when touching Reader/Buzz; do not introduce document/dat
 ## Manifest baseline
 
 - Required fields: `name`, `short_name`, `description`, `id`, `start_url`, `scope`, `display: "standalone"` (or minimal-ui where justified), `background_color`, `theme_color`, icons.
-- Icons: at least 192×192 and 512×512 PNG `purpose: "any"`, plus 512×512 maskable PNG; matching Apple touch icon/favicon; colors follow app identity (Reader/Buzz dark charcoal etc.).
+- Icons: at least 192×192 and 512×512 PNG `purpose: "any"`, plus 512×512 maskable PNG; matching Apple touch icon/favicon; colors follow app identity (Reader/Buzz dark charcoal etc.). For apps with a non-root base path, use relative icon paths (e.g. Orva under `/web/`) so files resolve inside scope.
 - Link manifest from HTML (`<link rel="manifest" ...>`); set `<meta name="theme-color">` and update it with active theme where supported.
-- `viewport-fit=cover` for full-bleed mobile shell; safe-area padding in CSS.
+- `viewport-fit=cover` for full-bleed mobile shell; safe-area padding in CSS (`env(safe-area-inset-*)` requires viewport-fit=cover to work in iOS standalone).
 - Multi-palette manifests: when the app ships per-palette manifests (e.g. Buzz's eight), keep `id`, name, start/scope, display, icon sizes/purpose/geometry and shortcut structure identical; only theme/background and palette-specific icon `src` paths may differ. Validate every manifest, not just the default.
 - Optional shortcuts only for real top-level destinations (e.g. Library, Notes); no fake shortcuts.
 
@@ -37,6 +37,9 @@ Do not downgrade Tier 2 when touching Reader/Buzz; do not introduce document/dat
 - Offline annotations/progress: owner/document-scoped outbox with timestamps/idempotent server updates; deletion tombstones; sync retries; never overwrite newer server state silently.
 - Clearing/removing/sign-out clears offline records and metadata by default. Profile-documented exception: Buzz retains downloads/offline audio namespaced per account across sign-out/account switch (inaccessible to other accounts, removable in Settings) while purging catalog/art caches. Never share/download cache keys across accounts.
 - Offline likes/progress writes may be optimistic/queued (idempotent, last-write conflict policy stated); server remains authoritative. Do not call all offline mutations read-only when a profile implements an outbox.
+- Aim assisted/static okay; if pwa scope/base path exists (e.g. Orva `/web/` embedded in Go), manifest id/start/scope/relative icons must live under that base; missing PWA files must not be swallowed by SPA fallback returning HTML 200. Verify embedded production binary, MIME types, headers and SW scope, not Vite dev.
+- Static manifest `theme_color`/`background_color` are a fixed default; document if runtime `<meta name="theme-color">` swaps day/night. Our generated SW must change with every build (version/hash in script) so browser update detection never sees byte-identical worker code.
+- Tier-1 shell caching: precache public static assets/offline fallback; do not cache auth/login/setup/route-specific HTML. If the generic SPA `index.html` is precached as app shell, it must contain no private/auth content and the app must provide explicit offline states; otherwise leave route HTML network-only with offline fallback.
 - Offline page lists available downloaded items with remove/read actions, explains when nothing is available; no leaked owner data when signed out; avoid hard-coded fallback colors (tokenize or document emergency fallback).
 - Note limits honestly: browser storage eviction, iOS standalone behavior and background audio cannot be certified from desktop emulation.
 

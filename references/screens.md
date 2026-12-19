@@ -52,7 +52,8 @@ Use the app profile for exact styling; these are the behavioral/structural expec
 ## Forms and dialogs
 
 - Forms: labels above fields, constraints shown before error, inline errors after blur/submit, focus first invalid field; preserve values on failure; disable submit with progress text rather than silent.
-- Custom menus/selects: keyboard operable, fit viewport, single-line legible items. Prefer custom accessible controls/forms; native `<select>` allowed only where the app profile documents a tested styled platform-picker exception (e.g. Buzz `.select-pill`), never unstyled.
+- Form field font-size minimums must be real computed pixels (mostly 16px on coarse pointers to avoid iOS focus zoom), not nominal rem under a scaled root (e.g. Orva's 95% root makes `text-base` 15.2px; style.css pins 16px on coarse pointers).
+- Custom menus/selects: keyboard operable, fit viewport, single-line legible items. Prefer custom accessible controls/forms; native `<select>` allowed only where the app profile documents a tested styled platform-picker exception (e.g. Buzz `.select-pill`), never unstyled. Use one picker model app-wide; don't mix native selects with custom popover/drawer pickers.
 - Dialogs: native `<dialog>` or focus-managed implementation per stack/profile; explicit label/description; focus trap/restore; Escape/close; destructive confirm names the target; on mobile use full-screen sheet/bottom sheet with safe-area padding; avoid modal-first for simple inline tasks. Legacy `window.confirm` only as an app-profile exception; inline confirmation preferred for account unlink actions.
 - Popovers direction-aware (don't jump off-screen); close on outside/Escape; restore focus.
 

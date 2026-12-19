@@ -16,14 +16,14 @@ These are the shared floor across all Katachi apps. App profiles may add stronge
 - Components consume semantic tokens only; no hard-coded hex/oklch/rgb values, shadows, radii or spacing in component styles (except data visualizations/asset SVG defined in the profile).
 - One accent role + semantic danger/warning/success/info. Color carries meaning; do not assign green/red/blue to decoration.
 - Both light and dark themes define the same token set. Night/day pairings must be designed together, not inverted mechanically.
-- Contrast floor: text and meaningful UI ≥4.5:1 (large text ≥3:1); aim AAA for body/muted text where it does not fight the task. Check placeholder, disabled-adjacent and muted text explicitly.
+- Contrast floor: text and meaningful text ≥4.5:1 (large text ≥3:1); non-text UI components, focus indicators and meaningful marks ≥3:1 (WCAG 1.4.11). Aim AAA for body/muted text where it does not fight the task. Check placeholder, disabled-adjacent and muted text explicitly. Profiles may record known pre-existing contrast debt (e.g. Orva control borders) — never report it as passing.
 - Borders before shadows: 1px hairlines/full borders create structure; reserve shadow for floating layers (dialogs, menus, popovers) unless the app profile defines another system.
 - No decorative gradients as structure, gradient text, glass blur, neon glows, colored side-accent stripes >1px on cards, or color-only status coding. Functional/art-derived gradients documented by an app profile (Buzz cover-tone backdrop, progress meters, edge masks; Reader cover/content color) are allowed. Status needs text/icon too.
 - Browser surfaces belong to the design: selection, caret, focus ring, scrollbars (where visible), underlines, numerals.
 
 ## Typography
 
-- Fonts are bundled locally (`@fontsource*` or `@font-face` from app `static/`); never fetch fonts from a CDN.
+- Fonts are bundled locally (`@fontsource*` or `@font-face` from app `static/`); never fetch fonts from a CDN. Any existing CDN font usage (e.g. Orva's current Google Fonts link) is recorded debt to remediate, not compliance.
 - Use the app's display/body/mono families. Mono is for code, IDs, paths, keys, sizes and tabular measurements — not costume.
 - Fixed, readable type scale per app. Do not introduce fluid `clamp()` into Cairn or other profiles that forbid it; respect app-specific scale and root size.
 - Keep body measure comfortable (≈65–75ch) and headings balanced; no all-caps labels except short statuses where the profile already does it.
@@ -42,7 +42,7 @@ These are the shared floor across all Katachi apps. App profiles may add stronge
 ## Components and states
 
 - Buttons/controls follow the app's control ladder; one primary action per screen where practical. Icon-only buttons require accessible names and icon stroke consistency.
-- Inputs/selects: visible label, hint, inline error linked to field, good focus state, 16px minimum font on coarse pointers to avoid iOS zoom. Prefer custom accessible controls; native `<dialog>` is allowed with labels/focus management, and a styled native `<select>` only where the app profile documents a tested platform-picker exception (e.g. Buzz `.select-pill`).
+- Inputs/selects: visible label, hint, inline error linked to field, good focus state, 16px minimum font on coarse pointers to avoid iOS zoom. Prefer custom accessible controls; native `<dialog>` is allowed with labels/focus management, and a styled native `<select>` only where the app profile documents a tested platform-picker exception (e.g. Buzz `.select-pill`). Use one picker interaction model per app; do not mix native select wheels with custom menus/sheets for the same job (Orva uses `FilterSelect` only).
 - Dialogs/sheets: labelled heading, focus trapped and restored, Escape/close, mobile bottom/full sheet, destructive actions state the exact target and require confirmation (typed confirmation where the app uses it, inline confirmation preferred for account linking; legacy `window.confirm` only as an app-profile exception). Never use native `alert()`.
 - Write-only/secret surfaces (OIDC client secrets etc.): never echo a stored secret; expose explicit states (`Secret set`, `No secret stored`, replace/clear), disable conflicting controls while typing, show permission-gated sections only when authorized (hide on 401/403/404 with honest messaging; Retry only for transport errors), and keep focus on inline error/status.
 - Menus/popovers: fit viewport, legible single-line items, keyboard navigation, no clipped labels.
@@ -56,11 +56,12 @@ These are the shared floor across all Katachi apps. App profiles may add stronge
 
 - Every action keyboard accessible in logical order; visible focus ring; skip link where chrome is complex; dialogs restore focus to opener.
 - Live announcements: use separate polite/status/alert regions for state transitions; never put ticking timers inside aria-live. Keep error recovery visible inline (not only sr-only).
-- Touch targets ≥44×44px on coarse pointers; icon can stay visually smaller; separate visual compactness from hit area (padded pseudo-element/hit box). Hover effects only on fine pointers.
+- Touch **effective hit area** ≥44×44px on coarse pointers; the visible control may be smaller (e.g. Orva compact 32/36/40px boxes with a centered bounded `::after` target extending ≤6px, tested for no neighbour overlap; stacked rows real 44px; 20×20 checkboxes get target from wrapping label). Never use unbounded/huge hit areas; don't inflate every control into heavy slabs. Hover effects only on fine pointers.
 - Never hide essential offline/error/privacy copy with responsive `display:none`; move it into the main label/live region or provide an accessible equivalent at narrow widths.
 - Motion 120–220ms with app easing, state/opacity/transform; never animate content layout width/height/padding. A deliberate shell-geometry transition (e.g. desktop sidebar collapse) is allowed only if profile-documented, user-triggered and disabled on first load/reduced motion. Respect `prefers-reduced-motion`.
 - Respect `prefers-color-scheme` when the app follows system; resolve explicit preference before first paint and avoid theme flash.
 - Semantic structure: one `main` landmark, labelled nav/dialogs, correct headings/buttons vs links, ARIA tabs only with real tabpanels.
+- Theme parity belongs in scoped source tests, not prose: tests should parse day/night token blocks separately (require paired values or reasoned shared list), test solid-fill labels separately from canvas text, and ban alpha-faded muted/placeholder tokens. Code/tokens/tests/current rendered behavior override stale DESIGN prose; fix DESIGN in the same follow-up commit.
 - Verify at 200% text zoom; text must reflow, not clip or overlap controls.
 
 ## Copy
