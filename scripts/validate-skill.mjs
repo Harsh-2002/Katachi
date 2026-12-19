@@ -15,12 +15,14 @@ const REQUIRED_FILES = [
   'references/stacks/vanilla-go-embed.md',
   'references/stacks/vue-tailwind.md',
   'references/stacks/react-tailwind.md',
+  'references/stacks/hugo.md',
   'references/apps/reader.md',
   'references/apps/buzz.md',
   'references/apps/speak.md',
   'references/apps/lab.md',
   'references/apps/orva.md',
   'references/apps/cairn.md',
+  'references/apps/firstfinger.md',
   'assets/design-profile.template.md'
 ];
 const SECRET_PATTERNS = [

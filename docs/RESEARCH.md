@@ -22,6 +22,7 @@ Research date: 2026-12-20. Scope: create a private, cross-app UI + PWA design sk
 | Lab / Ask Lab | Depends on confirmed scope | Ask Lab relay/Shortcut/push only; Homelab `.impeccable` config/surfaces; no dedicated Ask Lab UI | **None / no dedicated UI** |
 | Orva | Vue 3 + Vite + Tailwind v4 CSS-first + Go | `DESIGN.md` (45 KB), `.impeccable/design.json` (schema 2), `@theme` tokens, Inter/JetBrains Mono, contrast/responsive/touch tests | **None** found (only PWA-safe-area comments) |
 | Cairn | React 19 + Vite + Tailwind v4 + Radix/shadcn inside Rust | `docs/design.md` (17.5 KB), `.impeccable/design.json` (schema 2), `globals.css` OKLCH tokens, Geist Sans/Mono, component vocabulary, console/e2e checks | **None** found |
+| firstfinger (added by owner request) | Hugo 0.161.1 + local theme + Pagefind + Cloudflare Pages/R2 | `main.css`/`monochrome.css` tokens (warm-paper/charcoal monochrome brand), Geist/Geist Mono self-hosted, theme docs/release checklist, inline OS theme script, `.impeccable/audit` | **Partial**: `site.webmanifest` + icons/minimal-ui, but no SW/offline, manifest lacks 512/maskable/scope/id |
 
 ### Shared rules vs per-app identity
 
@@ -65,6 +66,9 @@ A single "looks good" run is not evidence. Use layers: deterministic static gate
 - Buzz/Speak lack a formal `DESIGN.md`; this is an opportunity for their sessions to contribute one via Katachi/Impeccable conventions.
 - PWA capability claims from desktop emulation are not physical-device acceptance (especially iOS standalone/background audio).
 - The initial validators cannot judge visual quality or actual runtime installability; browser and model evals must back them.
+
+- Firstfinger was added to the participant list on owner request after the initial six; its profile is seeded (Hugo/monochrome blog, partial PWA) and awaits its session contribution.
+- The canonical skill is local at `/home/dev/Katachi`, symlinked into `~/.agents/skills/katachi`; no GitHub remote/push or account-wide OpenViking publication has been created.
 
 ## 5. Current status
 

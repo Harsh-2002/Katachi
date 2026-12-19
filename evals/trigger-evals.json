@@ -18,5 +18,7 @@
   {"query": "optimise the SQLite VACUUM INTO backup query", "should_trigger": false},
   {"query": "write unit tests for the token matching helper", "should_trigger": false},
   {"query": "update the deployment runbook with the new container digest", "should_trigger": false},
-  {"query": "research Pocket ID OIDC discovery and token endpoint behaviour", "should_trigger": false}
+  {"query": "research Pocket ID OIDC discovery and token endpoint behaviour", "should_trigger": false},
+  {"query": "fix the firstfinger mobile article overflow and make the search page focus behave properly", "should_trigger": true},
+  {"query": "write a new firstfinger post about why WireGuard replaced Tailscale", "should_trigger": false}
 ]

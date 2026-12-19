@@ -1,6 +1,6 @@
 ---
 name: katachi
-description: "House UI and PWA design system for l3b apps and new projects. Use whenever building, redesigning, styling, or reviewing a screen, component, shell, theme, responsive layout, form, dialog, table, empty/loading/error/offline state, or PWA behavior in Reader, Buzz, Speak/STT, Ask Lab, Orva, Cairn, or any new app that should feel native to the same operator. Covers framework choice (Svelte-first for new work), tokens and light/dark themes, navigation, mobile sheets, accessibility, PWA manifests and service workers, offline/update safety, and desktop/mobile verification. Use even when the user only says 'make this screen look right'. Do not use for backend-only work, API contracts, database migrations, or prose writing."
+description: "House UI and PWA design system for l3b apps and new projects. Use whenever building, redesigning, styling, or reviewing a screen, component, shell, theme, responsive layout, form, dialog, table, empty/loading/error/offline state, or PWA behavior in Reader, Buzz, Speak/STT, Ask Lab, Orva, Cairn, the firstfinger blog, or any new app that should feel native to the same operator. Covers framework choice (Svelte-first for new work), tokens and light/dark themes, navigation, mobile sheets, accessibility, PWA manifests and service workers, offline/update safety, and desktop/mobile verification. Use even when the user only says 'make this screen look right'. Do not use for backend-only work, API contracts, database migrations, or prose writing."
 ---
 
 # Katachi
@@ -91,6 +91,7 @@ Review against the app profile, house rules, accessibility, responsive widths an
 | Lab / Ask Lab | `references/apps/lab.md` | `Speak` / `Homelab` / new repo TBD | Reviewed: Ask Lab UI/PWA future (no UI yet, needs auth/read API), Homelab portal future idea; HA/Immich excluded |
 | Orva | `references/apps/orva.md` | `Orva` | Warm graphite/violet night + paper day, Inter/JetBrains Mono; operator console, shell PWA target |
 | Cairn | `references/apps/cairn.md` | `Cairn` | Plain-Spoken Utility: neutral Geist, hairline borders, neutral primary; console, shell PWA target |
+| firstfinger | `references/apps/firstfinger.md` | `firstfinger` | Hugo local theme, Geist/Geist Mono, warm-paper/charcoal monochrome signal/index brand; reading blog + archive/artifact/search, partial PWA |
 
 For an app not listed, use `references/stacks/sveltekit.md` and create a profile before implementation.
 

@@ -7,7 +7,7 @@
 - **Speak** session handoff completed and merged: `contributions/stt.md` → `references/apps/speak.md` + house/Go-embed/PWA/verification corrections.
 - **Lab** session handoff completed and merged: `contributions/lab.md` → `references/apps/lab.md` + provider-native/cross-repo/privacy/async-state rules. Ask Lab UI/PWA remains a future surface pending owner auth/read API; HA/Immich excluded; Homelab portal is a future idea.
 - `Reader` profile is seeded from the Reader repo (maintained here).
-- `Orva`, `Cairn` profiles are **seed drafts** awaiting their session's contribution and review.
+- `Orva`, `Cairn`, `firstfinger` profiles are **seed drafts** awaiting their session's contribution and review.
 
 ## Participant map
 
@@ -19,6 +19,7 @@
 | Lab | `Homelab` / `Speak` | `references/apps/lab.md` | **State scope** (Ask Lab view vs Homelab UI), desired screens/identity, Ask Lab lifecycle/copy, PWA tier |
 | Orva | `Orva` | `references/apps/orva.md` | Confirm theme/token/contrast/responsive contracts, PWA embed constraints, test expectations |
 | Cairn | `Cairn` | `references/apps/cairn.md` | Confirm component vocabulary/tokens, destructive patterns, PWA embed/CSP constraints, tests |
+| firstfinger | `firstfinger` | `references/apps/firstfinger.md` | Confirm monochrome brand/tokens, shell/navigation, PWA intent (finish manifest/SW?), release/test baseline, untracked post ownership |
 
 ## Standard contribution brief
 
@@ -61,5 +62,6 @@ Track actual sends and responses here:
 | Lab | 2026-12-20 | existing session `Lab` (`opencode run --session`); background shell `sh_29037a29200177GiL1775d7vad` | `contributions/lab.md` | 2026-12-20: scope split resolved (Ask Lab future, Homelab portal future idea, HA/Immich excluded); profile + shared rules updated |
 | Orva | not yet | — | — | — |
 | Cairn | not yet | — | — | — |
+| firstfinger | not yet | — | — | — |
 
 Dispatch sequentially; record the real run reference/outcome for each session. Any temporary/test sessions created during later evaluations must be deleted when finished.

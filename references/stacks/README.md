@@ -8,5 +8,6 @@ Choose the stack that already owns the UI. For a new standalone app, default to 
 | Vanilla HTML/CSS/JS embedded in Go | Speak / STT, Ask Lab surfaces where applicable | [vanilla-go-embed.md](vanilla-go-embed.md) |
 | Vue 3 + Tailwind v4 | Orva | [vue-tailwind.md](vue-tailwind.md) |
 | React 19 + Tailwind v4 + Radix/shadcn | Cairn | [react-tailwind.md](react-tailwind.md) |
+| Hugo + Pagefind + Cloudflare Pages | firstfinger blog | [hugo.md](hugo.md) |
 
 Shared requirements regardless of stack: tokens first, local fonts, responsive shell at 320px and desktop, both themes at parity, custom accessible dialogs/forms, inline feedback, safe-area/dvh mobile, a11y + visual verification, and PWA rules in `references/pwa.md`.
