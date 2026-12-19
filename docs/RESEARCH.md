@@ -68,4 +68,4 @@ A single "looks good" run is not evidence. Use layers: deterministic static gate
 
 ## 5. Current status
 
-Research was read-only. This repository now holds the v0.1 foundation. The **Buzz** session handoff has been completed and merged (`contributions/buzz.md` → Buzz profile and shared rule/script corrections). No other OpenCode sessions have been messaged or changed yet; remaining handoff briefs and merge protocol are in `docs/HANDOFF.md`.
+Research was read-only. This repository now holds the v0.1 foundation. The **Buzz** and **Speak/STT** session handoffs are complete and merged (`contributions/buzz.md`, `contributions/stt.md` → profiles and shared rule/script corrections). No other OpenCode sessions have been messaged or changed yet; remaining handoff briefs and merge protocol are in `docs/HANDOFF.md`.

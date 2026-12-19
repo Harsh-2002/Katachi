@@ -44,8 +44,8 @@ Do not downgrade Tier 2 when touching Reader/Buzz; do not introduce document/dat
 
 - First install: do not treat existing active worker as an update.
 - Provide inline update ready indicator/button in the profile's documented location (Reader Settings/About; Buzz Settings → App) and `postMessage({type:'SKIP_WAITING'})`, then reload only after controllerchange/user intent.
-- Auto-apply only if hidden/idle and no busy operation per app profile (Reader: no upload/export/annotation/offline work; Buzz: no audio/download/party; Speak: no recording/upload).
-- Never reload during an upload/offline download/annotation save/form dirty state.
+- Auto-apply only if hidden/idle and a **complete centralized busy predicate** says no active work. Current examples: Reader no upload/export/annotation/offline work; Buzz no audio/radio/download job/Party room; Speak no recording/paused/uploading/transcribing/queued/finalizing; future Ask Lab pending/unsent form state counts as busy. Never reload during an upload/offline download/annotation save/recording/transcription/dirty form.
+- A blocked/unfinished job can hold updates; keep a manual “Reload for update” path in Settings/About (location per profile: Reader Settings/About, Buzz Settings → App).
 
 ## Stack pointers
 

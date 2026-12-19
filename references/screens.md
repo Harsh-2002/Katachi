@@ -67,7 +67,8 @@ Use the app profile for exact styling; these are the behavioral/structural expec
 
 - Offline page uses app identity, lists explicitly downloaded items (if tier supports), clear status and reconnect/retry action; no blank white page.
 - Offline indicator/banner appears near affected section; read-only controls explain “Connect to change” rather than silently failing.
-- Update waiting: inline Settings/About control (“Reload for update”); auto-apply only when hidden/idle and no active upload/recording/playback/annotation; never mid-work reload.
+- Do not remove offline/privacy/error guidance at narrow widths via `display:none`; keep essential state in the main line/live region (Speak's `status-sub` gap is debt to fix).
+- Update waiting: inline Settings/About control (“Reload for update”); auto-apply only when hidden/idle and no active work. Use one centralized `busy` predicate covering every active state rather than ad-hoc checks.
 - Install guidance: non-nagging, in Settings/About; iOS share-sheet instructions where applicable; don't fake Android install prompts on unsupported browsers.
 - Offline downloads show progress, verify checksum/size, store owner-scoped, allow remove/clear with confirmation; logout clears offline data.
 

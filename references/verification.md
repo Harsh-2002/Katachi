@@ -49,7 +49,7 @@ When the task touches PWA/offline/update/install or the app has a PWA:
 | --- | --- |
 | Reader | `npm run check`, `npm run lint`, `npm run test`, `npm run build`, `npm run test:e2e` (Chromium + WebKit), `ael check --strict --depth` |
 | Buzz | `npm run check`, `npm run test:unit`, `npm run build`, `npm test`, `npm run test:preview`, `npm run test:release`, targeted OIDC/login/settings suites; baseline drift is recorded in profile |
-| Speak | Go tests/build (`go test ./...`, build) and frontend static checks; verify embedded UI build |
+| Speak | `go test ./...`, `go vet ./...`, `node --check frontend/{app,stats,theme}.js`, `bash -n single/run.sh`, `docker build --network host -t speak:1.7.8 .`; `Makefile VERSION` stale (1.7.4) — don’t use `make build` until fixed; `check-pwa` is a gate only after PWA is implemented |
 | Orva | frontend tests (themeContrast, responsive, touchTargets, etc.), `npm run build`; Go tests if backend touched |
 | Cairn | `npm run lint`, frontend build/e2e/console checks (`scripts/console-e2e.mjs`, accessibility/contrast harness) |
 | New SvelteKit app | `npm run check`, `npm run lint` (add ESLint/Prettier), unit tests, production build, Playwright smoke/offline tests |

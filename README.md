@@ -8,8 +8,8 @@ Katachi **composes with** the installed Impeccable skill: Impeccable handles per
 
 ## Status
 
-- `0.1.0` foundation: draft skill, six seeded app profiles (Buzz reviewed/merged; Lab scope pending; Reader/STT/Orva/Cairn pending contributions), static validators, eval cases, research/evaluation docs, handoff briefs.
-- Not yet completed: contributions/reviews from the remaining sessions (`STT`, `Lab`, `Orva`, `Cairn`), full model-in-the-loop evaluations, and account-wide OpenViking publication.
+- `0.1.0` foundation: draft skill, six seeded app profiles (Buzz + Speak reviewed/merged; Lab scope pending; Reader/Orva/Cairn pending contributions), static validators, eval cases, research/evaluation docs, handoff briefs.
+- Not yet completed: contributions/reviews from the remaining sessions (`Lab`, `Orva`, `Cairn`), full model-in-the-loop evaluations, and account-wide OpenViking publication.
 - Local only: no Git remote configured, no push.
 
 ## Layout

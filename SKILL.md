@@ -86,7 +86,7 @@ Review against the app profile, house rules, accessibility, responsive widths an
 | --- | --- | --- | --- |
 | Reader | `references/apps/reader.md` | `Reader` | Daylight/Lamplight, Geist + Literata/Newsreader, sage/amber; reading library + full offline PWA |
 | Buzz | `references/apps/buzz.md` | `Buzz` | Mono default + Classic/Ocean/Lilac day/night palettes; music shell/player + full PWA |
-| Speak / STT | `references/apps/speak.md` | `Speak` | Inter + Noto Devanagari, warm off-white/near-black, ink accent; voice recorder + stats, shell PWA target |
+| Speak | `references/apps/speak.md` | `Speak` | Voice notes + stats, Inter + Noto Devanagari, warm off-white/near-black; Go-embedded vanilla UI, shell PWA target (reviewed) |
 | Lab / Ask Lab | `references/apps/lab.md` | `Homelab` / `Speak` | Scope pending Lab session confirmation; Ask Lab request/result surface + Homelab conventions |
 | Orva | `references/apps/orva.md` | `Orva` | Warm graphite/violet night + paper day, Inter/JetBrains Mono; operator console, shell PWA target |
 | Cairn | `references/apps/cairn.md` | `Cairn` | Plain-Spoken Utility: neutral Geist, hairline borders, neutral primary; console, shell PWA target |

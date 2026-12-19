@@ -4,8 +4,9 @@
 
 - Foundation repo created and validated locally.
 - **Buzz** session handoff completed and merged: `contributions/buzz.md` → `references/apps/buzz.md` + house/PWA/SvelteKit/script corrections.
+- **Speak** session handoff completed and merged: `contributions/stt.md` → `references/apps/speak.md` + house/Go-embed/PWA/verification corrections.
 - `Reader` profile is seeded from the Reader repo (maintained here).
-- `STT`, `Lab`, `Orva`, `Cairn` profiles are **seed drafts** awaiting their session's contribution and review.
+- `Lab`, `Orva`, `Cairn` profiles are **seed drafts** awaiting their session's contribution and review.
 - `Lab` scope is unresolved (Ask Lab UI/PWA vs Homelab console/dashboard vs both).
 
 ## Participant map
@@ -56,9 +57,9 @@ Track actual sends and responses here:
 | --- | --- | --- | --- | --- |
 | Reader (maintainer) | n/a | this session | n/a | seeded; pending recheck |
 | Buzz | 2026-12-20 | existing session `Buzz` (`opencode run --session`); background shell `sh_2902becc8001V6RDdPm6b5pqal` | `contributions/buzz.md` | 2026-12-20: profile reviewed; house/PWA/SvelteKit rules and `check-pwa` multi-manifest support updated |
-| STT | not yet | — | — | — |
+| STT | 2026-12-20 | existing session `STT` (`opencode run --session`); background shell `sh_290314c19001a0xx5ogfm5uSK4` | `contributions/stt.md` | 2026-12-20: Speak profile reviewed; house/Go-embed/PWA/verification rules updated |
 | Lab | not yet | — | — | — |
 | Orva | not yet | — | — | — |
 | Cairn | not yet | — | — | — |
 
-Do not dispatch until the owner/base skill is ready; when dispatching, use one session at a time and record the real run reference/outcome. Any temporary/test sessions created during later evaluations must be deleted when finished.
+Dispatch sequentially; record the real run reference/outcome for each session. Any temporary/test sessions created during later evaluations must be deleted when finished.

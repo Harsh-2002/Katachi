@@ -54,7 +54,9 @@ These are the shared floor across all Katachi apps. App profiles may add stronge
 ## Interaction, motion, accessibility
 
 - Every action keyboard accessible in logical order; visible focus ring; skip link where chrome is complex; dialogs restore focus to opener.
-- Touch targets ≥44×44px on coarse pointers; icon can stay visually smaller; hover effects only on fine pointers.
+- Live announcements: use separate polite/status/alert regions for state transitions; never put ticking timers inside aria-live. Keep error recovery visible inline (not only sr-only).
+- Touch targets ≥44×44px on coarse pointers; icon can stay visually smaller; separate visual compactness from hit area (padded pseudo-element/hit box). Hover effects only on fine pointers.
+- Never hide essential offline/error/privacy copy with responsive `display:none`; move it into the main label/live region or provide an accessible equivalent at narrow widths.
 - Motion 120–220ms with app easing, state/opacity/transform; never animate content layout width/height/padding. A deliberate shell-geometry transition (e.g. desktop sidebar collapse) is allowed only if profile-documented, user-triggered and disabled on first load/reduced motion. Respect `prefers-reduced-motion`.
 - Respect `prefers-color-scheme` when the app follows system; resolve explicit preference before first paint and avoid theme flash.
 - Semantic structure: one `main` landmark, labelled nav/dialogs, correct headings/buttons vs links, ARIA tabs only with real tabpanels.
@@ -71,6 +73,7 @@ These are the shared floor across all Katachi apps. App profiles may add stronge
 
 - Never render real household data, personal documents, tokens, credentials, private bucket URLs or internal secrets in screens/fixtures.
 - Use synthetic fixtures/tests; screenshots must not contain private data.
+- Never put credentials or private data in persistent storage. Product/route renames must not silently rename or wipe storage keys; inventory localStorage/IndexedDB/cache keys and migrate or keep backward reads (`asr-*` in Speak, legacy `music-theme` in Buzz).
 - Offline stores are owner-scoped and verified; default logout/account removal clears them. Retained downloads require explicit profile policy, strict account namespacing, inaccessibility to other accounts, and a remove/clear control (Buzz exception).
 - Never cache authenticated/private/API responses in Cache Storage; never expose filesystem paths or direct private object-store URLs in the browser.
 - Destructive actions confirm the target and delete the source-of-truth object first where applicable; never imply success before it happens.

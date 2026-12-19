@@ -15,8 +15,9 @@ sources:
 # Lab / Ask Lab profile
 
 **Scope is not yet established from the Lab session.** Current evidence:
-- **Ask Lab** exists as an optional owner-only Speak endpoint (`POST /v1/voice/requests`) plus iPhone Shortcut and push notifications (Home Assistant/ntfy). It has **no dedicated web UI/PWA** today. Requests are accepted, queued to an OpenCode Assistant chat, and final replies are pushed/stripped to plain text (~420 runes).
+- **Ask Lab** exists as an optional owner-only Speak endpoint (`POST /v1/voice/requests`) plus iPhone Shortcut and push notifications (Home Assistant/ntfy). It has **no dedicated web UI/PWA** today. Requests are accepted, queued to an OpenCode Assistant chat, and final replies are pushed/stripped to plain text (~420 runes). Speak's STT session confirmed Speak owns its existing `frontend/` pages + Go embed; Ask Lab UI/PWA scope belongs to this Lab profile pending confirmation.
 - The **Lab** OpenCode session runs from the Homelab workspace and also touches Homelab/Immich/Home Automation and infrastructure UI concerns. The owner previously expressed wanting a new Svelte UI with PWA rather than existing third-party UI; confirm whether Katachi's Lab profile covers Ask Lab's UI/PWA, the Homelab console/dashboard, or both.
+- VoxNexus was dropped from Speak (no UI/route/model); do not include it in Speak/Lab assumptions unless the owner re-authorizes it.
 
 ## Current Ask Lab functional truth (from `Speak/docs/ASK-LAB.md`)
 
