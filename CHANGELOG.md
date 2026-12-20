@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.2 — 2026-12-20
+
+- Split documentation into a short, scannable `README.md` for newcomers and a complete `GUIDE.md` for people and AI agents covering install options, agent-driven workflows, new and existing projects, every script and flag, references, verification, evolution and troubleshooting.
+- Added `GUIDE.md` to required-file validation, package payloads and npm files; added the hosted GitHub install command to the README and guide.
+- Fixed Node 24 test discovery in `npm test`/evolution checks and in the `SKILL.md` command (`node --test`), verified on Node 20, 24 and 26 and on the CI matrix.
+
 ## 0.4.1 — 2026-12-20
 
 - Added cross-model evaluation support: isolated temp HOME now links only the Claude CLI credential file (no copy/print) so Claude Agent models run in trigger/capability harnesses; added `--regrade <dir>` to re-grade saved outputs without re-running implementers; summaries now include the model dimension.

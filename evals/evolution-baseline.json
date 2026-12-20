@@ -1,6 +1,6 @@
 {
-  "version": "0.4.1",
-  "updatedAt": "2026-12-20T06:23:44.958Z",
+  "version": "0.4.2",
+  "updatedAt": "2026-12-20T08:15:32.446Z",
   "thresholds": {
     "skillBodyMax": 400,
     "testsPassedMin": 47,
@@ -11,7 +11,7 @@
   "metrics": {
     "testsPassed": 47,
     "testsTotal": 47,
-    "filesChecked": 139,
+    "filesChecked": 140,
     "starterFiles": 15,
     "skillBodyLines": 122
   },

@@ -7,6 +7,7 @@ const ALLOWED_FRONTMATTER_KEYS = new Set(['name', 'description', 'allowed-tools'
 const REQUIRED_FILES = [
   'SKILL.md',
   'README.md',
+  'GUIDE.md',
   'CHANGELOG.md',
   'NOTICE.md',
   'install.sh',
@@ -75,7 +76,7 @@ const SECRET_PATTERNS = [
   ['openai-key', /\bsk-(?:proj-)?[A-Za-z0-9_-]{20,}\b/],
   ['google-api-key', /\bAIza[0-9A-Za-z_-]{30,}\b/]
 ];
-const RUNTIME_PREFIXES = ['SKILL.md', 'references/', 'assets/', 'scripts/', 'evals/', 'tests/', 'install.sh'];
+const RUNTIME_PREFIXES = ['SKILL.md', 'GUIDE.md', 'references/', 'assets/', 'scripts/', 'evals/', 'tests/', 'install.sh'];
 const EXTERNAL_SKILL_NAME = 'impe' + 'ccable';
 const SKIP_DIRS = new Set(['node_modules', '.git', 'evals/results', 'evals/workspaces', 'tests/.tmp', 'coverage', '.cache']);
 const SKIP_FILES = new Set(['.katachi-install.json', '.DS_Store']);

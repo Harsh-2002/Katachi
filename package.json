@@ -1,6 +1,6 @@
 {
   "name": "katachi",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
@@ -32,6 +32,7 @@
   "files": [
     "SKILL.md",
     "README.md",
+    "GUIDE.md",
     "CHANGELOG.md",
     "NOTICE.md",
     "install.sh",

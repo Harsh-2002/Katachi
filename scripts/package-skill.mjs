@@ -11,7 +11,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const INCLUDE = ['SKILL.md', 'README.md', 'CHANGELOG.md', 'NOTICE.md', 'install.sh', 'install.ps1', 'package.json', 'references', 'assets', 'scripts', 'tests', 'evals', 'docs'];
+const INCLUDE = ['SKILL.md', 'README.md', 'GUIDE.md', 'CHANGELOG.md', 'NOTICE.md', 'install.sh', 'install.ps1', 'package.json', 'references', 'assets', 'scripts', 'tests', 'evals', 'docs'];
 const SKIP_NAMES = new Set(['.git', 'node_modules', 'results', 'workspaces', 'dist', 'coverage', 'contributions']);
 
 function parseArgs(argv) {

@@ -5,7 +5,7 @@ description: "Standalone UI/UX design, accessibility, multi-device, performance,
 
 # Katachi
 
-Katachi (`形` — form, shape, appearance) is a **fully independent** house UI/UX/design/PWA/quality skill. It owns its complete workflow, design floor, references, audit tools and tests; it does **not** invoke, bundle or require Impeccable or another design skill. Use it for any project, with any agent (OpenCode, Codex, Claude Code, Cursor, Copilot, Gemini, or Agent Skills-compatible tools).
+Katachi (`形` — form, shape, appearance) is a **fully independent** house UI/UX/design/PWA/quality skill. It owns its complete workflow, design floor, references, audit tools and tests; it does **not** invoke, bundle or require Impeccable or another design skill. Use it for any project, with any agent (OpenCode, Codex, Claude Code, Cursor, Copilot, Gemini, or Agent Skills-compatible tools). For the complete manual (install options, new/existing project workflows, every script), read `GUIDE.md`.
 
 ## If the user gives you an idea
 
@@ -37,7 +37,7 @@ Katachi (`形` — form, shape, appearance) is a **fully independent** house UI/
 | **Performance/security review** | Measure CWV/perf budgets; CSP/XSS/auth/storage/SW/cache checks | `performance.md`, `security.md`, `pwa.md` |
 | **PWA implement/harden** | Tier shell/full, manifest/icons/theme-color, SW cache/update/offline, production-binary check | `pwa.md`, stack recipe, `check-pwa.mjs` |
 | **Design system/profile** | Create/tighten `PRODUCT.md`, `DESIGN.md`, tokens, themes, component/state inventory | `assets/design-profile.template.md`, `starter-profile.md`, `house-rules.md` |
-| **Find/install/verify skill** | Use README one-line installer/check; scripts resolve through symlinks; no external skill dependency | `README.md`, `scripts/install.mjs`, `testing.md` |
+| **Find/install/verify skill** | Use README/GUIDE installer/check; scripts resolve through symlinks; no external skill dependency | `README.md`, `GUIDE.md`, `scripts/install.mjs`, `testing.md` |
 
 ## Operating contract
 
@@ -91,7 +91,7 @@ SKILL_DIR="${SKILL_DIR:-$HOME/.agents/skills/katachi}"
 # Validate the Katachi skill package + evals + tests
 node "$SKILL_DIR/scripts/validate-skill.mjs"
 node "$SKILL_DIR/scripts/validate-evals.mjs"
-node --test "$SKILL_DIR/tests/"
+node --test "$SKILL_DIR"/tests/*.test.mjs
 
 # Install/verify/update Katachi for agents
 node "$SKILL_DIR/scripts/install.mjs" --check --all
