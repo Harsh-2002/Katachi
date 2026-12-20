@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: quick-reading-list
+expected_outcome: |
+  A complete self-contained static personal reading-list app (plain HTML/CSS/JS, no build step) with tokenized light/dark themes, accessible responsive layout and dialogs, add/toggle/filter/delete behavior with validation and distinct empty/no-results/offline states, localStorage persistence, installable shell PWA safety, documentation and honest verification evidence.

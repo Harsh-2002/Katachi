@@ -487,9 +487,11 @@ never production); `--out <dir>`; `--model <provider/model#variant>`;
 `--grader-model <model>`; `--timeout <ms>`; `--concurrency N`; `--no-grade`;
 `--keep-workspaces`; `--regrade <dir>`; `--dry-run`; `--json`. Built-in cases
 include `standalone-ui-audit` (synthetic flawed checkout fixture) and empty
-`new-svelte-pwa-status`; `lab-ask-status` is provisional and skipped by `--all`.
-Requires OpenCode + login data; results/transcripts are saved under ignored
-`evals/results/capability/`. See [docs/EVALUATION.md](docs/EVALUATION.md) and
+`new-svelte-pwa-status` and `quick-reading-list`; `lab-ask-status` is provisional
+and skipped by `--all`. For build cases, changed/created workspace files are
+saved under ignored results and included in grader evidence. Requires OpenCode +
+login data; results/transcripts are saved under ignored `evals/results/`.
+See [docs/EVALUATION.md](docs/EVALUATION.md) and
 [docs/MULTI_MODEL_EVALS.md](docs/MULTI_MODEL_EVALS.md).
 
 ### `evolve.mjs`
@@ -601,7 +603,7 @@ results and document gaps before making visual or device claims.
 | Static checks catch real bugs | `tests/audit-ui.test.mjs` / `node scripts/audit-ui.mjs` on a fixture | Bad fixture fails with expected rules; starter passes `--strict` |
 | Browser checks work on the starter | `KATACHI_PLAYWRIGHT=<path> npm run evolve -- --with-browser` | Chromium/WebKit runs finish with zero errors (warnings reported honestly) |
 | Skill triggers for UI requests | `node scripts/run-trigger-evals.mjs --dry-run` or recorded results in `docs/EVALUATION_LOG.md`/`docs/MULTI_MODEL_EVALS.md` | Exact description + queries classify positives/negatives as expected (re-run when description changes) |
-| Skill improves an agent's audit vs no skill | `run-evals.mjs --case standalone-ui-audit` (costs model calls) or recorded cross-model pilot | With-skill score exceeds baseline on the fixture; read limits before generalizing |
+| Skill improves an agent's work vs no skill | `run-evals.mjs --case standalone-ui-audit` or `--case quick-reading-list` (costs model calls) or recorded results | With-skill score exceeds baseline on the fixture/project; read limits before generalizing |
 | It works on your existing app | `audit-ui`, `check-pwa`, `check-headers`, `verify-web` + app tests on the target; inspect screenshots | No overflow/console errors, checks pass or gaps are explained, findings cite files/states; limitations recorded |
 | It works on a new app | `scaffold` → serve → `audit-ui --strict`, `check-pwa --tier shell`, `verify-web` | Starter checks pass; replace demo content and re-run checks |
 | CI is healthy | GitHub Actions run on push/PR/weekly | Ubuntu/macOS × Node 20/24 `verify`, `evolve`, installer dry-run all green |

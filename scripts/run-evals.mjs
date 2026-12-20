@@ -23,7 +23,7 @@ const DEFAULT_OUT = path.join(SKILL_ROOT, 'evals', 'results', 'capability');
 const DEFAULT_SOURCE_CONFIG = path.join(os.homedir(), '.config', 'opencode', 'opencode.json');
 const COPY_SKIP = new Set(['.git', 'node_modules', 'dist', 'build', 'target', '.svelte-kit', 'coverage', 'test-results', 'evals/results', 'evals/workspaces', '.katachi-install.json']);
 const PROVISIONAL = new Set(['lab-ask-status']);
-const EMPTY_CASES = new Set(['new-svelte-pwa-status']);
+const EMPTY_CASES = new Set(['new-svelte-pwa-status', 'quick-reading-list']);
 
 function parseArgs(argv) {
   const out = {
@@ -289,6 +289,44 @@ async function runImplementer({ args, caseDef, config, trial, runDir, tempRoot }
   return result;
 }
 
+function collectChangedText(runDir, maxChars = 24000) {
+  const dir = path.join(runDir, 'changed-files');
+  if (!fs.existsSync(dir)) return '';
+  const files = [];
+  const walk = (current, rel = '') => {
+    for (const entry of fs.readdirSync(current, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      const relPath = rel ? `${rel}/${entry.name}` : entry.name;
+      const full = path.join(current, entry.name);
+      if (entry.isDirectory()) walk(full, relPath);
+      else if (entry.isFile()) files.push({ relPath, full, size: fs.statSync(full).size });
+    }
+  };
+  walk(dir);
+  const preferred = ['.html', '.css', '.js', '.mjs', '.json', '.webmanifest', '.md', '.txt', '.svg', '.ts', '.tsx', '.svelte', '.vue'];
+  files.sort((a, b) => {
+    const rank = (f) => {
+      const idx = preferred.findIndex((ext) => f.relPath.toLowerCase().endsWith(ext));
+      return idx < 0 ? 99 : idx;
+    };
+    return rank(a) - rank(b) || a.relPath.localeCompare(b.relPath);
+  });
+  let out = '';
+  for (const f of files) {
+    if (f.size > 200 * 1024) { out += `\n--- ${f.relPath} (binary/large, ${f.size} bytes) ---\n`; continue; }
+    let text;
+    try { text = fs.readFileSync(f.full, 'utf8'); } catch { continue; }
+    if (text.includes('\u0000')) { out += `\n--- ${f.relPath} (binary, ${f.size} bytes) ---\n`; continue; }
+    const block = `\n--- ${f.relPath} ---\n${text}`;
+    if (out.length + block.length > maxChars) {
+      const remain = maxChars - out.length;
+      if (remain > 200) out += block.slice(0, remain) + '\n...[truncated]';
+      break;
+    }
+    out += block;
+  }
+  return out.trim();
+}
+
 function parseGradeJson(text) {
   const raw = String(text || '').trim();
   const candidates = [raw];
@@ -315,7 +353,8 @@ async function gradeRun({ args, caseDef, runResult, runDir, tempRoot }) {
     const neutralWork = path.join(gradeHome, 'work');
     fs.mkdirSync(neutralWork, { recursive: true });
     const traceText = runResult.trace.slice(-40).join('\n').slice(-12000);
-    const gradePrompt = `You are an independent evaluator. Do not use tools or edit files.\n\nCriterion (pass/fail):\n${grader.criterion}\n\nCase task:\n${caseDef.prompt}\n\nAgent final answer (may be long; read all of it):\n${(runResult.finalText || '').slice(0, 30000)}\n\nTool trace (truncated tail):\n${traceText}\n\nReturn strict JSON only: {"passed": true|false, "evidence": "brief concrete quote/reason"}. Judge only from the evidence shown against the criterion. Do not fail a criterion for omitting unrelated topics or for being concise; check the specific requirements in the criterion. If required evidence is absent or unverified, return false.`;
+    const changedText = collectChangedText(runDir);
+    const gradePrompt = `You are an independent evaluator. Do not use tools or edit files.\n\nCriterion (pass/fail):\n${grader.criterion}\n\nCase task:\n${caseDef.prompt}\n\nAgent final answer (may be long; read all of it):\n${(runResult.finalText || '').slice(0, 30000)}\n\nChanged/created workspace files (from post-run snapshot; may be truncated):\n${changedText || '(no workspace file changes)'}\n\nTool trace (truncated tail):\n${traceText}\n\nReturn strict JSON only: {"passed": true|false, "evidence": "brief concrete quote/reason"}. Judge only from the evidence shown against the criterion. Do not fail a criterion for omitting unrelated topics or for being concise; check the specific requirements in the criterion. If required evidence is absent or unverified, return false.`;
     const cliArgs = ['run', '--agent', 'classifier', '--format', 'json', '--auto', '--archived', '--standalone', '--title', 'katachi-grader'];
     if (args.graderModel || args.model) cliArgs.push('--model', args.graderModel || args.model);
     cliArgs.push(gradePrompt);
@@ -407,7 +446,7 @@ async function main(argv = process.argv.slice(2)) {
     return;
   }
   if (args.help) {
-    console.log('Capability eval harness for Katachi\n\nUsage: node scripts/run-evals.mjs --case <name|all> [options]\n       node scripts/run-evals.mjs --regrade <runRoot> [--grader-model <...>]\n\nCases with fixtures: standalone-ui-audit; empty: new-svelte-pwa-status; app cases require --workspace case=<disposable-copy>. lab-ask-status is provisional and skipped by --all.\nOptions: --configs with_skill,baseline (default both); --trials 3; --workspace case=/dir (repeatable); --out <dir>; --model <provider/model#variant>; --grader-model <...>; --timeout <ms>; --concurrency N; --no-grade; --keep-workspaces; --regrade <dir>; --dry-run; --json. Requires OpenCode + auth data. Never points at production; external workspaces are copied read-only into temp dirs.');
+    console.log('Capability eval harness for Katachi\n\nUsage: node scripts/run-evals.mjs --case <name|all> [options]\n       node scripts/run-evals.mjs --regrade <runRoot> [--grader-model <...>]\n\nCases with fixtures: standalone-ui-audit; empty: new-svelte-pwa-status, quick-reading-list; app cases require --workspace case=<disposable-copy>. lab-ask-status is provisional and skipped by --all.\nOptions: --configs with_skill,baseline (default both); --trials 3; --workspace case=/dir (repeatable); --out <dir>; --model <provider/model#variant>; --grader-model <...>; --timeout <ms>; --concurrency N; --no-grade; --keep-workspaces; --regrade <dir>; --dry-run; --json. Requires OpenCode + auth data. Never points at production; external workspaces are copied read-only into temp dirs. For build cases (fixture/empty), changed files are included in grader evidence.');
     return;
   }
   if (args.regrade) {

@@ -8,3 +8,4 @@ Auto/manual evolution evidence. Reports live under ignored `evals/results/evolut
 | 2026-12-20 | 0.4.1 | PASS | 47/47 tests; 139 files; starter audit 0e/0w; pwa 0e | none |
 | 2026-12-20 | 0.4.2 | PASS | 47/47 tests; 140 files; starter audit 0e/0w; pwa 0e | none |
 | 2026-12-20 | 0.5.0 | PASS | 52/52 tests; 145 files; starter audit 0e/0w; pwa 0e | none |
+| 2026-12-20 | 0.5.1 | PASS | 52/52 tests; 152 files; starter audit 0e/0w; pwa 0e | none |

@@ -2,6 +2,16 @@
 
 Raw run data and screenshots stay under ignored `evals/results/`; this log records reproducible summaries and pending gates. A partial run is never a passed release gate.
 
+## 2026-12-20 — v0.5.1 quick-project comparison (with skill vs baseline)
+
+- **Skill version:** `0.5.1`.
+- **Case/harness:** added empty-workspace `quick-reading-list` case (self-contained plain HTML/CSS/JS reading-list PWA with add/validate/toggle/filter/delete-confirm, states, themes, offline status, manifest/SW, README). Build cases now include a changed/created-file snapshot in grader evidence (capped text) so graders can inspect actual output rather than only the final answer.
+- **Completed pair:** 1 trial each in independent isolated temp workspaces/HOMEs/sessions; implementer `openai/gpt-6.2-sol#medium`; cross-family grader `opencode-go/deepseek-v4.1-flash#high`; timeout 600s. Raw results in ignored `evals/results/capability/quick-reading-list/`.
+  - **with_skill:** 5/5 graders, completed in 398s, 12 files; `audit-ui --strict` 0 errors/0 warnings; `check-pwa --tier shell` ok (0 errors, 2 warnings: `/api/` exclusion mention, no explicit update/message flow); `verify-web` Chromium at 320/390/1440 × light/dark: 0 errors (axe-core unavailable warning).
+  - **baseline:** 4/5 graders (failed design-system/themes: light/dark custom properties existed, but typography, spacing, radii were hard-coded), completed in 258s, 9 files; `audit-ui --strict` 0 errors/1 warning (raw color in styles.css); `check-pwa --tier shell` FAIL (2 errors: fetch handler not same-origin restricted and not excluding API/auth/private routes; 3 warnings incl. combined `any maskable`, no update flow, missing `viewport-fit=cover`); `verify-web` Chromium at same matrix: 0 errors (axe unavailable warning).
+- **Timeout attempts (not counted as completed evidence):** earlier DeepSeek implementer attempts with `#max` (600s), `#high` (780s) and `#low` (720s) all hit the timeout while still working, leaving incomplete files; a Claude grader attempt failed because the local Claude CLI login was expired. Those runs were discarded from the comparison and are not counted as quality results.
+- **Limits:** one trial, one quick-project case, LLM grader readings of saved files/final answer/trace (cross-family); no physical device/screen-reader/browser offline-install testing and no independent human visual review of the generated projects. Full 3-trial multi-case release gate remains pending.
+
 ## 2026-12-20 — v0.4.1 cross-model trigger + capability pilot
 
 - **Skill version:** `0.4.1`.

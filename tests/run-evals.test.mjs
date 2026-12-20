@@ -27,6 +27,13 @@ test('capability eval harness dry-run plans fixture and empty cases without writ
   const freshPlan = JSON.parse(fresh.stdout);
   assert.equal(freshPlan.cases[0].source, 'empty');
   assert.equal(freshPlan.runs, 1);
+
+  const quick = run(['--case', 'quick-reading-list', '--configs', 'with_skill', '--trials', '1', '--dry-run', '--json']);
+  assert.equal(quick.status, 0, quick.stderr + quick.stdout);
+  const quickPlan = JSON.parse(quick.stdout);
+  assert.equal(quickPlan.cases[0].source, 'empty');
+  assert.equal(quickPlan.cases[0].graders, 5);
+  assert.equal(quickPlan.runs, 1);
 });
 
 test('capability eval harness rejects missing external workspaces and skipped provisional cases', () => {

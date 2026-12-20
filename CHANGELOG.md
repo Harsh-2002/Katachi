@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1 — 2026-12-20
+
+- Added `quick-reading-list` empty-workspace capability case (quick self-contained static reading-list PWA) with five outcome graders covering tokens/themes, accessibility/keyboard, behavior/responsive/states, PWA shell safety and verification/docs.
+- Capability harness now snapshots changed/created workspace file text into grader evidence for build cases, and documents the new case in GUIDE/EVALUATION docs with dry-run test coverage.
+- Recorded completed GPT 6.2 Sol Medium implementer / DeepSeek High grader comparison: with_skill 5/5 vs baseline 4/5, with `audit-ui`/`check-pwa`/browser verification details and timeout-run limits in `docs/EVALUATION_LOG.md`.
+
 ## 0.5.0 — 2026-12-20
 
 - Closed design-system coverage gaps from the skill audit: added `references/design-scales.md` (token layers, type/measure, spacing/sizing/density, radius/elevation/z-index, color/data-viz palette, motion, icon/asset scales and parameter checklist).

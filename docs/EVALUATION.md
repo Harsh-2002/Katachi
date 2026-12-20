@@ -36,7 +36,7 @@ node scripts/run-evals.mjs --case <app-case> --workspace <app-case>=<disposable-
 ```
 
 - `run-trigger-evals.mjs` isolates the description+query classifier in temp HOME/config, uses the host OpenCode auth data read-only, and deletes temporary sessions.
-- `run-evals.mjs` runs implementer sessions in temp workspace copies, records transcripts/manifests/changed files, deletes sessions, and grades criteria with an independent classifier prompt. `--dry-run` validates plans without API calls. `lab-ask-status` is provisional/skipped; `new-svelte-pwa-status` uses an empty workspace; app cases require `--workspace case=<disposable-copy>`. Raw results stay ignored under `evals/results/`.
+- `run-evals.mjs` runs implementer sessions in temp workspace copies, records transcripts/manifests/changed files, deletes sessions, and grades criteria with an independent classifier prompt. For build cases, changed/created workspace file contents are included in the grader evidence; diagnostic changed-files are saved under ignored results. `--dry-run` validates plans without API calls. `lab-ask-status` is provisional/skipped; `new-svelte-pwa-status` and `quick-reading-list` use empty workspaces; app cases require `--workspace case=<disposable-copy>`. Raw results stay ignored under `evals/results/`.
 - Use `--grader-model` different from the implementer model when available; if the same model grades, record this as a threat to validity. Graders are still LLM trace criteria — add executable assertions (build/tests/Playwright) for hard gates in future cases.
 
 - **Configurations:** `with_skill` (Katachi loaded) vs `baseline` (no Katachi; a realistic counterfactual with the repo's existing tools/context but no mandatory external design skill).
@@ -53,6 +53,7 @@ node scripts/run-evals.mjs --case <app-case> --workspace <app-case>=<disposable-
 | --- | --- |
 | `standalone-ui-audit` | Read-only audit: WCAG 2.2/ARIA/keyboard/focus/zoom, Apple/Android/desktop/Safari-Chromium, CWV/performance, XSS/CSP/security, P0–P3 evidence and limits |
 | `new-svelte-pwa-status` | Svelte-first choice for a new app, token/theme bootstrap, accessible action, PWA shell safety |
+| `quick-reading-list` | Self-contained static reading-list project with tokens/themes, accessible add/toggle/filter/delete, responsive/states/persistence, PWA shell safety, docs/verification |
 | `reader-offline-sync-state` | Reader profile, reader tone tokens, inline offline sync state, PWA data/sync boundaries |
 | `buzz-queue-sheet` | Buzz palette/profile, player/shell consistency, accessible sheet on mobile |
 | `speak-shell-pwa` | Tier-1 PWA in Go-embedded vanilla UI; no transcript/API caching; update safety during recording |
