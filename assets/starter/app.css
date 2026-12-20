@@ -181,6 +181,39 @@ h2 {
   border-style: dashed;
 }
 
+.update-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-3) max(var(--space-4), env(safe-area-inset-left));
+  border-block-start: 1px solid var(--hairline);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-size: 0.875rem;
+}
+
+.update-banner[hidden] {
+  display: none;
+}
+
+.update-banner p {
+  margin: 0;
+}
+
+.update-banner button {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 .site-footer {
   padding: var(--space-4) max(var(--space-4), env(safe-area-inset-left)) calc(var(--space-4) + env(safe-area-inset-bottom));
   border-block-start: 1px solid var(--hairline);
@@ -201,6 +234,7 @@ h2 {
 
 @media (forced-colors: active) {
   .demo-form button,
+  .update-banner button,
   .notes li,
   .site-nav a[aria-current="page"] {
     border-color: CanvasText;

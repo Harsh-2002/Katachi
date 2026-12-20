@@ -2,6 +2,13 @@
 
 Raw run data and screenshots stay under ignored `evals/results/`; this log records reproducible summaries and pending gates. A partial run is never a passed release gate.
 
+## 2026-12-20 — v0.5.2 follow-up gaps from quick-project comparison
+
+- **Skill version:** `0.5.2`.
+- **Starter/PWA update gap:** the quick with-skill project still got a PWA warning for missing explicit update flow. Closed by adding a persistent hidden-by-default `#update-banner` with a manual “Reload for update” control to the starter HTML/CSS/registration (`SKIP_WAITING` only on user action, reload only after `controllerchange`), and clarifying `references/pwa.md` that minimal apps without Settings/About must still show an inline update banner/footer action. Starter scaffold, `audit-ui --strict`, `check-pwa --tier shell` and browser verification rechecked.
+- **Harness gap:** capability cases declared `timeout_seconds`/`max_turns` in prompt frontmatter but the runner ignored them. `run-evals.mjs` now parses both, caps implementer timeouts by prompt `timeout_seconds` (and `--timeout`), shows effective timeout/max turn metadata in dry-run plans, records grader process failures as evidence, and documents that OpenCode CLI does not enforce `max_turns`. Dry-run test updated.
+- **Limits unchanged:** the v0.5.1 comparison remains one trial/one case/LLM cross-family grading; no human visual review or physical-device/screen-reader/offline-install proof. `main` remains the single local/remote branch.
+
 ## 2026-12-20 — v0.5.1 quick-project comparison (with skill vs baseline)
 
 - **Skill version:** `0.5.1`.

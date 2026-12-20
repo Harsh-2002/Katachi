@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.2 — 2026-12-20
+
+- Closed the starter PWA update-flow gap: added an update-ready banner with manual “Reload for update” button and `SKIP_WAITING`/`controllerchange` registration flow; clarified `references/pwa.md` for minimal apps without Settings/About.
+- Capability harness now honors prompt `timeout_seconds` (capped by CLI timeout), surfaces `timeout_seconds`/`max_turns` in dry-run plans, records grader process failures as evidence, and documents that OpenCode CLI does not enforce `max_turns`; test/docs updated.
+
 ## 0.5.1 — 2026-12-20
 
 - Added `quick-reading-list` empty-workspace capability case (quick self-contained static reading-list PWA) with five outcome graders covering tokens/themes, accessibility/keyboard, behavior/responsive/states, PWA shell safety and verification/docs.

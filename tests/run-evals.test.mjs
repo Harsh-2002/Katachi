@@ -33,6 +33,9 @@ test('capability eval harness dry-run plans fixture and empty cases without writ
   const quickPlan = JSON.parse(quick.stdout);
   assert.equal(quickPlan.cases[0].source, 'empty');
   assert.equal(quickPlan.cases[0].graders, 5);
+  assert.equal(quickPlan.cases[0].timeoutSeconds, 900);
+  assert.equal(quickPlan.cases[0].maxTurns, 35);
+  assert.equal(quickPlan.cases[0].effectiveTimeoutMs, 900000);
   assert.equal(quickPlan.runs, 1);
 });
 

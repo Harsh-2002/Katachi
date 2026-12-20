@@ -13,13 +13,13 @@ System UI stack and monospace for code/data; bundle brand fonts locally if repla
 Mobile-first single column; max content width `72rem`; spacing tokens 4/8/12/16/24/32/48/64; safe-area bottom padding; `min-height: 100dvh`; no fixed-width viewport overflow at 320px/200% zoom.
 
 ## Components and states
-Header/brand, skip link, primary nav (`aria-current="page"`), main focus target, form with visible labels/hint/status, notes list with empty state, offline state. Reuse tokens; no raw palette values in component CSS.
+Header/brand, skip link, primary nav (`aria-current="page"`), main focus target, form with visible labels/hint/status, notes list with empty state, update-ready banner with manual “Reload for update” button, offline state. Reuse tokens; no raw palette values in component CSS.
 
 ## Theme
 System-only light/dark via `@media (prefers-color-scheme: dark)`; `color-scheme` declared; dual `theme-color` metas. A future explicit toggle must resolve before paint without CSP violations and store an app-namespaced preference.
 
 ## PWA and offline
-Tier-1 shell: relative `manifest.webmanifest` (`id/start_url/scope: "./"`), 192/512 any + 512 maskable PNGs, Apple touch icon, network-first navigation with `offline.html` fallback, cache-first same-origin static assets, versioned `katachi-starter-*` cache cleanup, network-only `/api/*`, explicit `SKIP_WAITING` message hook. Never cache private/auth/API responses.
+Tier-1 shell: relative `manifest.webmanifest` (`id/start_url/scope: "./"`), 192/512 any + 512 maskable PNGs, Apple touch icon, network-first navigation with `offline.html` fallback, cache-first same-origin static assets, versioned `katachi-starter-*` cache cleanup, network-only `/api/*`, explicit `SKIP_WAITING` message hook and update-ready banner (never auto-reload mid-work). Never cache private/auth/API responses.
 
 ## Accessibility and verification
 Run from the Katachi skill:

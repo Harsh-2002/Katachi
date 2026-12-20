@@ -489,9 +489,11 @@ never production); `--out <dir>`; `--model <provider/model#variant>`;
 include `standalone-ui-audit` (synthetic flawed checkout fixture) and empty
 `new-svelte-pwa-status` and `quick-reading-list`; `lab-ask-status` is provisional
 and skipped by `--all`. For build cases, changed/created workspace files are
-saved under ignored results and included in grader evidence. Requires OpenCode +
-login data; results/transcripts are saved under ignored `evals/results/`.
-See [docs/EVALUATION.md](docs/EVALUATION.md) and
+saved under ignored results and included in grader evidence. The implementer
+timeout is capped by the case's `prompt.md` `timeout_seconds` when present
+(`max_turns` is validated/planned metadata; the OpenCode CLI does not enforce
+it). Requires OpenCode + login data; results/transcripts are saved under ignored
+`evals/results/`. See [docs/EVALUATION.md](docs/EVALUATION.md) and
 [docs/MULTI_MODEL_EVALS.md](docs/MULTI_MODEL_EVALS.md).
 
 ### `evolve.mjs`

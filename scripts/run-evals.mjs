@@ -89,7 +89,13 @@ function readCase(name) {
     const g = parseFrontmatter(fs.readFileSync(path.join(graderDir, file), 'utf8'));
     return { file, criterion: g.body.trim() };
   });
-  return { name, dir, prompt: fm.body.trim(), graders };
+  const timeoutSeconds = Number(fm.data.timeout_seconds);
+  const maxTurns = Number(fm.data.max_turns);
+  return {
+    name, dir, prompt: fm.body.trim(), graders,
+    timeoutSeconds: Number.isFinite(timeoutSeconds) && timeoutSeconds > 0 ? timeoutSeconds : null,
+    maxTurns: Number.isFinite(maxTurns) && maxTurns > 0 ? maxTurns : null
+  };
 }
 
 function resolveCases(args) {
@@ -255,7 +261,8 @@ async function runImplementer({ args, caseDef, config, trial, runDir, tempRoot }
   if (args.model) cliArgs.push('--model', args.model);
   cliArgs.push(prompt);
   const started = Date.now();
-  const proc = await spawnCollect(args.opencode, cliArgs, { cwd: workspace, env: baseEnv(runHome) }, args.timeoutMs);
+  const timeoutMs = caseDef.timeoutSeconds ? Math.min(args.timeoutMs, caseDef.timeoutSeconds * 1000) : args.timeoutMs;
+  const proc = await spawnCollect(args.opencode, cliArgs, { cwd: workspace, env: baseEnv(runHome) }, timeoutMs);
   const parsed = parseNdjson(proc.stdout);
   deleteSession(args.opencode, parsed.sid);
   const after = hashTree(workspace);
@@ -281,7 +288,7 @@ async function runImplementer({ args, caseDef, config, trial, runDir, tempRoot }
   const result = {
     case: caseDef.name, config, trial, model: args.model || '(config default)', agent: args.agent,
     workspaceSource: caseDef.source.type, startedAt: new Date(started).toISOString(), durationMs: Date.now() - started,
-    exitStatus: proc.status, capped: proc.capped, sessionId: parsed.sid, tokens: parsed.tokens,
+    timeoutMs, exitStatus: proc.status, capped: proc.capped, sessionId: parsed.sid, tokens: parsed.tokens,
     finalText: parsed.finalText, trace: parsed.trace, changedFiles: changed,
     stderr: proc.stderr.slice(0, 2000), error: null
   };
@@ -363,7 +370,8 @@ async function gradeRun({ args, caseDef, runResult, runDir, tempRoot }) {
     const parsed = parseNdjson(proc.stdout);
     deleteSession(args.opencode, parsed.sid);
     const grade = parseGradeJson(parsed.finalText);
-    grades.push({ file: grader.file, criterion: grader.criterion, passed: grade.passed, evidence: grade.evidence, durationMs: Date.now() - started, sessionId: parsed.sid, exitStatus: proc.status });
+    const evidence = grade.evidence || (proc.status !== 0 ? `grader process exited ${proc.status}${proc.stderr ? `: ${proc.stderr.slice(0, 240)}` : ''}` : 'grader returned no JSON verdict');
+    grades.push({ file: grader.file, criterion: grader.criterion, passed: grade.passed, evidence, durationMs: Date.now() - started, sessionId: parsed.sid, exitStatus: proc.status });
   }
   fs.writeFileSync(path.join(runDir, 'grades.json'), JSON.stringify(grades, null, 2));
   return grades;
@@ -433,7 +441,7 @@ async function regradeExisting(args) {
 }
 
 function planCases(cases, args) {
-  return cases.map((c) => ({ case: c.name, source: c.source.type, workspace: c.source.dir || '(empty)', graders: c.graders.length, promptChars: c.prompt.length }));
+  return cases.map((c) => ({ case: c.name, source: c.source.type, workspace: c.source.dir || '(empty)', graders: c.graders.length, promptChars: c.prompt.length, timeoutSeconds: c.timeoutSeconds, maxTurns: c.maxTurns, effectiveTimeoutMs: c.timeoutSeconds ? Math.min(args.timeoutMs, c.timeoutSeconds * 1000) : args.timeoutMs }));
 }
 
 async function main(argv = process.argv.slice(2)) {
@@ -446,7 +454,7 @@ async function main(argv = process.argv.slice(2)) {
     return;
   }
   if (args.help) {
-    console.log('Capability eval harness for Katachi\n\nUsage: node scripts/run-evals.mjs --case <name|all> [options]\n       node scripts/run-evals.mjs --regrade <runRoot> [--grader-model <...>]\n\nCases with fixtures: standalone-ui-audit; empty: new-svelte-pwa-status, quick-reading-list; app cases require --workspace case=<disposable-copy>. lab-ask-status is provisional and skipped by --all.\nOptions: --configs with_skill,baseline (default both); --trials 3; --workspace case=/dir (repeatable); --out <dir>; --model <provider/model#variant>; --grader-model <...>; --timeout <ms>; --concurrency N; --no-grade; --keep-workspaces; --regrade <dir>; --dry-run; --json. Requires OpenCode + auth data. Never points at production; external workspaces are copied read-only into temp dirs. For build cases (fixture/empty), changed files are included in grader evidence.');
+    console.log('Capability eval harness for Katachi\n\nUsage: node scripts/run-evals.mjs --case <name|all> [options]\n       node scripts/run-evals.mjs --regrade <runRoot> [--grader-model <...>]\n\nCases with fixtures: standalone-ui-audit; empty: new-svelte-pwa-status, quick-reading-list; app cases require --workspace case=<disposable-copy>. lab-ask-status is provisional and skipped by --all.\nOptions: --configs with_skill,baseline (default both); --trials 3; --workspace case=/dir (repeatable); --out <dir>; --model <provider/model#variant>; --grader-model <...>; --timeout <ms> (capped by prompt timeout_seconds when present); --concurrency N; --no-grade; --keep-workspaces; --regrade <dir>; --dry-run; --json. Requires OpenCode + auth data. Never points at production; external workspaces are copied read-only into temp dirs. For build cases (fixture/empty), changed files are included in grader evidence.');
     return;
   }
   if (args.regrade) {
@@ -492,7 +500,7 @@ async function main(argv = process.argv.slice(2)) {
     else console.error(`workspaces kept in ${tempRoot}`);
   }
   runs.sort((a, b) => `${a.case}${a.config}${String(a.trial).padStart(3, '0')}`.localeCompare(`${b.case}${b.config}${String(b.trial).padStart(3, '0')}`));
-  const summary = { runId, skillCommit: tryGitCommit(), model: args.model || '(config default)', graderModel: args.graderModel || args.model || '(same as model)', configs: args.configs, trials: args.trials, runs: summarize(runs), raw: runs.map((r) => ({ case: r.case, config: r.config, trial: r.trial, exitStatus: r.exitStatus, durationMs: r.durationMs, changedFiles: r.changedFiles.length, tokens: r.tokens, grades: r.grades })) };
+  const summary = { runId, skillCommit: tryGitCommit(), model: args.model || '(config default)', graderModel: args.graderModel || args.model || '(same as model)', configs: args.configs, trials: args.trials, runs: summarize(runs), raw: runs.map((r) => ({ case: r.case, config: r.config, trial: r.trial, timeoutMs: r.timeoutMs, exitStatus: r.exitStatus, durationMs: r.durationMs, changedFiles: r.changedFiles.length, tokens: r.tokens, grades: r.grades })) };
   fs.writeFileSync(path.join(runRoot, 'summary.json'), JSON.stringify(summary, null, 2));
   if (args.json) console.log(JSON.stringify(summary, null, 2));
   else {
