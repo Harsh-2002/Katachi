@@ -1,0 +1,7 @@
+# Evolution log
+
+Auto/manual evolution evidence. Reports live under ignored `evals/results/evolution/`.
+
+| Date | Version | Result | Evidence | Failing checks |
+| --- | --- | --- | --- | --- |
+| 2026-12-20 | 0.4.0 | PASS | 47/47 tests; 138 files; starter audit 0e/0w; pwa 0e | none |

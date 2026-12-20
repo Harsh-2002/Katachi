@@ -61,7 +61,11 @@ const REQUIRED_FILES = [
   'scripts/install.mjs',
   'scripts/run-trigger-evals.mjs',
   'scripts/run-evals.mjs',
-  'scripts/package-skill.mjs'
+  'scripts/package-skill.mjs',
+  'scripts/evolve.mjs',
+  'docs/EVOLUTION.md',
+  'docs/EVOLUTION_LOG.md',
+  'evals/evolution-baseline.json'
 ];
 const SECRET_PATTERNS = [
   ['private-key', /-----BEGIN (?:RSA |EC |OPENSSH |DSA |ENCRYPTED |PGP )?PRIVATE KEY(?: BLOCK)?-----/],

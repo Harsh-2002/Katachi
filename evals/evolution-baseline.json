@@ -1,0 +1,24 @@
+{
+  "version": "0.4.0",
+  "updatedAt": "2026-12-20T05:21:53.813Z",
+  "thresholds": {
+    "skillBodyMax": 400,
+    "testsPassedMin": 47,
+    "starterAuditErrorsMax": 0,
+    "starterAuditWarningsMax": 0,
+    "starterPwaErrorsMax": 0
+  },
+  "metrics": {
+    "testsPassed": 47,
+    "testsTotal": 47,
+    "filesChecked": 138,
+    "starterFiles": 15,
+    "skillBodyLines": 122
+  },
+  "recorded": {
+    "validate-skill": "0 errors, 0 warnings",
+    "validate-evals": "0 errors, 0 warnings",
+    "starter": "audit 0e/0w, pwa 0e/1w",
+    "trigger": "see docs/EVALUATION_LOG.md; run --with-trigger to refresh"
+  }
+}

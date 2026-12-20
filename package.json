@@ -1,6 +1,6 @@
 {
   "name": "katachi",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
@@ -24,6 +24,8 @@
     "eval:trigger": "node scripts/run-trigger-evals.mjs",
     "eval:capability": "node scripts/run-evals.mjs",
     "package:skill": "node scripts/package-skill.mjs",
+    "evolve": "node scripts/evolve.mjs",
+    "evolve:update": "node scripts/evolve.mjs --update-baseline",
     "test": "node --test tests/",
     "verify": "node scripts/validate-skill.mjs && node scripts/validate-evals.mjs && npm test"
   },

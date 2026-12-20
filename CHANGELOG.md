@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 — 2026-12-20
+
+- Added the evolution/self-check system: `docs/EVOLUTION.md`, `docs/EVOLUTION_LOG.md`, `scripts/evolve.mjs`, `evals/evolution-baseline.json`, weekly/scheduled CI evolution run, and version/changelog/staleness/baseline regression checks.
+- `npm run evolve` re-verifies validators, tests, generated starter audit/PWA, security header fixture, cross-agent installer dry-run/copy/check/uninstall, and package dry-run; `--with-browser` adds real Playwright starter checks, `--with-trigger` runs trigger evaluation, `--update-baseline` explicitly refreshes regression thresholds, `--record` appends evidence to the evolution log.
+- Closed reproducibility gaps: added the reproducible trigger runner (previously recorded with a temporary harness), capability eval harness + synthetic audit fixture, and documented capability levels/remaining model-run limits in `docs/EVOLUTION.md`.
+- Fixed cache-cleanup detection for multiline `.keys()` service-worker chains and expanded starter/security/browser verification.
+
 ## 0.3.0 — 2026-12-20
 
 - Added a neutral accessible starter scaffold: `scripts/scaffold.mjs` + `assets/starter/` (semantic HTML shell, token light/dark CSS, system text, accessible form/empty/status/offline states, Tier-1 PWA manifest/service worker/icons/offline page, starter DESIGN.md). Generated starter passes `audit-ui --strict` and `check-pwa --tier shell`.

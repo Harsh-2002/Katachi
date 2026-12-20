@@ -3,6 +3,9 @@ name: validate
 on:
   push:
   pull_request:
+  schedule:
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -22,5 +25,7 @@ jobs:
           node-version: ${{ matrix.node }}
       - name: Validate skill, evals and tests
         run: npm run verify
+      - name: Evolution self-check
+        run: npm run evolve
       - name: Dry-run cross-agent installer
         run: node scripts/install.mjs --all --copy --dry-run

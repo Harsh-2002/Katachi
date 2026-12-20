@@ -2,6 +2,14 @@
 
 Raw run data and screenshots stay under ignored `evals/results/`; this log records reproducible summaries and pending gates. A partial run is never a passed release gate.
 
+## 2026-12-20 — v0.4 evolution gate + capability verification tooling
+
+- **Skill version:** `0.4.0`.
+- **Evolution gate:** `node scripts/evolve.mjs --with-browser --update-baseline --record` PASS — 47/47 tests, 138 files scanned, starter audit 0e/0w, starter PWA 0e/1 expected `/api/` warning, Playwright browser check 4 runs (390/1440 × light/dark × Chromium) 0 errors/1 expected axe-unavailable warning, header fixture pass/bad, installer dry-run/copy/check/uninstall, package dry-run; baseline recorded in `evals/evolution-baseline.json`, row appended to `docs/EVOLUTION_LOG.md`, report under ignored `evals/results/evolution/`.
+- **Capability ladder documented:** `docs/EVOLUTION.md` defines structural, script/tool, starter, live-browser, install/package, trigger, model-capability and human-review layers; `npm run evolve` rechecks the deterministic layers against baseline and supports optional `--with-browser`/`--with-trigger`; `--update-baseline` is explicit and reviewed.
+- **Still pending (honest):** full 3-trial with_skill/baseline capability runs across app cases and independent human visual review remain open; capability harness dry-run/workspace safety tests pass and a short pilot run hit the local model-latency timeout and was discarded without recording a result. Release gate remains open for those layers; model capabilities/evals are tracked as a continuous evolution activity.
+- **Cleanup:** no leftover eval sessions or temporary workspaces from this change.
+
 ## 2026-12-20 — v0.3 starter + real-browser/security tooling + eval harnesses
 
 - **Skill version:** `0.3.0` (see `git log` / `CHANGELOG.md`).

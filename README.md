@@ -34,7 +34,7 @@ When this repository is hosted, the same wrapper works over curl (it clones to a
 curl -fsSL <raw-url>/install.sh | KATACHI_GIT_URL=<repo-url> sh -s -- --all
 ```
 
-Local package artifact (`.tgz` + `.sha256`, excludes local artifacts/history) can be built with `npm run package:skill` → `dist/katachi-0.3.0.tgz`.
+Local package artifact (`.tgz` + `.sha256`, excludes local artifacts/history) can be built with `npm run package:skill` → `dist/katachi-0.4.0.tgz`.
 
 ## Verify the skill
 
@@ -95,6 +95,18 @@ node "$SKILL_DIR/scripts/verify-web.mjs" --url http://localhost:4173/ --browsers
 
 **These are tripwires and targeted checks, not complete proof of visual/assistive/runtime quality.** Pair them with the browser, accessibility, performance, security and PWA verification in the references and the target app's real test suite. Playwright/axe are optional external tools and not bundled.
 
+## Evolution and continuous verification
+
+```bash
+npm run evolve                 # deterministic capability self-check + baseline diff
+npm run evolve -- --strict     # warnings fail
+KATACHI_PLAYWRIGHT=<playwright-module> npm run evolve -- --with-browser
+node scripts/evolve.mjs --record   # append evidence to docs/EVOLUTION_LOG.md
+node scripts/evolve.mjs --update-baseline   # explicit baseline refresh after reviewing results
+```
+
+See `docs/EVOLUTION.md` for the evidence ladder (structure → scripts/tests → starter audit/PWA → live browser → install/package → trigger descriptions → with/baseline capability eval → human visual review), the update loop, cadence and self-update boundaries. Current evidence is in `docs/EVALUATION_LOG.md` and `docs/EVOLUTION_LOG.md`; model-based full capability runs and independent visual review are still tracked as pending rather than claimed.
+
 ## Evaluation tools
 
 ```bash
@@ -139,10 +151,10 @@ references/                    # craft, ux, screens, house-rules, accessibility,
   apps/                        # reader, buzz, speak, lab, orva, cairn, firstfinger
 assets/                        # design-profile.template.md, audit-report.template.md, starter/
 scripts/                       # install, scaffold, validate-skill, validate-evals, audit-ui, check-pwa,
-                               # check-headers, verify-web, run-trigger-evals, run-evals, package-skill
+                               # check-headers, verify-web, run-trigger-evals, run-evals, package-skill, evolve
 tests/                         # Node tests for every script/validator
 evals/                         # trigger queries, capability cases/graders/fixtures
-docs/                          # research, decisions, evaluation protocol/log, handoff history
+docs/                          # research, decisions, evolution/evaluation protocol+logs, handoff history
 contributions/                 # raw historical session review notes (non-runtime/private history)
 CHANGELOG.md / NOTICE.md
 ```
