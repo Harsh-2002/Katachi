@@ -1,6 +1,6 @@
 # Verification contract
 
-The rendered result is the evidence. Tests, types and lint are necessary gates but not proof that a UI works or fits. Use with `references/testing.md` (runnable layers/matrix/evidence hygiene), `accessibility.md`, `platforms.md`, `browsers.md`, `performance.md`, `security.md` and `pwa.md`. Skill scripts live under `$SKILL_DIR/scripts/` (resolve the installed skill directory, or run from this checkout); app commands run in the target repo.
+The rendered result is the evidence. Tests, types and lint are necessary gates but not proof that a UI works or fits. Use with `references/testing.md` (runnable layers/matrix/evidence hygiene), `scenarios.md`, `design-scales.md`, `components.md`, `accessibility.md`, `platforms.md`, `browsers.md`, `performance.md`, `security.md` and `pwa.md`. Skill scripts live under `$SKILL_DIR/scripts/` (resolve the installed skill directory, or run from this checkout); app commands run in the target repo.
 
 ## Batched workflow (default)
 
@@ -31,6 +31,7 @@ For every changed screen/state check:
 - Reduced motion disables/shortens transitions and smooth scrolling.
 - Loading preserves layout (no CLS), skeletons match loaded geometry, refresh keeps content visible, errors are inline and recoverable.
 - Icons labelled (icon-only has accessible name); one `main`; headings semantic; forms labels/errors linked.
+- Scales/components/scenario coverage: token parity and contrast checks pass; chosen type/spacing/density/radius/elevation/z-index/motion/data-viz parameters are recorded; changed components check their variants/states/keyboard/ARIA/content-extremes checklist (`design-scales.md`, `components.md`, `scenarios.md`).
 - Screen-reader-likely structure and platform/browser behavior checked per `accessibility.md`/`platforms.md`/`browsers.md`; report emulation vs physical device honestly.
 
 ## PWA checks
@@ -77,6 +78,7 @@ For integrated apps, run the profile's real browser suites in addition to static
 
 **Should pass (fix or document):**
 - 200% text zoom reflow, reduced-motion behavior, skeleton geometry, offline/error state clarity, mobile action parity, tabular numerals for data.
+- Scale/component/scenario parameters documented or gaps recorded (type/spacing/density, component states/variants, scenario states/modifiers, data-viz palette/accessible table alternative, i18n/RTL/print where relevant).
 
 **Report:**
 - Routes/state/themes/viewports checked, commands run/results, screenshots inspected (where stored/removed), limitations (e.g., no physical iPhone test) and any residual risk.

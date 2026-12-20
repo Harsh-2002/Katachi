@@ -1,6 +1,6 @@
 # Neutral starter profile (any project)
 
-Use when the repo has no `references/apps/` profile and no existing design system. Adapt this shape to the user's brand/product; never paste one of the house app skins into a new project. The goal is a calm, accessible, token-driven system that works on phone, tablet and desktop.
+Use when the repo has no `references/apps/` profile and no existing design system. Adapt this shape to the user's brand/product; never paste one of the house app skins into a new project. The goal is a calm, accessible, token-driven system that works on phone, tablet and desktop. Choose scenario parameters/modifiers (`scenarios.md`), complete scale/sizing/density/motion/data-viz parameters (`design-scales.md`) and the component inventory/states (`components.md`) alongside this starter; the token snippet below is a baseline, not the full scale.
 
 ## 1. Product and design thesis
 
@@ -116,7 +116,7 @@ Define tokens in one CSS file (`src/lib/styles/tokens.css`, `styles/tokens.css`,
 
 ## 4. Components and states
 
-- Shared primitives: `Button` (primary/secondary/ghost/danger), `IconButton` (accessible name), `Field` with label/hint/error, native `<select>`/accessible picker, `Dialog`/`ConfirmDialog`/`Sheet`, `Card`/`ListRow`, `Table`/mobile card stacking (DOM labels, not CSS-only generated content), `Badge`/`StatusBadge` (text+icon), `Alert`, `EmptyState`, `Skeleton`, `Toast` (only supplementary).
+- Shared primitives: `Button` (primary/secondary/ghost/danger), `IconButton` (accessible name), `Field` with label/hint/error, native `<select>`/accessible picker, `Dialog`/`ConfirmDialog`/`Sheet`, `Card`/`ListRow`, `Table`/mobile card stacking (DOM labels, not CSS-only generated content), `Badge`/`StatusBadge` (text+icon), `Alert`, `EmptyState`, `Skeleton`, `Toast` (only supplementary). Extend with the scenario-relevant inventory, variants/sizes/states and keyboard/ARIA/responsive acceptance rules in `components.md`; add any extra `design-scales.md` tokens (density, z-index, motion, icon/asset, data-viz) to the live token source and `DESIGN.md`.
 - Every interactive element: default, hover (fine pointer), focus-visible, active, disabled, loading/busy, error; no hover-only actions. Active navigation uses `aria-current="page"`.
 - Forms: visible labels, constraints before errors, inline errors linked/aria-describedby, focus first invalid field, preserve values on error, and keep focus stable while busy — prefer `aria-disabled="true"` + JS guard + inline status/`aria-busy`; if using native `disabled`, move focus to an announced status and restore/recover on failure. No double submit.
 - Dialogs/sheets: labelled, focus trap/restore, Escape/close, scroll lock with preserved position, mobile-safe layout; destructive confirm names exact target/consequence; avoid accidental backdrop dismissal while busy while keeping an explicit Escape/cancel path or bounded timeout/error exit (no unbounded keyboard trap).

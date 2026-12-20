@@ -10,7 +10,7 @@ Katachi (`形` — form, shape, appearance) is a **fully independent** house UI/
 ## If the user gives you an idea
 
 1. Read the target repo context: `PRODUCT.md`/README, `DESIGN.md`, token CSS/theme files, routes/components, platform and stack. If an app profile matches (table below), read it; otherwise use `references/starter-profile.md`.
-2. Load `references/house-rules.md` and `references/craft.md` (design thesis + craft floor + audit rubric). Load `references/accessibility.md` for every UI task; `references/ux.md` for flows/copy; `references/platforms.md` and `references/browsers.md` for multi-device/Apple/Android/desktop/Safari-Chrome concerns; `references/performance.md`/`references/security.md` when relevant; `references/pwa.md` for install/offline/service-worker; stack recipe in `references/stacks/`; `references/testing.md` + `references/verification.md` before claiming done.
+2. Load `references/house-rules.md` and `references/craft.md` (design thesis + craft floor + audit rubric). Load `references/scenarios.md` (scenario parameters/modifiers), `references/design-scales.md` (type/spacing/density/radius/elevation/z-index/motion/icon/data-viz scales) and `references/components.md` (component variants/states/keyboard/ARIA/responsive acceptance) before specifying or auditing UI. Load `references/accessibility.md` for every UI task; `references/ux.md` for flows/copy; `references/platforms.md` and `references/browsers.md` for multi-device/Apple/Android/desktop/Safari-Chrome concerns; `references/performance.md`/`references/security.md` when relevant; `references/pwa.md` for install/offline/service-worker; stack recipe in `references/stacks/`; `references/testing.md` + `references/verification.md` before claiming done.
 3. Define a 3–6 line design thesis and create/update `PRODUCT.md`/`DESIGN.md`/tokens before components if the project has no visual system. Use `assets/design-profile.template.md`.
 4. Build the responsive shell first, then the task surface and states, then PWA/offline behavior per tier, then verify with real rendered evidence.
 5. Don't stop for non-blocking decisions: make reasonable in-scope choices and record them. Ask only when missing credentials/owner decisions or a destructive action blocks you.
@@ -26,9 +26,10 @@ Katachi (`形` — form, shape, appearance) is a **fully independent** house UI/
 
 | Mode / request | What to do | Key references |
 | --- | --- | --- |
-| **Build new app/screen/site** | Choose/reuse identity, write profile/tokens, build adaptive shell + states, test | `craft.md`, `screens.md`, `starter-profile.md`, `platforms.md`, `accessibility.md`, stack recipe |
-| **Fix/refine existing UI** | Read context + rendered evidence, change at token/component/shell level, batch verification | `house-rules.md`, `craft.md`, `testing.md`, app profile |
-| **Audit/review** | Read-only unless asked to fix; inspect rendered evidence/source; report P0–P3 severity + scores + fix plan | `craft.md` (§4), `accessibility.md`, `platforms.md`, `browsers.md`, `performance.md`, `security.md`, `testing.md` |
+| **Build new app/screen/site** | Choose scenario/identity, write profile/tokens/scales, build adaptive shell + components/states, test | `craft.md`, `screens.md`, `scenarios.md`, `design-scales.md`, `components.md`, `starter-profile.md`, `platforms.md`, `accessibility.md`, stack recipe |
+| **Fix/refine existing UI** | Read context + rendered evidence, change at token/scale/component/shell level, batch verification | `house-rules.md`, `craft.md`, `design-scales.md`, `components.md`, `testing.md`, app profile |
+| **Audit/review** | Read-only unless asked to fix; inspect rendered evidence/source; report P0–P3 severity + scores + fix plan | `craft.md` (§4), `scenarios.md`, `design-scales.md`, `components.md`, `accessibility.md`, `platforms.md`, `browsers.md`, `performance.md`, `security.md`, `testing.md` |
+| **Scenario / scale / component gap audit** | Classify scenario + modifiers; check token/size scales, component inventory/states, content extremes and responsive/locale coverage; report gaps as findings | `scenarios.md`, `design-scales.md`, `components.md`, `craft.md` (§4), `verification.md` |
 | **Test/verify** | Run skill checks + app checks + browser/a11y/perf/security evidence; report limits honestly | `testing.md`, `verification.md`, scripts below |
 | **UX/copy/flow improvement** | Map job/flows, reduce friction, tighten states/errors/permissions/IA/copy, test with tasks | `ux.md`, `screens.md`, `craft.md` |
 | **Native SwiftUI/UIKit, Compose or Windows UI** | Platform-native controls, semantic text/accessibility, adaptive navigation/insets, native testing | `platforms.md`, `native-platforms.md`, `accessibility.md` |
@@ -36,7 +37,7 @@ Katachi (`形` — form, shape, appearance) is a **fully independent** house UI/
 | **Multi-device/platform adaptation** | iPhone/iPad/Android/Mac/desktop adaptive layouts, safe areas, gestures, dynamic type, shortcuts | `platforms.md`, `browsers.md`, `screens.md` |
 | **Performance/security review** | Measure CWV/perf budgets; CSP/XSS/auth/storage/SW/cache checks | `performance.md`, `security.md`, `pwa.md` |
 | **PWA implement/harden** | Tier shell/full, manifest/icons/theme-color, SW cache/update/offline, production-binary check | `pwa.md`, stack recipe, `check-pwa.mjs` |
-| **Design system/profile** | Create/tighten `PRODUCT.md`, `DESIGN.md`, tokens, themes, component/state inventory | `assets/design-profile.template.md`, `starter-profile.md`, `house-rules.md` |
+| **Design system/profile** | Create/tighten `PRODUCT.md`, `DESIGN.md`, tokens/scales, themes, component/state inventory and scenario parameters | `assets/design-profile.template.md`, `starter-profile.md`, `house-rules.md`, `design-scales.md`, `components.md`, `scenarios.md` |
 | **Find/install/verify skill** | Use README/GUIDE installer/check; scripts resolve through symlinks; no external skill dependency | `README.md`, `GUIDE.md`, `scripts/install.mjs`, `testing.md` |
 
 ## Operating contract

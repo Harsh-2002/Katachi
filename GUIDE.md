@@ -149,15 +149,19 @@ An agent should be able to drive Katachi itself after loading `SKILL.md`:
 2. **Read the target repo context:** `PRODUCT.md` or README, `DESIGN.md`, live
    token CSS/theme files, routes/components, framework and platforms. If the
    repo matches an app profile, read it; otherwise use
-   `references/starter-profile.md`.
+   `references/starter-profile.md`. Record scenario parameters/modifiers
+   (`scenarios.md`), chosen design scales (`design-scales.md`) and the component
+   inventory (`components.md`).
 3. **Choose the mode** from the routing table in `SKILL.md`: build, fix/refine,
-   audit (read-only unless asked to fix), test/verify, UX/copy, native,
-   accessibility, multi-device, performance/security, PWA, design system or
-   install/verify.
+   audit (read-only unless asked to fix), test/verify, scenario/scale/component
+   gap audit, UX/copy, native, accessibility, multi-device,
+   performance/security, PWA, design system or install/verify.
 4. **Load the relevant references** before working: `house-rules.md` and
-   `craft.md` for design work, `accessibility.md` for every UI task, plus the
-   relevant stack/platform/browser/performance/security/PWA references and
-   `testing.md` + `verification.md` before claiming completion.
+   `craft.md` for design work, `scenarios.md`, `design-scales.md`,
+   `components.md` for scenario/scale/component parameters, `accessibility.md`
+   for every UI task, plus the relevant stack/platform/browser/performance/
+   security/PWA references and `testing.md` + `verification.md` before claiming
+   completion.
 5. **Do the work in scope:** create/update profile and tokens if the project has
    no visual system, build the responsive shell and task states, or make scoped
    fixes in an existing app. Don't stop for non-blocking decisions; ask only
@@ -276,9 +280,10 @@ the target app (`npm i -D playwright`) or passed with `--playwright`/
 
 | Mode / request | What the agent does | Key references |
 | --- | --- | --- |
-| Build new app/screen/site | Choose/reuse identity, write profile/tokens, build adaptive shell + states, test | `craft.md`, `screens.md`, `starter-profile.md`, `platforms.md`, `accessibility.md`, stack recipe |
-| Fix/refine existing UI | Read context + rendered evidence, change at token/component/shell level, batch verification | `house-rules.md`, `craft.md`, `testing.md`, app profile |
-| Audit/review | Read-only unless asked to fix; inspect evidence/source; report P0–P3 severity + scores + fix plan | `craft.md` (§4), `accessibility.md`, `platforms.md`, `browsers.md`, `performance.md`, `security.md`, `testing.md` |
+| Build new app/screen/site | Choose scenario/identity, write profile/tokens/scales, build adaptive shell + components/states, test | `craft.md`, `screens.md`, `scenarios.md`, `design-scales.md`, `components.md`, `starter-profile.md`, `platforms.md`, `accessibility.md`, stack recipe |
+| Fix/refine existing UI | Read context + rendered evidence, change at token/scale/component/shell level, batch verification | `house-rules.md`, `craft.md`, `design-scales.md`, `components.md`, `testing.md`, app profile |
+| Audit/review | Read-only unless asked to fix; inspect evidence/source; report P0–P3 severity + scores + fix plan | `craft.md` (§4), `scenarios.md`, `design-scales.md`, `components.md`, `accessibility.md`, `platforms.md`, `browsers.md`, `performance.md`, `security.md`, `testing.md` |
+| Scenario/scale/component gap audit | Classify scenario + modifiers; check token/scale parameters, component inventory/states, content extremes and responsive/locale coverage; report gaps | `scenarios.md`, `design-scales.md`, `components.md`, `craft.md` (§4), `verification.md` |
 | Test/verify | Run skill checks + app checks + browser/a11y/perf/security evidence; report limits honestly | `testing.md`, `verification.md`, scripts |
 | UX/copy/flow improvement | Map job/flows, reduce friction, tighten states/errors/permissions/IA/copy, test with tasks | `ux.md`, `screens.md`, `craft.md` |
 | Native SwiftUI/UIKit, Compose or Windows UI | Platform-native controls, semantic text/accessibility, adaptive navigation/insets, native testing | `platforms.md`, `native-platforms.md`, `accessibility.md` |
@@ -286,7 +291,7 @@ the target app (`npm i -D playwright`) or passed with `--playwright`/
 | Multi-device/platform adaptation | iPhone/iPad/Android/Mac/desktop adaptive layouts, safe areas, gestures, dynamic type, shortcuts | `platforms.md`, `browsers.md`, `screens.md` |
 | Performance/security review | Measure CWV/perf budgets; CSP/XSS/auth/storage/SW/cache checks | `performance.md`, `security.md`, `pwa.md` |
 | PWA implement/harden | Tier shell/full, manifest/icons/theme-color, SW cache/update/offline, production-binary check | `pwa.md`, stack recipe, `check-pwa.mjs` |
-| Design system/profile | Create/tighten `PRODUCT.md`, `DESIGN.md`, tokens, themes, component/state inventory | `assets/design-profile.template.md`, `starter-profile.md`, `house-rules.md` |
+| Design system/profile | Create/tighten `PRODUCT.md`, `DESIGN.md`, tokens/scales, themes, component/state inventory and scenario parameters | `assets/design-profile.template.md`, `starter-profile.md`, `house-rules.md`, `design-scales.md`, `components.md`, `scenarios.md` |
 | Find/install/verify skill | Installer/check; scripts resolve through symlinks; no external skill dependency | `README.md`, `scripts/install.mjs`, `testing.md` |
 
 Key operating rules (full details in `SKILL.md` and `references/`):
@@ -294,6 +299,11 @@ Key operating rules (full details in `SKILL.md` and `references/`):
 - **Tokens only:** colors, spacing, radii, shadows, type and motion come from
   the app's live token source/`DESIGN.md`; no ad-hoc component palette values.
   Design light and dark themes together.
+- **Specify before building:** choose scenario parameters/modifiers, record
+  type/spacing/density/sizing/radius/elevation/z-index/motion/icon/data-viz
+  scales, and list component variants/states with keyboard/ARIA/responsive
+  behavior (`scenarios.md`, `design-scales.md`, `components.md`). Missing
+  parameters are findings, not implicit decisions.
 - **Accessibility is non-negotiable:** semantic HTML/landmarks, keyboard
   operation, visible focus/restore, accessible names/labels, effective ≥44px
   touch targets on coarse pointers (WCAG 2.2 minimum 24×24 with exceptions),
@@ -557,6 +567,8 @@ A UI task is complete only when:
 5. The result uses the app's tokens/profile identity, respects platform/browser
    conventions and is documented with commands run, evidence and remaining
    limitations.
+6. Scenario parameters, token scales and component inventory/states are recorded
+   in `DESIGN.md`/profile or explicitly reported as gaps with a fix plan.
 
 ### Evidence layers
 
@@ -580,6 +592,24 @@ dry-run. CI covers the static/validator/test/evolution/installer layers; it does
 not install Playwright or run live browser/axe checks. Check local browser
 results and document gaps before making visual or device claims.
 
+### How to know Katachi is working
+
+| What you want to know | Check / evidence | Pass means |
+| --- | --- | --- |
+| Skill package is structurally valid | `npm run verify` | Validator finds required files/links/frontmatter/standalone rules; evals validate; all Node tests pass |
+| Skill hasn't regressed | `npm run evolve` (or `--strict`) | Same checks plus starter audit/PWA, headers, installer/package dry-runs and baseline comparison pass |
+| Static checks catch real bugs | `tests/audit-ui.test.mjs` / `node scripts/audit-ui.mjs` on a fixture | Bad fixture fails with expected rules; starter passes `--strict` |
+| Browser checks work on the starter | `KATACHI_PLAYWRIGHT=<path> npm run evolve -- --with-browser` | Chromium/WebKit runs finish with zero errors (warnings reported honestly) |
+| Skill triggers for UI requests | `node scripts/run-trigger-evals.mjs --dry-run` or recorded results in `docs/EVALUATION_LOG.md`/`docs/MULTI_MODEL_EVALS.md` | Exact description + queries classify positives/negatives as expected (re-run when description changes) |
+| Skill improves an agent's audit vs no skill | `run-evals.mjs --case standalone-ui-audit` (costs model calls) or recorded cross-model pilot | With-skill score exceeds baseline on the fixture; read limits before generalizing |
+| It works on your existing app | `audit-ui`, `check-pwa`, `check-headers`, `verify-web` + app tests on the target; inspect screenshots | No overflow/console errors, checks pass or gaps are explained, findings cite files/states; limitations recorded |
+| It works on a new app | `scaffold` → serve → `audit-ui --strict`, `check-pwa --tier shell`, `verify-web` | Starter checks pass; replace demo content and re-run checks |
+| CI is healthy | GitHub Actions run on push/PR/weekly | Ubuntu/macOS × Node 20/24 `verify`, `evolve`, installer dry-run all green |
+
+No single command proves every UI is perfect: static tripwires, tests, browser
+checks, model evaluations and human review are separate evidence layers. Record
+actual commands/results and untested devices/assistive tech honestly.
+
 ### Limits to report honestly
 
 - Static scripts (`audit-ui`, `check-pwa`, `check-headers`, validators) are
@@ -600,6 +630,9 @@ results and document gaps before making visual or device claims.
 | --- | --- |
 | Design workflow, art direction, craft floor, audit rubric/severity | `references/craft.md` |
 | Shared design law (tokens, themes, typography, layout, controls, states, motion, privacy) | `references/house-rules.md` |
+| Design scales and parameters: token layers, type scale/measure, spacing/sizing/density, radius/elevation/z-index, data-viz palette, motion, icon/asset sizes | `references/design-scales.md` |
+| Component inventory: actions, links, forms/inputs, overlays/feedback, data tables/charts/content, media/chat, layout primitives, states/keyboard/ARIA/responsive acceptance | `references/components.md` |
+| Scenario parameters: archetypes (console, reading, editor, chat/assistant, media, settings/security, auth, wizard/import, analytics, marketing, offline, embedded/native), modifiers and gap audit procedure | `references/scenarios.md` |
 | UX, flows, IA, forms, feedback, onboarding, permissions, content strategy/microcopy, i18n, usability | `references/ux.md` |
 | Screen/state recipes (shells, auth, lists, detail/editor/player/recorder, settings, dialogs, tables, PWA) | `references/screens.md` |
 | Accessibility: WCAG 2.2 AA, WAI-ARIA APG, keyboard/focus, contrast/targets, forms/errors, motion, screen readers | `references/accessibility.md` |
@@ -650,7 +683,7 @@ SKILL.md                 # agent entrypoint (<400 lines, progressive disclosure)
 GUIDE.md                 # this full manual
 README.md                # short overview and quick start
 install.sh/install.ps1   # cross-agent installer wrappers
-references/              # detailed design/platform/browser/testing rules
+references/              # design scales, components, scenarios, platform/browser/testing rules
   stacks/                # framework recipes
   apps/                  # focused app profiles
 assets/                  # profile/audit templates + starter app
@@ -664,7 +697,8 @@ CHANGELOG.md / NOTICE.md
 
 Docs: [RESEARCH.md](docs/RESEARCH.md) (background and standards),
 [DECISIONS.md](docs/DECISIONS.md) (locked decisions and rationale),
-[HANDOFF.md](docs/HANDOFF.md) (history), [EVALUATION.md](docs/EVALUATION.md),
+[HANDOFF.md](docs/HANDOFF.md) (history), [GAP_AUDIT.md](docs/GAP_AUDIT.md)
+(scale/component/scenario coverage audit), [EVALUATION.md](docs/EVALUATION.md),
 [EVOLUTION.md](docs/EVOLUTION.md), [MULTI_MODEL_EVALS.md](docs/MULTI_MODEL_EVALS.md).
 
 ## Troubleshooting

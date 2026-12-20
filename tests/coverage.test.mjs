@@ -1,0 +1,117 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { validateSkill } from '../scripts/validate-skill.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+
+test('design scales cover token layers, sizing/density, layering, motion and data-viz parameters', () => {
+  const text = read('references/design-scales.md');
+  const required = [
+    /## 1\. Token architecture/,
+    /## 2\. Typography scale/,
+    /## 3\. Spacing, sizing and layout scale/,
+    /## 4\. Radius, borders, elevation and z-index/,
+    /## 5\. Color roles, contrast and data-visualization palettes/,
+    /## 6\. Motion scale/,
+    /## 7\. Iconography, brand marks and assets/,
+    /## 8\. Density, breakpoints and parameter checklist/,
+    /## 9\. Verification checks for scales/,
+    /token parity/i,
+    /density/i,
+    /forced-colors/i,
+    /data-viz/i,
+    /z-index/i,
+    /reduced motion/i,
+  ];
+  for (const re of required) assert.match(text, re, `design-scales.md missing ${re}`);
+});
+
+test('component inventory covers actions, forms, overlays, data display, media/chat and layout acceptance', () => {
+  const text = read('references/components.md');
+  const required = [
+    /## 1\. Component contract/,
+    /## 2\. Actions and navigation controls/,
+    /## 3\. Forms and inputs/,
+    /## 4\. Overlays and feedback/,
+    /## 5\. Data display and content components/,
+    /## 6\. Media and conversational components/,
+    /## 7\. Layout primitives and responsive patterns/,
+    /## 8\. Component acceptance checklist/,
+    /### Button/,
+    /### Select, combobox/,
+    /### File upload/,
+    /### Dialog and alert dialog/,
+    /### Data table/,
+    /### Charts and data visualization/,
+    /### Audio and video player/,
+    /### Chat, assistant and streaming surfaces/,
+    /keyboard/i,
+    /screen reader/i,
+    /320/,
+  ];
+  for (const re of required) assert.match(text, re, `components.md missing ${re}`);
+});
+
+test('scenario guide covers parameter model, archetypes, modifiers and gap-audit procedure', () => {
+  const text = read('references/scenarios.md');
+  const required = [
+    /## 1\. Parameter model/,
+    /## 2\. Archetype selection matrix/,
+    /## 3\. Detailed parameters by scenario/,
+    /## 4\. Scenario modifiers/,
+    /## 5\. Scenario selection and audit procedure/,
+    /Operator console/,
+    /Reading \/ library \/ archive/,
+    /Create \/ editor \/ compose/,
+    /Communicate \/ chat \/ assistant/,
+    /Media player \/ recorder/,
+    /Settings \/ account \/ security/,
+    /Auth \/ onboarding \/ setup/,
+    /Transaction \/ import \/ wizard/,
+    /Analytics \/ dashboard \/ data-viz/,
+    /Marketing \/ landing \/ portfolio/,
+    /Offline \/ field capture/,
+    /Embedded \/ native \/ hybrid/,
+    /failure cost/i,
+    /offline.*PWA/i,
+    /synthetic/i,
+  ];
+  for (const re of required) assert.match(text, re, `scenarios.md missing ${re}`);
+});
+
+test('skill, guide, README, rubric and templates route the new scale/component/scenario references', () => {
+  const skill = read('SKILL.md');
+  for (const ref of ['references/design-scales.md', 'references/components.md', 'references/scenarios.md']) {
+    assert.ok(skill.includes(ref), `SKILL.md must reference ${ref}`);
+  }
+  const guide = read('GUIDE.md');
+  for (const ref of ['references/design-scales.md', 'references/components.md', 'references/scenarios.md', 'docs/GAP_AUDIT.md']) {
+    assert.ok(guide.includes(ref), `GUIDE.md must reference ${ref}`);
+  }
+  assert.match(read('README.md'), /token scales[\s\S]*component behavior[\s\S]*scenario-specific/i);
+  const audit = read('assets/audit-report.template.md');
+  assert.match(audit, /Visual system, scales & tokens/);
+  assert.match(audit, /Components & scenario coverage/);
+  assert.match(audit, /Coverage checklist/);
+  const profile = read('assets/design-profile.template.md');
+  assert.match(profile, /## Scales and parameters/);
+  assert.match(profile, /## Components and states/);
+  assert.match(profile, /## Scenario and verification matrix/);
+  const rubric = read('references/craft.md');
+  assert.match(rubric, /Components & scenario coverage/);
+  assert.match(rubric, /Visual system, scales & tokens/);
+  assert.match(rubric, /design-scales\.md/);
+});
+
+test('skill package validates with the new required design references', () => {
+  const result = validateSkill(ROOT);
+  assert.equal(result.ok, true, JSON.stringify(result.errors));
+  const validator = read('scripts/validate-skill.mjs');
+  for (const ref of ['references/design-scales.md', 'references/components.md', 'references/scenarios.md']) {
+    assert.ok(validator.includes(`'${ref}'`), `${ref} must be in required files`);
+  }
+});

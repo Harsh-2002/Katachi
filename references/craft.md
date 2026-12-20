@@ -7,8 +7,8 @@ Katachi owns its own complete design workflow. Do not require another design ski
 Collect only what the task needs:
 
 1. **Product truth:** what the app does, who uses it, the job on this screen, platform/device context, constraints and existing evidence. If the repo has `PRODUCT.md`, a README, or an app profile, read it. Ask only when missing information would change the design.
-2. **Visual system:** `DESIGN.md` and the live token source (`tokens.css`, `globals.css`, `style.css`, Tailwind theme, etc.), theme/contrast tests, fonts and assets. Live tokens/tests and rendered behavior win over stale docs; record drift.
-3. **Surface inventory:** route/screen, current states, shell/navigation, target viewports and input modes (coarse touch, fine pointer, keyboard, iOS/Android/desktop web/native wrapper).
+2. **Visual system & scales:** `DESIGN.md` and the live token source (`tokens.css`, `globals.css`, `style.css`, Tailwind theme, etc.), theme/contrast tests, fonts and assets. Use `design-scales.md` to check typography, spacing/sizing/density, radius/elevation/z-index, motion, icon/asset and data-viz parameters. Live tokens/tests and rendered behavior win over stale docs; record drift.
+3. **Surface inventory & scenario:** route/screen, current states, component inventory, shell/navigation, target viewports and input modes (coarse touch, fine pointer, keyboard, iOS/Android/desktop web/native wrapper). Use `scenarios.md` for scenario parameters and `components.md` for component variants/states.
 4. **Evidence:** current screenshots or live page, existing tests, console/network errors, performance trace when relevant. If no UI exists, define the thesis and system before inventing components.
 
 State the surface mode so the interface meets the right standard:
@@ -73,11 +73,12 @@ Audit the **rendered result** plus source evidence. Do not self-grade taste clai
 
 1. **Responsive & multi-device:** 320–1440+ layout, touch/pointer/keyboard, safe areas, dynamic type/zoom, platform conventions.
 2. **Accessibility:** WCAG 2.2 AA fundamentals, semantic structure, keyboard/focus, labels, contrast, target sizes, motion, screen-reader readiness.
-3. **Visual system & tokens:** identity, hierarchy, typography, spacing, color/elevation, token parity, theme completeness.
-4. **States & interaction / UX:** loading/empty/error/offline/destructive/feedback, copy clarity, focus restoration, error recovery, consistency.
-5. **Performance & stability:** Core Web Vitals/layout-shift risks, fonts/images/media, bundle/loading strategy, animation cost, measurement evidence.
-6. **Security & privacy:** output encoding/sanitization, CSP/headers, auth/CSRF/session/secrets, third-party/SRI, cache/offline privacy, evidence.
-7. **PWA/offline (if applicable):** manifest/icons/theme, service-worker cache/cleanup/update safety, offline fallback and registration; otherwise score `n/a` and explain implementation/evidence limits.
+3. **Visual system, scales & tokens:** identity, hierarchy, typography/measure, spacing/sizing/density, color/elevation/z-index, motion, icon/asset and data-viz scales, token parity, theme completeness.
+4. **Components & scenario coverage:** scenario parameters/fit, component inventory coverage (variants/sizes/states/keyboard/ARIA/responsive/content extremes), empty/loading/partial/error/offline/unauth/destructive states, platform/localization adaptations.
+5. **States & interaction / UX:** loading/empty/error/offline/destructive/feedback, copy clarity, focus restoration, error recovery, consistency.
+6. **Performance & stability:** Core Web Vitals/layout-shift risks, fonts/images/media, bundle/loading strategy, animation cost, measurement evidence.
+7. **Security & privacy:** output encoding/sanitization, CSP/headers, auth/CSRF/session/secrets, third-party/SRI, cache/offline privacy, evidence.
+8. **PWA/offline (if applicable):** manifest/icons/theme, service-worker cache/cleanup/update safety, offline fallback and registration; otherwise score `n/a` and explain implementation/evidence limits.
 
 ### UX critique heuristics
 
@@ -91,6 +92,7 @@ Review the task path, not just the pixels:
 - **Efficiency:** frequent tasks have short paths, keyboard shortcuts/power affordances where appropriate, no redundant steps.
 - **Trust/privacy:** clear data flow, honest status, no surprise permissions, no leaked data.
 - **Content:** labels/copy match user vocabulary and platform locale; no empty state dead ends.
+- **Coverage:** scenario parameters, design scales, component variants/states and responsive/localization extremes are specified rather than left as happy-path assumptions (`scenarios.md`, `design-scales.md`, `components.md`). Report missing parameters/components/inventory items as findings.
 
 ### Report format
 
@@ -100,7 +102,7 @@ For an audit, report findings in a table with `Severity | Area | Location | Evid
 2. What was verified (commands, routes/viewports/themes/states, tools) and what remains untested.
 3. Prioritized fix plan; do not silently redesign while auditing unless the user asked to fix.
 
-Use `assets/audit-report.template.md` for a reusable shape.
+Use `assets/audit-report.template.md` for a reusable shape; include missing scale/component/scenario parameters as explicit findings (P1/P2) with concrete fixes.
 
 ## 5. Fix workflow
 

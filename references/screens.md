@@ -1,6 +1,6 @@
 # Screen and state recipes
 
-Use with `craft.md` (design thesis/craft floor), `ux.md` (flows/IA/copy), `accessibility.md`, `platforms.md` and `browsers.md`. Use the app profile for exact styling; these are the behavioral/structural expectations for all screens.
+Use with `craft.md` (design thesis/craft floor), `ux.md` (flows/IA/copy), `accessibility.md`, `platforms.md` and `browsers.md`. Use `scenarios.md` for scenario-specific parameters, `components.md` for component behavior/variants/states and `design-scales.md` for token scales/density. Use the app profile for exact styling; these are the behavioral/structural expectations for all screens.
 
 ## Screen modes
 
@@ -79,4 +79,4 @@ Use with `craft.md` (design thesis/craft floor), `ux.md` (flows/IA/copy), `acces
 
 ## State matrix (minimum)
 
-For every screen check: default, hover (fine pointer), focus-visible, active/pressed, disabled, loading/first load, loading/refresh, empty, error, offline/unavailable, unauth/expired, success confirmation, dark + light, 320/390 mobile, tablet, desktop, 200% text zoom, reduced motion.
+For every screen check: default, hover (fine pointer), focus-visible, active/pressed, disabled/read-only, loading/first load, loading/refresh, partial/stale, empty/no-results, error, offline/unavailable, unauth/expired, permission/conflict, success confirmation, dark + light, 320/390 mobile, tablet, desktop, 200% text zoom, reduced motion.

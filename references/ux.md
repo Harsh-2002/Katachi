@@ -1,6 +1,6 @@
 # UX, flows and content design
 
-Use with `craft.md` (design thesis/craft floor), `screens.md` (screen/state recipes) and `accessibility.md`. UX quality is whether the user can finish the job with confidence, not how many components exist.
+Use with `craft.md` (design thesis/craft floor), `screens.md` (screen/state recipes), `scenarios.md` (scenario parameters and modifiers), `components.md` (component behavior) and `accessibility.md`. UX quality is whether the user can finish the job with confidence, not how many components exist.
 
 ## 1. Start from the job and context
 

@@ -62,13 +62,19 @@ What room/world this is; mode(s) (Operate/Read/etc.); key characteristics; what 
 Tables for light and dark tokens; hairline/shadow rules; semantic statuses; what color is allowed to decorate.
 
 ## Typography
-Bundled fonts and where each is used; fixed scale; measure; numerals/mono rules; local font loading.
+Bundled fonts and where each is used; type scale ratio/roles; measure; weights/tracking; wrapping; numerals/mono rules; local font loading (`design-scales.md`).
+
+## Scales and parameters
+Spacing base and semantic layout tokens; control/icon/avatar sizes; density modes; radius/elevation/z-index bands; motion durations/easing/reduced-motion; color/status/data-viz palette; icon/logo/favicon/app-icon set. Record deviations and tests.
 
 ## Layout and spacing
-Shell geometry, breakpoints, gutters, max frame, mobile patterns, dvh/safe-area/overflow rules.
+Shell geometry, breakpoints/container rules, gutters, max widths/measures, density, mobile patterns, dvh/safe-area/overflow rules.
 
 ## Components and states
-Buttons/inputs/menus/dialogs/sheets/tables/cards/empty/loading/error/offline; focus and touch rules.
+Inventory linked to `components.md`: buttons/links/inputs/selects/menus/popovers/dialogs/sheets/tabs/tables/charts/cards/uploads/players/empty/loading/error/offline; variants/sizes/states, keyboard/ARIA/focus, touch targets and content extremes (long text, RTL, 200% zoom, 320px).
+
+## Scenario and verification matrix
+Primary scenario/mode + modifiers (`scenarios.md`), device/input posture, offline/PWA tier, locales/RTL, performance/security posture, and the routes/states × viewports/themes/zoom/input/browser tests used as evidence.
 
 ## Theme
 Mechanism (data-theme, classes, palettes), storage key, pre-paint script, default follow-system behavior, per-mode variants.

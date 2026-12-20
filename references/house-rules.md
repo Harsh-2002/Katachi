@@ -1,6 +1,6 @@
 # House design rules
 
-These are the shared floor across all Katachi apps. App profiles may add stronger or different identity rules; the profile wins for tokens, typography, shell geometry and PWA tier. `references/craft.md` defines the complete design workflow, craft floor and audit rubric; `accessibility.md`, `platforms.md`, `browsers.md`, `performance.md`, `security.md` and `testing.md` extend these rules for their areas.
+These are the shared floor across all Katachi apps. App profiles may add stronger or different identity rules; the profile wins for tokens, typography, shell geometry and PWA tier. `references/craft.md` defines the complete design workflow, craft floor and audit rubric; `accessibility.md`, `platforms.md`, `browsers.md`, `performance.md`, `security.md` and `testing.md` extend these rules for their areas. For explicit parameters use `design-scales.md` (type/spacing/sizing/density/radius/elevation/z-index/motion/icon/data-viz), `components.md` (component variants/sizes/states/keyboard/ARIA/responsive acceptance) and `scenarios.md` (scenario archetypes, modifiers and verification choices).
 
 ## Character
 

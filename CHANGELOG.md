@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 — 2026-12-20
+
+- Closed design-system coverage gaps from the skill audit: added `references/design-scales.md` (token layers, type/measure, spacing/sizing/density, radius/elevation/z-index, color/data-viz palette, motion, icon/asset scales and parameter checklist).
+- Added `references/components.md` covering action/navigation controls, forms/inputs, overlays/feedback, data tables/charts/content, media/chat components, layout primitives, component contract and acceptance checklist.
+- Added `references/scenarios.md` with the scenario parameter model, 12 archetype parameter matrices, modifiers, selection/gap-audit procedure and verification choices for new and existing projects.
+- Updated audit rubric/template, design-profile template, screens/UX/verification/house rules, `SKILL.md` routing, `GUIDE.md` and `README.md`; added required-file validation, coverage test and `docs/GAP_AUDIT.md` recording gaps and closure.
+
 ## 0.4.2 — 2026-12-20
 
 - Split documentation into a short, scannable `README.md` for newcomers and a complete `GUIDE.md` for people and AI agents covering install options, agent-driven workflows, new and existing projects, every script and flag, references, verification, evolution and troubleshooting.
