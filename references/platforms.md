@@ -1,6 +1,6 @@
 # Multi-device and platform design
 
-Design for the real context: phone in one hand, tablet with split view, MacBook/desktop with keyboard and pointer, or the browser chrome around an installed PWA. Keep the app's identity, but follow platform expectations where users feel them.
+Design for the real context: phone in one hand, tablet with split view, MacBook/desktop with keyboard and pointer, or the browser chrome around an installed PWA. Keep the app's identity, but follow platform expectations where users feel them. For app-like PWAs that should feel native on iPhone/Android while adapting cleanly to desktop, use `pwa-mobile-native.md` together with this file.
 
 References: Apple Human Interface Guidelines (`developer.apple.com/design/human-interface-guidelines/`), Apple Accessibility (`developer.apple.com/design/human-interface-guidelines/accessibility`), Material Design 3 (`m3.material.io/`), Android adaptive layouts (`developer.android.com/develop/ui/compose/layouts/adaptive`), Android accessibility (`developer.android.com/guide/topics/ui/accessibility`), WCAG 2.2 (`w3.org/TR/WCAG22/`).
 

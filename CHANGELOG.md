@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0 — 2026-12-20
+
+- Added `references/pwa-mobile-native.md`: a full guide for building app-like mobile PWA UI/UX that also works on desktop — phone/tablet/desktop shells and navigation, touch/gestures/keyboard/safe areas, paint/theme/motion, PWA manifest/install/launch/offline/update UX, platform-specific iOS/Android/desktop notes, component pattern mapping, verification matrix and anti-patterns.
+- Routed the new reference through `SKILL.md`, `GUIDE.md`, `README.md`, `platforms.md`, `pwa.md`, `native-platforms.md`, `screens.md`, `scenarios.md`, `verification.md`, `starter-profile.md` and the design-profile template; added required-file validation and coverage tests.
+
 ## 0.5.2 — 2026-12-20
 
 - Closed the starter PWA update-flow gap: added an update-ready banner with manual “Reload for update” button and `SKIP_WAITING`/`controllerchange` registration flow; clarified `references/pwa.md` for minimal apps without Settings/About.

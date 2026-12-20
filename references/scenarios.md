@@ -335,6 +335,11 @@ starting points to adapt, not a mandate to erase an app's identity.
 
 - **Destructive/high stakes:** exact target confirmation, typed gate only when
   justified, isolated destructive zone, undo where reversible, audit/result copy.
+- **Mobile-native PWA + desktop:** use app-style phone shell (top bar/bottom
+  tabs/sheets/safe areas/back) that adapts to desktop rail/sidebar/split view,
+  hover/pointer/keyboard and centered dialogs; include install/launch/update/
+  offline UX without faking native chrome or stretching phone chrome on desktop
+  (`pwa-mobile-native.md`).
 - **Secrets/auth/security:** write-only secret states, fresh auth, safe fallback,
   CSP/headers, no secrets in UI/storage/logs/caches/screenshots.
 - **Live/real-time/streaming:** connection/stream status, stop/cancel, quiet live

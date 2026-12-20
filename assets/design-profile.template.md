@@ -80,7 +80,7 @@ Primary scenario/mode + modifiers (`scenarios.md`), device/input posture, offlin
 Mechanism (data-theme, classes, palettes), storage key, pre-paint script, default follow-system behavior, per-mode variants.
 
 ## PWA and offline
-Tier (shell/full), manifest/theme colors/icons, service-worker cache/update/offline rules, offline data ownership/cleanup.
+Tier (shell/full), manifest/theme colors/icons, service-worker cache/update/offline rules, offline data ownership/cleanup. For app-like mobile UI, record the native-feel shell posture (phone tabs/sheets/safe areas/back; desktop rail/split/hover/keyboard; install/launch/update UX) using `pwa-mobile-native.md`.
 
 ## Accessibility and verification
 Viewport/theme/zoom matrix, keyboard/focus rules, contrast floors, screen-reader smoke, commands/tests, synthetic fixtures, explicit limits.

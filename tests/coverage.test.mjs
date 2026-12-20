@@ -107,6 +107,37 @@ test('skill, guide, README, rubric and templates route the new scale/component/s
   assert.match(rubric, /design-scales\.md/);
 });
 
+test('mobile-native PWA guide covers phone app shell, PWA behavior, desktop adaptation and verification limits', () => {
+  const text = read('references/pwa-mobile-native.md');
+  const required = [
+    /## 1\. Principles/,
+    /## 2\. App shell and navigation/,
+    /## 3\. Mobile-native interactions and controls/,
+    /## 4\. Visual system and motion for app feel/,
+    /## 5\. PWA platform behavior/,
+    /## 6\. Desktop compatibility requirements/,
+    /## 7\. Platform-specific notes/,
+    /## 8\. Component and screen pattern mapping/,
+    /## 9\. Verification matrix/,
+    /## 10\. Anti-patterns/,
+    /bottom tab/i,
+    /safe-area-inset/,
+    /beforeinstallprompt/,
+    /apple-touch-startup-image/,
+    /sidebar|navigation rail/i,
+    /keyboard/i,
+    /standalone/,
+    /emulation/i,
+  ];
+  for (const re of required) assert.match(text, re, `pwa-mobile-native.md missing ${re}`);
+  const skill = read('SKILL.md');
+  assert.ok(skill.includes('references/pwa-mobile-native.md'), 'SKILL.md must route pwa-mobile-native.md');
+  const guide = read('GUIDE.md');
+  assert.ok(guide.includes('references/pwa-mobile-native.md'), 'GUIDE.md must list pwa-mobile-native.md');
+  const validator = read('scripts/validate-skill.mjs');
+  assert.ok(validator.includes("'references/pwa-mobile-native.md'"), 'pwa-mobile-native.md must be in required files');
+});
+
 test('skill package validates with the new required design references', () => {
   const result = validateSkill(ROOT);
   assert.equal(result.ok, true, JSON.stringify(result.errors));

@@ -1,19 +1,19 @@
 {
-  "version": "0.5.2",
-  "updatedAt": "2026-12-20T15:08:56.666Z",
+  "version": "0.6.0",
+  "updatedAt": "2026-12-20T15:13:26.854Z",
   "thresholds": {
     "skillBodyMax": 400,
-    "testsPassedMin": 52,
+    "testsPassedMin": 53,
     "starterAuditErrorsMax": 0,
     "starterAuditWarningsMax": 0,
     "starterPwaErrorsMax": 0
   },
   "metrics": {
-    "testsPassed": 52,
-    "testsTotal": 52,
-    "filesChecked": 152,
+    "testsPassed": 53,
+    "testsTotal": 53,
+    "filesChecked": 153,
     "starterFiles": 15,
-    "skillBodyLines": 123
+    "skillBodyLines": 124
   },
   "recorded": {
     "validate-skill": "0 errors, 0 warnings",

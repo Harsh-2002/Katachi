@@ -59,9 +59,9 @@ node "$SKILL_DIR/scripts/verify-web.mjs" --url http://localhost:4173 --browsers 
 These are tripwires, not proof of full visual, assistive or device quality.
 
 Katachi covers UI/UX, design systems and token scales, component behavior,
-scenario-specific layouts, themes, WCAG 2.2 accessibility, Apple HIG and
-Material 3 conventions, responsive layouts, Core Web Vitals, front-end
-security, PWAs and cross-browser testing.
+scenario-specific layouts, mobile-native PWA UI/UX with desktop compatibility,
+themes, WCAG 2.2 accessibility, Apple HIG and Material 3 conventions, responsive
+layouts, Core Web Vitals, front-end security, PWAs and cross-browser testing.
 
 ## Verification
 

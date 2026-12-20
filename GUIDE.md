@@ -160,8 +160,9 @@ An agent should be able to drive Katachi itself after loading `SKILL.md`:
    `craft.md` for design work, `scenarios.md`, `design-scales.md`,
    `components.md` for scenario/scale/component parameters, `accessibility.md`
    for every UI task, plus the relevant stack/platform/browser/performance/
-   security/PWA references and `testing.md` + `verification.md` before claiming
-   completion.
+   security/PWA references (including `pwa-mobile-native.md` for mobile-native
+   PWA UI/UX that must also work on desktop) and `testing.md` +
+   `verification.md` before claiming completion.
 5. **Do the work in scope:** create/update profile and tokens if the project has
    no visual system, build the responsive shell and task states, or make scoped
    fixes in an existing app. Don't stop for non-blocking decisions; ask only
@@ -291,6 +292,7 @@ the target app (`npm i -D playwright`) or passed with `--playwright`/
 | Multi-device/platform adaptation | iPhone/iPad/Android/Mac/desktop adaptive layouts, safe areas, gestures, dynamic type, shortcuts | `platforms.md`, `browsers.md`, `screens.md` |
 | Performance/security review | Measure CWV/perf budgets; CSP/XSS/auth/storage/SW/cache checks | `performance.md`, `security.md`, `pwa.md` |
 | PWA implement/harden | Tier shell/full, manifest/icons/theme-color, SW cache/update/offline, production-binary check | `pwa.md`, stack recipe, `check-pwa.mjs` |
+| Mobile-native PWA + desktop | App-like phone shell (tabs/sheets/safe areas/back), desktop rail/split/hover/keyboard, install/launch/offline/update UX, device limits | `pwa-mobile-native.md`, `platforms.md`, `pwa.md`, `components.md`, `browsers.md`, `verification.md` |
 | Design system/profile | Create/tighten `PRODUCT.md`, `DESIGN.md`, tokens/scales, themes, component/state inventory and scenario parameters | `assets/design-profile.template.md`, `starter-profile.md`, `house-rules.md`, `design-scales.md`, `components.md`, `scenarios.md` |
 | Find/install/verify skill | Installer/check; scripts resolve through symlinks; no external skill dependency | `README.md`, `scripts/install.mjs`, `testing.md` |
 
@@ -642,6 +644,7 @@ actual commands/results and untested devices/assistive tech honestly.
 | Accessibility: WCAG 2.2 AA, WAI-ARIA APG, keyboard/focus, contrast/targets, forms/errors, motion, screen readers | `references/accessibility.md` |
 | Multi-device/platform design: Apple HIG (iOS/iPadOS/macOS), Material 3/Android, adaptive classes/desktop web | `references/platforms.md` |
 | Native implementation notes: SwiftUI/UIKit, Jetpack Compose/Material 3, Windows/Fluent/GTK | `references/native-platforms.md` |
+| Mobile-native PWA UI/UX + desktop compatibility: app shell/navigation, touch/gestures/keyboard/safe areas, sheets/pickers, install/launch/offline/update UX, desktop rail/split/hover/keyboard, verification and anti-patterns | `references/pwa-mobile-native.md` |
 | Browser compatibility/verification: Safari/WebKit, Chrome/Chromium, Firefox, iOS web caveats | `references/browsers.md` |
 | Performance: Core Web Vitals LCP/INP/CLS, fonts/images/JS/animation/network/measurement | `references/performance.md` |
 | Security: XSS/sanitization, CSP/headers, CSRF/OIDC/secrets, uploads, third-party/SRI, service-worker/cache safety | `references/security.md` |

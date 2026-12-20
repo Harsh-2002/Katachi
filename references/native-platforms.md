@@ -1,6 +1,6 @@
 # Native platform implementation guide (SwiftUI/UIKit, Jetpack Compose, Windows)
 
-Use with `platforms.md` (design conventions) and `accessibility.md`. Web/PWA targets still own Katachi's core stacks; this file covers native surfaces when a product is a real iOS/iPadOS/macOS, Android or Windows app. Verify on actual platform/harness where possible; this is guidance, not a substitute for official API docs.
+Use with `platforms.md` (design conventions) and `accessibility.md`. Web/PWA targets still own Katachi's core stacks; this file covers native surfaces when a product is a real iOS/iPadOS/macOS, Android or Windows app. For a **web/PWA** that should feel native on phone while working on desktop, use `pwa-mobile-native.md` instead of native APIs/widgets. Verify on actual platform/harness where possible; this is guidance, not a substitute for official API docs.
 
 ## Apple — SwiftUI / UIKit (iOS, iPadOS, macOS)
 

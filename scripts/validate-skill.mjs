@@ -23,6 +23,7 @@ const REQUIRED_FILES = [
   'references/accessibility.md',
   'references/platforms.md',
   'references/native-platforms.md',
+  'references/pwa-mobile-native.md',
   'references/browsers.md',
   'references/performance.md',
   'references/security.md',

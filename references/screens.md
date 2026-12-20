@@ -1,6 +1,6 @@
 # Screen and state recipes
 
-Use with `craft.md` (design thesis/craft floor), `ux.md` (flows/IA/copy), `accessibility.md`, `platforms.md` and `browsers.md`. Use `scenarios.md` for scenario-specific parameters, `components.md` for component behavior/variants/states and `design-scales.md` for token scales/density. Use the app profile for exact styling; these are the behavioral/structural expectations for all screens.
+Use with `craft.md` (design thesis/craft floor), `ux.md` (flows/IA/copy), `accessibility.md`, `platforms.md` and `browsers.md`. Use `scenarios.md` for scenario-specific parameters, `components.md` for component behavior/variants/states, `design-scales.md` for token scales/density and `pwa-mobile-native.md` for app-like mobile PWA shells/navigation/sheets/desktop adaptation. Use the app profile for exact styling; these are the behavioral/structural expectations for all screens.
 
 ## Screen modes
 

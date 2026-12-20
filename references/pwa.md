@@ -1,6 +1,6 @@
 # PWA architecture and rules
 
-Katachi treats PWA as a safety-critical layer: cache only public shell assets; never leak private data into Cache Storage. App profiles define the PWA tier and identity; stack recipes give implementation notes. Use with `platforms.md` (iOS/Android install differences), `browsers.md` (Safari/Chrome support), `security.md` (service-worker/CSP/cache security) and `testing.md`. Run the checker as `node "$SKILL_DIR/scripts/check-pwa.mjs" ...` from the Katachi installed directory (or from this checkout).
+Katachi treats PWA as a safety-critical layer: cache only public shell assets; never leak private data into Cache Storage. App profiles define the PWA tier and identity; stack recipes give implementation notes. Use with `pwa-mobile-native.md` (app-like mobile phone UX + desktop compatibility, install/launch/update UX), `platforms.md` (iOS/Android install differences), `browsers.md` (Safari/Chrome support), `security.md` (service-worker/CSP/cache security) and `testing.md`. Run the checker as `node "$SKILL_DIR/scripts/check-pwa.mjs" ...` from the Katachi installed directory (or from this checkout).
 
 ## Tiers
 

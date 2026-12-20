@@ -1,6 +1,6 @@
 # Neutral starter profile (any project)
 
-Use when the repo has no `references/apps/` profile and no existing design system. Adapt this shape to the user's brand/product; never paste one of the house app skins into a new project. The goal is a calm, accessible, token-driven system that works on phone, tablet and desktop. Choose scenario parameters/modifiers (`scenarios.md`), complete scale/sizing/density/motion/data-viz parameters (`design-scales.md`) and the component inventory/states (`components.md`) alongside this starter; the token snippet below is a baseline, not the full scale.
+Use when the repo has no `references/apps/` profile and no existing design system. Adapt this shape to the user's brand/product; never paste one of the house app skins into a new project. The goal is a calm, accessible, token-driven system that works on phone, tablet and desktop. Choose scenario parameters/modifiers (`scenarios.md`), complete scale/sizing/density/motion/data-viz parameters (`design-scales.md`) and the component inventory/states (`components.md`) alongside this starter; the token snippet below is a baseline, not the full scale. For an app-like PWA that should feel native on mobile and adapt to desktop, follow `pwa-mobile-native.md` for the shell/navigation/install/update pattern.
 
 ## 1. Product and design thesis
 
