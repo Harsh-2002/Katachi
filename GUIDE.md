@@ -161,8 +161,10 @@ An agent should be able to drive Katachi itself after loading `SKILL.md`:
    `components.md` for scenario/scale/component parameters, `accessibility.md`
    for every UI task, plus the relevant stack/platform/browser/performance/
    security/PWA references (including `pwa-mobile-native.md` for mobile-native
-   PWA UI/UX that must also work on desktop) and `testing.md` +
-   `verification.md` before claiming completion.
+   PWA UI/UX that must also work on desktop, `offline-pwa.md` for Tier-2 offline
+   data/sync/conflicts and `security-hardening.md` for auth/cookies/storage/
+   CSRF/PWA security) and `testing.md` + `verification.md` before claiming
+   completion.
 5. **Do the work in scope:** create/update profile and tokens if the project has
    no visual system, build the responsive shell and task states, or make scoped
    fixes in an existing app. Don't stop for non-blocking decisions; ask only
@@ -290,8 +292,9 @@ the target app (`npm i -D playwright`) or passed with `--playwright`/
 | Native SwiftUI/UIKit, Compose or Windows UI | Platform-native controls, semantic text/accessibility, adaptive navigation/insets, native testing | `platforms.md`, `native-platforms.md`, `accessibility.md` |
 | Accessibility remediation | WCAG 2.2 AA pass, semantic/keyboard/focus/labels/contrast/motion/screen-reader protocol | `accessibility.md`, `platforms.md` |
 | Multi-device/platform adaptation | iPhone/iPad/Android/Mac/desktop adaptive layouts, safe areas, gestures, dynamic type, shortcuts | `platforms.md`, `browsers.md`, `screens.md` |
-| Performance/security review | Measure CWV/perf budgets; CSP/XSS/auth/storage/SW/cache checks | `performance.md`, `security.md`, `pwa.md` |
-| PWA implement/harden | Tier shell/full, manifest/icons/theme-color, SW cache/update/offline, production-binary check | `pwa.md`, stack recipe, `check-pwa.mjs` |
+| Performance/security review | Measure CWV/perf budgets; CSP/XSS/auth/cookies/storage/CSRF/SW/cache checks | `performance.md`, `security.md`, `security-hardening.md`, `pwa.md`, `offline-pwa.md` |
+| PWA implement/harden | Tier shell/full, manifest/icons/theme-color, SW cache/update/offline, production-binary check | `pwa.md`, `pwa-mobile-native.md`, `offline-pwa.md`, `security-hardening.md`, stack recipe, `check-pwa.mjs` |
+| Offline PWA app (Tier 2) | Owner-scoped downloads/IndexedDB, outbox/idempotency/conflicts/sync UX, quota/eviction/logout purge, HttpOnly session cookies, offline tests | `offline-pwa.md`, `pwa.md`, `security-hardening.md`, `components.md`, `verification.md` |
 | Mobile-native PWA + desktop | App-like phone shell (tabs/sheets/safe areas/back), desktop rail/split/hover/keyboard, install/launch/offline/update UX, device limits | `pwa-mobile-native.md`, `platforms.md`, `pwa.md`, `components.md`, `browsers.md`, `verification.md` |
 | Design system/profile | Create/tighten `PRODUCT.md`, `DESIGN.md`, tokens/scales, themes, component/state inventory and scenario parameters | `assets/design-profile.template.md`, `starter-profile.md`, `house-rules.md`, `design-scales.md`, `components.md`, `scenarios.md` |
 | Find/install/verify skill | Installer/check; scripts resolve through symlinks; no external skill dependency | `README.md`, `scripts/install.mjs`, `testing.md` |
@@ -316,9 +319,13 @@ Key operating rules (full details in `SKILL.md` and `references/`):
   software keyboards and Apple HIG/Material 3/desktop conventions.
 - **Performance and security are part of UI:** guard LCP/INP/CLS, avoid blocking
   third-party scripts/fonts, sanitize untrusted HTML/Markdown, safe URLs/CSP/
-  headers/storage, no secrets or private data in browser storage/logs/caches.
+  headers/storage/CSRF. Session/auth tokens use HttpOnly+Secure+SameSite server
+  cookies — never `localStorage`/`sessionStorage`/IndexedDB; no secrets or
+  private data in browser storage/logs/caches.
 - **PWA safety:** cache only public shell/hashed static assets; never cache
   `/api/*`, auth HTML, document/object streams, private responses or credentials.
+  Tier-2 offline data is explicit, owner-scoped IndexedDB/outbox with
+  sync/conflict/idempotency/logout-purge and honest states (`offline-pwa.md`).
 - **House rules:** no decorative gradients, gradient text, glassmorphism,
   marketing hero sections/card dashboards, nested cards, fake status metrics or
   emoji-as-chrome. Use inline recoverable states (loading/empty/error/offline),
@@ -650,6 +657,8 @@ actual commands/results and untested devices/assistive tech honestly.
 | Security: XSS/sanitization, CSP/headers, CSRF/OIDC/secrets, uploads, third-party/SRI, service-worker/cache safety | `references/security.md` |
 | Testing playbook: layers, matrices, Playwright/axe/Lighthouse recipes, evidence hygiene | `references/testing.md`, `references/verification.md` |
 | PWA tiers, manifest/SW/offline/update/security rules | `references/pwa.md` |
+| Offline PWA apps (Tier 2): explicit downloads, IndexedDB schema/owner scoping, outbox/idempotency/conflicts/sync UX, quota/eviction/logout, offline testing | `references/offline-pwa.md` |
+| Security hardening: HttpOnly/Secure/SameSite cookies vs localStorage tokens, CSRF/CORS/OIDC, storage rules, CSP/headers, uploads/SSRF, PWA security, major/minor checklist | `references/security-hardening.md` |
 | Neutral starter identity/tokens | `references/starter-profile.md`, `assets/starter/` |
 | Stack recipes: SvelteKit, Go-embedded vanilla, Vue/Tailwind, React/Tailwind/Radix, Hugo/Pagefind | `references/stacks/` |
 | House app profiles: Reader, Buzz, Speak, Lab, Orva, Cairn, firstfinger | `references/apps/` |

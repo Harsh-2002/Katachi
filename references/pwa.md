@@ -1,6 +1,6 @@
 # PWA architecture and rules
 
-Katachi treats PWA as a safety-critical layer: cache only public shell assets; never leak private data into Cache Storage. App profiles define the PWA tier and identity; stack recipes give implementation notes. Use with `pwa-mobile-native.md` (app-like mobile phone UX + desktop compatibility, install/launch/update UX), `platforms.md` (iOS/Android install differences), `browsers.md` (Safari/Chrome support), `security.md` (service-worker/CSP/cache security) and `testing.md`. Run the checker as `node "$SKILL_DIR/scripts/check-pwa.mjs" ...` from the Katachi installed directory (or from this checkout).
+Katachi treats PWA as a safety-critical layer: cache only public shell assets; never leak private data into Cache Storage. App profiles define the PWA tier and identity; stack recipes give implementation notes. Use with `pwa-mobile-native.md` (app-like mobile phone UX + desktop compatibility, install/launch/update UX), `offline-pwa.md` (Tier-2 offline data/downloads/outbox/sync/conflicts), `security-hardening.md` (HttpOnly session cookies, storage/CSRF/PWA security), `platforms.md` (iOS/Android install differences), `browsers.md` (Safari/Chrome support), `security.md` (service-worker/CSP/cache security) and `testing.md`. Run the checker as `node "$SKILL_DIR/scripts/check-pwa.mjs" ...` from the Katachi installed directory (or from this checkout).
 
 ## Tiers
 
@@ -34,6 +34,8 @@ Do not downgrade Tier 2 when touching Reader/Buzz; do not introduce document/dat
 8. CSP decides theme init: inline pre-paint scripts are forbidden under `script-src 'self'` (e.g. Cairn); use an external same-origin script or record post-mount theme application as debt. SW registration/script must be self-origin and allowed by CSP; `style-src 'unsafe-inline'` does not permit inline scripts.
 
 ## Offline datasets (Tier 2)
+
+For comprehensive Tier-2 architecture (storage layers, explicit downloads, IndexedDB schema/migrations, outbox/idempotency/conflicts, sync UX, quota/eviction/logout, testing), see `offline-pwa.md`. Session tokens stay in HttpOnly/Secure/SameSite cookies, never localStorage/IndexedDB (`security-hardening.md`).
 
 - Downloads are explicit user actions (`Keep offline` / download button), not ambient background scraping.
 - Store bytes + metadata + checksum + source version in IndexedDB per authenticated owner; verify size/SHA-256; atomic commit after download; show progress/errors inline.

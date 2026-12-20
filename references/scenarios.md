@@ -298,9 +298,10 @@ starting points to adapt, not a mandate to erase an app's identity.
 - **States:** offline/read-only vs queued write, pending/syncing/synced/conflict/
   failed, storage full/quota, permission denied, interrupted capture, logout
   cleanup; never imply persisted success before local durable write/server sync.
-- **Offline/PWA:** explicit Tier 2 design: owner-scoped IndexedDB/Cache, versioned
-  schema/migrations, conflict policy, cleanup on logout/account change, cache
-  only public static shell assets otherwise.
+- **Offline/PWA:** explicit Tier 2 design (`offline-pwa.md`): owner-scoped
+  IndexedDB/Cache, versioned schema/migrations, explicit verified downloads,
+  outbox/idempotency/conflict policy, cleanup on logout/account change, cache
+  only public static shell assets otherwise; syncing/sync states honest.
 - **Performance/security:** media/upload compression/streaming, background-safe
   save, no secrets/private data in shared cache, validate/sanitize on sync,
   server authoritative checks, avoid sync storm/battery drain.
@@ -341,7 +342,9 @@ starting points to adapt, not a mandate to erase an app's identity.
   offline UX without faking native chrome or stretching phone chrome on desktop
   (`pwa-mobile-native.md`).
 - **Secrets/auth/security:** write-only secret states, fresh auth, safe fallback,
-  CSP/headers, no secrets in UI/storage/logs/caches/screenshots.
+  HttpOnly/Secure/SameSite session cookies (never tokens in localStorage/
+  IndexedDB), CSRF/CORS, CSP/headers, no secrets in UI/storage/logs/caches/
+  screenshots (`security-hardening.md`).
 - **Live/real-time/streaming:** connection/stream status, stop/cancel, quiet live
   announcements, scroll anchoring only at bottom, stale/partial indicators.
 - **Large data/long lists:** pagination/virtualization with focus/selection/find

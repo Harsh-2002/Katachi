@@ -1,6 +1,6 @@
 # Verification contract
 
-The rendered result is the evidence. Tests, types and lint are necessary gates but not proof that a UI works or fits. Use with `references/testing.md` (runnable layers/matrix/evidence hygiene), `scenarios.md`, `design-scales.md`, `components.md`, `accessibility.md`, `platforms.md`, `pwa-mobile-native.md`, `browsers.md`, `performance.md`, `security.md` and `pwa.md`. Skill scripts live under `$SKILL_DIR/scripts/` (resolve the installed skill directory, or run from this checkout); app commands run in the target repo.
+The rendered result is the evidence. Tests, types and lint are necessary gates but not proof that a UI works or fits. Use with `references/testing.md` (runnable layers/matrix/evidence hygiene), `scenarios.md`, `design-scales.md`, `components.md`, `accessibility.md`, `platforms.md`, `pwa-mobile-native.md`, `browsers.md`, `performance.md`, `security.md`, `security-hardening.md`, `offline-pwa.md` and `pwa.md`. Skill scripts live under `$SKILL_DIR/scripts/` (resolve the installed skill directory, or run from this checkout); app commands run in the target repo.
 
 ## Batched workflow (default)
 
@@ -33,6 +33,7 @@ For every changed screen/state check:
 - Icons labelled (icon-only has accessible name); one `main`; headings semantic; forms labels/errors linked.
 - Scales/components/scenario coverage: token parity and contrast checks pass; chosen type/spacing/density/radius/elevation/z-index/motion/data-viz parameters are recorded; changed components check their variants/states/keyboard/ARIA/content-extremes checklist (`design-scales.md`, `components.md`, `scenarios.md`).
 - Mobile-native PWA/desktop shell: phone bottom tabs/sheets/safe areas/back, tablet rail/split, desktop sidebar/dialog/keyboard/hover, install/launch/offline/update UX and physical-device limits checked per `pwa-mobile-native.md`; desktop emulation is not claim of native install/launch/safe-area behavior.
+- Offline PWA/security: Tier-2 offline reads/writes/outbox/conflicts/retry, quota/eviction/logout/account purge, Cache Storage/IndexedDB/localStorage/cookie audit; session tokens in HttpOnly/Secure/SameSite cookies (never JS-readable storage), CSRF/CORS/CSP/header/uploads/SSRF negative checks and `check-headers` evidence per `offline-pwa.md`/`security-hardening.md`.
 - Screen-reader-likely structure and platform/browser behavior checked per `accessibility.md`/`platforms.md`/`browsers.md`; report emulation vs physical device honestly.
 
 ## PWA checks

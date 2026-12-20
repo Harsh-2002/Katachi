@@ -138,6 +138,69 @@ test('mobile-native PWA guide covers phone app shell, PWA behavior, desktop adap
   assert.ok(validator.includes("'references/pwa-mobile-native.md'"), 'pwa-mobile-native.md must be in required files');
 });
 
+test('offline PWA guide covers storage layers, downloads, outbox/conflicts, sync UX, security and testing', () => {
+  const text = read('references/offline-pwa.md');
+  const required = [
+    /## 1\. Decide the offline contract first/,
+    /## 2\. Storage architecture/,
+    /## 3\. Explicit downloads/,
+    /## 4\. Offline reads, writes and outbox sync/,
+    /## 5\. Service worker and app update interactions/,
+    /## 6\. Offline PWA testing and verification/,
+    /## 7\. Offline PWA checklist/,
+    /IndexedDB/,
+    /Cache Storage/,
+    /HttpOnly/,
+    /idempotency/i,
+    /conflict/i,
+    /logout/i,
+    /QuotaExceededError/,
+    /setOffline/,
+  ];
+  for (const re of required) assert.match(text, re, `offline-pwa.md missing ${re}`);
+  const guide = read('GUIDE.md');
+  assert.ok(guide.includes('references/offline-pwa.md'), 'GUIDE.md must reference offline-pwa.md');
+  const skill = read('SKILL.md');
+  assert.ok(skill.includes('references/offline-pwa.md'), 'SKILL.md must route offline-pwa.md');
+  const validator = read('scripts/validate-skill.mjs');
+  assert.ok(validator.includes("'references/offline-pwa.md'"), 'offline-pwa.md must be required');
+});
+
+test('security hardening guide covers HttpOnly cookies, storage rules, CSRF/CORS/OIDC, PWA security and major/minor checklist', () => {
+  const text = read('references/security-hardening.md');
+  const required = [
+    /## 1\. Threat model and priorities/,
+    /## 2\. Authentication, session and token handling/,
+    /## 3\. Client-side storage rules/,
+    /## 4\. Output encoding, XSS, DOM and CSP/,
+    /## 5\. Inputs, uploads, SSRF and injection/,
+    /## 6\. PWA, service-worker and offline security/,
+    /## 7\. Third-party code, dependencies and supply chain/,
+    /## 8\. Major vs minor security checklist/,
+    /## 9\. Verification and evidence/,
+    /HttpOnly/,
+    /Secure/,
+    /SameSite/,
+    /never in `localStorage`|never in localStorage|Never put auth tokens in localStorage/i,
+    /CSRF/,
+    /CORS/,
+    /PKCE/,
+    /Content Security Policy|CSP/,
+    /Trusted Types/,
+    /SSRF/,
+    /Cache Storage/,
+    /__Host-/,
+    /P0\/P1/,
+  ];
+  for (const re of required) assert.match(text, re, `security-hardening.md missing ${re}`);
+  const guide = read('GUIDE.md');
+  assert.ok(guide.includes('references/security-hardening.md'), 'GUIDE.md must reference security-hardening.md');
+  const skill = read('SKILL.md');
+  assert.ok(skill.includes('references/security-hardening.md'), 'SKILL.md must route security-hardening.md');
+  const validator = read('scripts/validate-skill.mjs');
+  assert.ok(validator.includes("'references/security-hardening.md'"), 'security-hardening.md must be required');
+});
+
 test('skill package validates with the new required design references', () => {
   const result = validateSkill(ROOT);
   assert.equal(result.ok, true, JSON.stringify(result.errors));

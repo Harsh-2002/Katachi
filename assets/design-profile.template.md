@@ -86,5 +86,5 @@ Tier (shell/full), manifest/theme colors/icons, service-worker cache/update/offl
 Viewport/theme/zoom matrix, keyboard/focus rules, contrast floors, screen-reader smoke, commands/tests, synthetic fixtures, explicit limits.
 
 ## Platforms, performance and security
-Target devices/browsers and breakpoints, safe areas/dynamic viewport/keyboard behavior, performance budgets/loading strategy, security/CSP/sanitization rules, PWA/offline tier if any.
+Target devices/browsers and breakpoints, safe areas/dynamic viewport/keyboard behavior, performance budgets/loading strategy, security/CSP/sanitization/CSRF/header rules, session cookie policy (HttpOnly+Secure+SameSite; no tokens in localStorage/IndexedDB), PWA/offline tier and owner-scoped offline data/outbox/logout-purge rules (`offline-pwa.md`, `security-hardening.md`).
 ```

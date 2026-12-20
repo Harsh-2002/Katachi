@@ -1,6 +1,6 @@
 # Front-end and UI security
 
-Security is a product quality attribute. Treat all user, network, URL, file, markdown/HTML and third-party data as untrusted. This is a practical checklist, not a penetration test; for high-risk features, get a dedicated security review.
+Security is a product quality attribute. Treat all user, network, URL, file, markdown/HTML and third-party data as untrusted. This is a practical checklist, not a penetration test; for high-risk features, get a dedicated security review. For authentication/session cookie storage, CSRF/CORS/OIDC, client storage rules, PWA/offline security and the major/minor hardening checklist, pair this file with `security-hardening.md` and `offline-pwa.md`.
 
 References: OWASP Top 10 (`owasp.org/www-project-top-ten/`), OWASP ASVS, OWASP Cheat Sheet Series (`cheatsheetseries.owasp.org/`), MDN Web Security (`developer.mozilla.org/en-US/docs/Web/Security`), web.dev security, Content Security Policy Level 3 (`w3.org/TR/CSP3/`).
 
@@ -22,7 +22,7 @@ References: OWASP Top 10 (`owasp.org/www-project-top-ten/`), OWASP ASVS, OWASP C
 
 ## 3. Auth, sessions and secrets
 
-- Prefer server-side httpOnly, Secure, SameSite cookies for session tokens; never store auth tokens/credentials in `localStorage`/`sessionStorage` unless the app profile documents a safe design (avoid for consoles/PWAs handling private data).
+- Prefer server-side HttpOnly, Secure, SameSite cookies for session tokens (narrow path/domain, session rotation/invalidation, `Cache-Control: no-store` on private/auth responses); **never store auth tokens/credentials in `localStorage`/`sessionStorage`/IndexedDB or JS-readable storage** for apps handling private data/PWAs. See `security-hardening.md` for cookie flags, CSRF/CORS/OIDC, logout purge and storage threat rules.
 - Verify CSRF protection for cookie-authenticated state-changing requests (SameSite plus CSRF token/origin checks); reject cross-origin state changes. Set fetch `credentials: same-origin/same-site` intentionally; don't enable permissive CORS with credentials.
 - OIDC/OAuth: authorization-code + PKCE where applicable; exact redirect URI allowlist, `state`/nonce validation, validate issuer/audience/signature server-side. SSO login should be a full-page redirect, not XHR; callback error copy uses a static allowlisted code map, never raw provider/query text.
 - Open redirects: only redirect to relative paths or an allowlisted destination; reject protocol-relative (`//evil`) and `javascript:`/backslash tricks.

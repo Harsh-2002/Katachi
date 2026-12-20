@@ -1,7 +1,8 @@
 # Mobile-native PWA UI/UX with desktop compatibility
 
-Use with `platforms.md`, `browsers.md`, `pwa.md`, `native-platforms.md`,
-`components.md`, `design-scales.md`, `scenarios.md` and the app profile. This
+Use with `platforms.md`, `browsers.md`, `pwa.md`, `offline-pwa.md`,
+`security-hardening.md`, `native-platforms.md`, `components.md`,
+`design-scales.md`, `scenarios.md` and the app profile. This
 guide is for **web/PWA surfaces that should feel like a focused native app on
 iPhone and Android while remaining a first-class desktop app in the browser or
 installed window**. It is not a license to fake iOS/Android/desktop chrome or
@@ -182,7 +183,9 @@ to claim native-device behavior from desktop emulation.
   Show offline/online status near affected data, explain read-only/queued work,
   and expose an explicit inline update-ready banner/button (`SKIP_WAITING` on
   user action, reload only after `controllerchange`/user intent; never reload
-  mid-upload/recording/dirty form). Follow `pwa.md` and run `check-pwa.mjs`.
+  mid-upload/recording/dirty form). For Tier-2 offline records/downloads/outbox/
+  conflicts follow `offline-pwa.md`, for session/storage security follow
+  `security-hardening.md`, and run `check-pwa.mjs`.
 - **Launch/splash:** Android/Chromium derives splash from manifest
   background/icon; iOS uses home-screen icon and optional static
   `apple-touch-startup-image` links (one per device dimensions/DPR/orientation)

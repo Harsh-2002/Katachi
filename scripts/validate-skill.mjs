@@ -27,6 +27,8 @@ const REQUIRED_FILES = [
   'references/browsers.md',
   'references/performance.md',
   'references/security.md',
+  'references/security-hardening.md',
+  'references/offline-pwa.md',
   'references/testing.md',
   'references/pwa.md',
   'references/verification.md',

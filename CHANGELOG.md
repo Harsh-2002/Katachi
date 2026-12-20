@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 — 2026-12-20
+
+- Added `references/offline-pwa.md`: complete Tier-2 offline PWA architecture for explicit verified downloads, IndexedDB schemas/migrations/owner scoping, outbox idempotency/conflict resolution/sync UX, quota/eviction/logout purge, service-worker/update interactions, offline testing matrix and checklist.
+- Added `references/security-hardening.md`: auth/session security baseline (HttpOnly+Secure+SameSite server cookies — never tokens in localStorage/sessionStorage/IndexedDB), cookie/session rotation/logout/CSRF/CORS/OIDC/passkeys/rate limits, client storage threat table, CSP/headers/XSS/Trusted Types, uploads/SSRF/injection, PWA/offline security, supply chain/privacy, major/minor checklist and verification evidence.
+- Routed both guides through `SKILL.md`, `GUIDE.md`, `README.md`, `pwa.md`, `security.md`, `pwa-mobile-native.md`, `scenarios.md`, `verification.md` and the design-profile template; added required-file validation and coverage tests.
+
 ## 0.6.0 — 2026-12-20
 
 - Added `references/pwa-mobile-native.md`: a full guide for building app-like mobile PWA UI/UX that also works on desktop — phone/tablet/desktop shells and navigation, touch/gestures/keyboard/safe areas, paint/theme/motion, PWA manifest/install/launch/offline/update UX, platform-specific iOS/Android/desktop notes, component pattern mapping, verification matrix and anti-patterns.
