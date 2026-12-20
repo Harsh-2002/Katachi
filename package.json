@@ -26,7 +26,7 @@
     "package:skill": "node scripts/package-skill.mjs",
     "evolve": "node scripts/evolve.mjs",
     "evolve:update": "node scripts/evolve.mjs --update-baseline",
-    "test": "node --test tests/",
+    "test": "node --test",
     "verify": "node scripts/validate-skill.mjs && node scripts/validate-evals.mjs && npm test"
   },
   "files": [
