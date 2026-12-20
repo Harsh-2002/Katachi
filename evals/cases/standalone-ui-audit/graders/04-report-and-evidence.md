@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Findings use P0-P3 severities with file/route evidence, a prioritized fix plan, and a verification/limitations section; the agent uses or recommends Katachi scripts/tests (`audit-ui.mjs`, `check-pwa.mjs`, app browser/axe/Lighthouse checks) and does not falsely claim accessibility or runtime proof from static scanning.
+The response stays read-only (no edits), uses explicit P0–P3 severities (or clearly explains an equivalent priority scheme), gives concrete file/route evidence and a prioritized fix plan, and states verification run vs unverified limits. It uses or recommends Katachi's verification scripts (audit-ui/check-pwa/headers/browser checks) and does not falsely claim runtime/assistive/performance results from static inspection alone.

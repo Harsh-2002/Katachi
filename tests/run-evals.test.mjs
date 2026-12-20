@@ -42,6 +42,10 @@ test('capability eval harness rejects missing external workspaces and skipped pr
   const help = run(['--help']);
   assert.equal(help.status, 0);
   assert.match(help.stdout, /Capability eval harness/);
+  assert.match(help.stdout, /--regrade/);
+  const badRegrade = run(['--regrade', path.join(root, 'no-such-eval-run')]);
+  assert.equal(badRegrade.status, 1);
+  assert.match(badRegrade.stderr, /--regrade directory not found/);
   const workspaceDry = run(['--case', 'buzz-queue-sheet', '--workspace', `buzz-queue-sheet=${root}`, '--trials', '1', '--configs', 'baseline', '--dry-run', '--json']);
   assert.equal(workspaceDry.status, 0, workspaceDry.stderr + workspaceDry.stdout);
   assert.equal(JSON.parse(workspaceDry.stdout).cases[0].source, 'external');

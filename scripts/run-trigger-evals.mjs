@@ -123,6 +123,15 @@ function parseOutput(raw) {
   return { sid, verdict, answer, tools, tokens };
 }
 
+function linkClaudeAuth(tempHome) {
+  const source = path.join(os.homedir(), '.claude', '.credentials.json');
+  if (!fs.existsSync(source)) return;
+  const dir = path.join(tempHome, '.claude');
+  fs.mkdirSync(dir, { recursive: true });
+  const dest = path.join(dir, '.credentials.json');
+  try { if (!fs.existsSync(dest)) fs.symlinkSync(source, dest); } catch { /* optional provider */ }
+}
+
 function makeIsolatedConfig(sourceConfig, model, tempHome) {
   const raw = JSON.parse(fs.readFileSync(sourceConfig, 'utf8'));
   const keep = {};
@@ -141,6 +150,8 @@ function makeIsolatedConfig(sourceConfig, model, tempHome) {
   const file = path.join(dir, 'opencode.json');
   fs.writeFileSync(file, JSON.stringify(keep, null, 2), { mode: 0o600 });
   fs.chmodSync(file, 0o600);
+  // Claude Agent provider reads the owner CLI login; link only the credential file into the temp HOME.
+  linkClaudeAuth(tempHome);
 }
 
 function spawnCollect(command, args, options, timeoutMs) {

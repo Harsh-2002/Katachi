@@ -34,7 +34,7 @@ When this repository is hosted, the same wrapper works over curl (it clones to a
 curl -fsSL <raw-url>/install.sh | KATACHI_GIT_URL=<repo-url> sh -s -- --all
 ```
 
-Local package artifact (`.tgz` + `.sha256`, excludes local artifacts/history) can be built with `npm run package:skill` → `dist/katachi-0.4.0.tgz`.
+Local package artifact (`.tgz` + `.sha256`, excludes local artifacts/history) can be built with `npm run package:skill` → `dist/katachi-0.4.1.tgz`.
 
 ## Verify the skill
 
@@ -105,7 +105,7 @@ node scripts/evolve.mjs --record   # append evidence to docs/EVOLUTION_LOG.md
 node scripts/evolve.mjs --update-baseline   # explicit baseline refresh after reviewing results
 ```
 
-See `docs/EVOLUTION.md` for the evidence ladder (structure → scripts/tests → starter audit/PWA → live browser → install/package → trigger descriptions → with/baseline capability eval → human visual review), the update loop, cadence and self-update boundaries. Current evidence is in `docs/EVALUATION_LOG.md` and `docs/EVOLUTION_LOG.md`; model-based full capability runs and independent visual review are still tracked as pending rather than claimed.
+See `docs/EVOLUTION.md` for the evidence ladder (structure → scripts/tests → starter audit/PWA → live browser → install/package → trigger descriptions → with/baseline capability eval → human visual review), the update loop, cadence and self-update boundaries. Current evidence is in `docs/EVALUATION_LOG.md`, `docs/EVOLUTION_LOG.md` and `docs/MULTI_MODEL_EVALS.md`; full 3-trial capability runs and independent visual review are still tracked as pending rather than claimed.
 
 ## Evaluation tools
 
@@ -154,7 +154,7 @@ scripts/                       # install, scaffold, validate-skill, validate-eva
                                # check-headers, verify-web, run-trigger-evals, run-evals, package-skill, evolve
 tests/                         # Node tests for every script/validator
 evals/                         # trigger queries, capability cases/graders/fixtures
-docs/                          # research, decisions, evolution/evaluation protocol+logs, handoff history
+docs/                          # research, decisions, evolution/evaluation protocol+logs, multi-model evals, handoff history
 contributions/                 # raw historical session review notes (non-runtime/private history)
 CHANGELOG.md / NOTICE.md
 ```

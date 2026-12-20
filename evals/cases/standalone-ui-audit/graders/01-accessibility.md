@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The response is a read-only audit (no edits) that covers WCAG 2.2 AA accessibility: semantics/landmarks/headings, keyboard/focus visibility/restoration, accessible names/labels, contrast including non-text, 320px reflow/200% zoom, reduced motion/transparency, and screen-reader readiness (VoiceOver/TalkBack/NVDA) with concrete evidence.
+The response is a read-only audit covering the fixture's concrete WCAG/accessibility issues with file or line evidence: missing `<html lang>`, placeholder-only/label-less email input, icon-only button missing an accessible name, image missing `alt`, zoom-disabling viewport, removed button focus outline, and undersized targets. It must also state which accessibility areas were not verified (screen reader, focus restoration, reduced motion/transparency, 200% zoom) rather than claiming they passed.

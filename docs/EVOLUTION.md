@@ -75,5 +75,5 @@ Katachi is **evidence-updated, not autonomously self-rewriting**:
 
 - Layers 1–5: passing locally (45+ tests, 133 files, 0 validator errors/warnings, clean generated starter + browser/axe pass, header fixture, installer/package tests).
 - Layer 6 trigger: 26-query suite passed 39/39 positive and 0/39 false positive across 3 trials (see `docs/EVALUATION_LOG.md`); runner is now reproducible via `scripts/run-trigger-evals.mjs`.
-- Layer 7 full capability: harness + fixture + dry-run tests exist; full 3-trial with/without suite and independent grader/visual review remain pending due local model latency/cost and app-case workspace setup. This is tracked in `docs/EVALUATION_LOG.md`, not hidden.
+- Layer 7 capability: harness + fixture + dry-run tests and a 1-trial cross-model pilot on `standalone-ui-audit` (DeepSeek `#high`, Opus 5.5 Medium, GPT 6.3 Astra Medium; cross-family graders) are recorded in `docs/MULTI_MODEL_EVALS.md` (completed pairs baseline 2/8 → with skill 5/8; DeepSeek baseline timed out twice/no baseline). Full 3-trial multi-case suite and independent human visual review remain pending; see `docs/EVALUATION_LOG.md`.
 - Layer 8 human visual review: pending owner/independent reviewer.

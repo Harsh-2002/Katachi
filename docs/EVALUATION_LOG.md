@@ -2,6 +2,14 @@
 
 Raw run data and screenshots stay under ignored `evals/results/`; this log records reproducible summaries and pending gates. A partial run is never a passed release gate.
 
+## 2026-12-20 — v0.4.1 cross-model trigger + capability pilot
+
+- **Skill version:** `0.4.1`.
+- **Trigger eval across 3 models:** exact 26-query suite × 3 trials (78 runs/model) passed for DeepSeek V4.1 Flash `#max` (39/39, 0/39 FP), Claude Opus 5.5 `#medium` (39/39, 0/39 FP), GPT 6.3 Astra `#medium` (39/39, 0/39 FP); isolated temp HOME/config + clean session deletion; raw results in ignored `evals/results/trigger/{deepseek,opus,astra}/`.
+- **Capability pilot (`standalone-ui-audit`, 1 trial with_skill/baseline per model, cross-family graders):** Opus 5.5 baseline 1/4 → with Katachi 2/4; GPT 6.3 Astra baseline 1/4 → with Katachi 3/4; DeepSeek `#high` with Katachi 3/4, baseline timed out twice (300 s, 480 s; no report, N/A baseline). Completed pairs: baseline 2/8 (25%) → with Katachi 5/8 (62.5%), no regression (see `docs/MULTI_MODEL_EVALS.md`).
+- **Methodology/harness fixes:** isolated HOME links only the Claude CLI credential file so Claude Agent models work without copying/printing credentials; grading prompt now includes full final answers (up to 30k chars); `--regrade` re-grades saved outputs; `standalone-ui-audit` graders revised to concrete fixture findings/honest limits after calibration; same saved outputs regraded (no implementer reruns).
+- **Limits:** one trial on one case is a cross-model pilot, not the full 3-trial multi-case release gate; LLM trace grading/regrade is exploratory; DeepSeek `#max` trigger vs `#high` capability variant differs; no human visual review. Premium Astra used at explicit owner request.
+
 ## 2026-12-20 — v0.4 evolution gate + capability verification tooling
 
 - **Skill version:** `0.4.0`.

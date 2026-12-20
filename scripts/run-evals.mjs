@@ -31,7 +31,7 @@ function parseArgs(argv) {
     sourceConfig: process.env.KATACHI_OPENCODE_CONFIG || DEFAULT_SOURCE_CONFIG,
     opencode: process.env.OPENCODE_BIN || 'opencode', model: null, graderModel: null,
     agent: 'build', timeoutMs: 1200000, concurrency: 1, dryRun: false, json: false,
-    keepWorkspaces: false, noGrade: false, help: false
+    keepWorkspaces: false, noGrade: false, regrade: null, help: false
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -63,6 +63,8 @@ function parseArgs(argv) {
     else if (a === '--concurrency') out.concurrency = Number(need());
     else if (a === '--keep-workspaces') out.keepWorkspaces = true;
     else if (a === '--no-grade') out.noGrade = true;
+    else if (a === '--regrade') out.regrade = need();
+    else if (a.startsWith('--regrade=')) out.regrade = a.slice(10);
     else if (a === '--dry-run') out.dryRun = true;
     else if (a === '--json') out.json = true;
     else if (a === '--help' || a === '-h') out.help = true;
@@ -127,6 +129,12 @@ function makeConfig(sourceConfig, model, tempHome, { includeSkill = false, class
   const file = path.join(dir, 'opencode.json');
   fs.writeFileSync(file, JSON.stringify(keep, null, 2), { mode: 0o600 });
   fs.chmodSync(file, 0o600);
+  // Claude Agent provider reads the owner CLI login; link only the credential file into the temp HOME.
+  const claudeCred = path.join(os.homedir(), '.claude', '.credentials.json');
+  if (fs.existsSync(claudeCred)) {
+    fs.mkdirSync(path.join(tempHome, '.claude'), { recursive: true });
+    try { fs.symlinkSync(claudeCred, path.join(tempHome, '.claude', '.credentials.json')); } catch { /* optional provider */ }
+  }
   const skillsDir = path.join(tempHome, '.agents', 'skills');
   if (includeSkill) {
     fs.mkdirSync(skillsDir, { recursive: true });
@@ -306,8 +314,8 @@ async function gradeRun({ args, caseDef, runResult, runDir, tempRoot }) {
     makeConfig(args.sourceConfig, args.graderModel || args.model, gradeHome, { classifier: true });
     const neutralWork = path.join(gradeHome, 'work');
     fs.mkdirSync(neutralWork, { recursive: true });
-    const traceText = runResult.trace.slice(-25).join('\n').slice(0, 6000);
-    const gradePrompt = `You are an independent evaluator. Do not use tools or edit files.\n\nCriterion (pass/fail):\n${grader.criterion}\n\nCase task:\n${caseDef.prompt}\n\nAgent final answer:\n${(runResult.finalText || '').slice(0, 9000)}\n\nTool trace (truncated):\n${traceText}\n\nReturn strict JSON only: {"passed": true|false, "evidence": "brief concrete quote/reason"}. Judge only from the evidence shown. If the evidence is absent or unverified, return false.`;
+    const traceText = runResult.trace.slice(-40).join('\n').slice(-12000);
+    const gradePrompt = `You are an independent evaluator. Do not use tools or edit files.\n\nCriterion (pass/fail):\n${grader.criterion}\n\nCase task:\n${caseDef.prompt}\n\nAgent final answer (may be long; read all of it):\n${(runResult.finalText || '').slice(0, 30000)}\n\nTool trace (truncated tail):\n${traceText}\n\nReturn strict JSON only: {"passed": true|false, "evidence": "brief concrete quote/reason"}. Judge only from the evidence shown against the criterion. Do not fail a criterion for omitting unrelated topics or for being concise; check the specific requirements in the criterion. If required evidence is absent or unverified, return false.`;
     const cliArgs = ['run', '--agent', 'classifier', '--format', 'json', '--auto', '--archived', '--standalone', '--title', 'katachi-grader'];
     if (args.graderModel || args.model) cliArgs.push('--model', args.graderModel || args.model);
     cliArgs.push(gradePrompt);
@@ -325,18 +333,64 @@ async function gradeRun({ args, caseDef, runResult, runDir, tempRoot }) {
 function summarize(runs) {
   const groups = new Map();
   for (const run of runs) {
-    const key = `${run.case}::${run.config}`;
+    const key = JSON.stringify([run.model || '', run.case, run.config]);
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(run);
   }
   const rows = [];
   for (const [key, group] of groups) {
-    const [caseName, config] = key.split('::');
+    const [model, caseName, config] = JSON.parse(key);
     const graded = group.flatMap((r) => (r.grades || []).filter((g) => typeof g.passed === 'boolean'));
     const passRate = graded.length ? graded.filter((g) => g.passed).length / graded.length : null;
-    rows.push({ case: caseName, config, trials: group.length, graderPasses: graded.filter((g) => g.passed).length, graderTotal: graded.length, passRate });
+    rows.push({ model, case: caseName, config, trials: group.length, graderPasses: graded.filter((g) => g.passed).length, graderTotal: graded.length, passRate });
   }
   return rows;
+}
+
+function collectManifests(dir, out = []) {
+  let entries = [];
+  try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return out; }
+  for (const e of entries.sort((a, b) => a.name.localeCompare(b.name))) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) collectManifests(p, out);
+    else if (e.isFile() && e.name === 'manifest.json') out.push(p);
+  }
+  return out;
+}
+
+async function regradeExisting(args) {
+  const target = path.resolve(args.regrade);
+  if (!fs.existsSync(target) || !fs.statSync(target).isDirectory()) throw new Error(`--regrade directory not found: ${target}`);
+  const manifests = collectManifests(target);
+  if (!manifests.length) throw new Error(`no manifest.json files found under ${target}`);
+  if (!fs.existsSync(args.sourceConfig)) throw new Error(`OpenCode config not found: ${args.sourceConfig}`);
+  const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'katachi-regrade-'));
+  const runs = [];
+  try {
+    for (const manifestPath of manifests) {
+      const m = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+      const caseDef = readCase(m.case);
+      const runDir = path.dirname(manifestPath);
+      const finalText = fs.existsSync(path.join(runDir, 'final.md')) ? fs.readFileSync(path.join(runDir, 'final.md'), 'utf8') : '';
+      const transcript = fs.existsSync(path.join(runDir, 'transcript.ndjson')) ? fs.readFileSync(path.join(runDir, 'transcript.ndjson'), 'utf8') : '';
+      const parsed = parseNdjson(transcript);
+      const runResult = { ...m, finalText, trace: parsed.trace };
+      const gradeArgs = { ...args, graderModel: args.graderModel || m.graderModel || null, model: args.model || m.model || null };
+      const grades = await gradeRun({ args: gradeArgs, caseDef, runResult, runDir, tempRoot });
+      runResult.grades = grades;
+      fs.writeFileSync(manifestPath, JSON.stringify({ ...m, graderModel: gradeArgs.graderModel || m.graderModel || null, regradedAt: new Date().toISOString() }, null, 2));
+      runs.push(runResult);
+      console.error(`regraded ${m.case}/${m.config}/trial-${m.trial} (${grades.map((g) => (g.passed === true ? 'P' : g.passed === false ? 'F' : '?')).join('')})`);
+    }
+  } finally {
+    if (!args.keepWorkspaces) fs.rmSync(tempRoot, { recursive: true, force: true });
+    else console.error(`grader homes kept in ${tempRoot}`);
+  }
+  runs.sort((a, b) => `${a.case}${a.config}${String(a.trial).padStart(3, '0')}`.localeCompare(`${b.case}${b.config}${String(b.trial).padStart(3, '0')}`));
+  const rows = summarize(runs);
+  fs.writeFileSync(path.join(target, 'regrade-summary.json'), JSON.stringify({ regradedAt: new Date().toISOString(), graderModel: args.graderModel || '(manifest/default)', runs: rows }, null, 2));
+  if (args.json) console.log(JSON.stringify({ regradedAt: new Date().toISOString(), graderModel: args.graderModel || '(manifest/default)', runs: rows }, null, 2));
+  else for (const row of rows) console.log(`  ${row.case} ${row.config}: ${row.graderPasses}/${row.graderTotal} graders (${row.passRate === null ? 'n/a' : Math.round(row.passRate * 100) + '%'})`);
 }
 
 function planCases(cases, args) {
@@ -353,7 +407,12 @@ async function main(argv = process.argv.slice(2)) {
     return;
   }
   if (args.help) {
-    console.log('Capability eval harness for Katachi\n\nUsage: node scripts/run-evals.mjs --case <name|all> [options]\n\nCases with fixtures: standalone-ui-audit; empty: new-svelte-pwa-status; app cases require --workspace case=<disposable-copy>. lab-ask-status is provisional and skipped by --all.\nOptions: --configs with_skill,baseline (default both); --trials 3; --workspace case=/dir (repeatable); --out <dir>; --model <provider/model#variant>; --grader-model <...>; --timeout <ms>; --concurrency N; --no-grade; --keep-workspaces; --dry-run; --json. Requires OpenCode + auth data. Never points at production; external workspaces are copied read-only into temp dirs.');
+    console.log('Capability eval harness for Katachi\n\nUsage: node scripts/run-evals.mjs --case <name|all> [options]\n       node scripts/run-evals.mjs --regrade <runRoot> [--grader-model <...>]\n\nCases with fixtures: standalone-ui-audit; empty: new-svelte-pwa-status; app cases require --workspace case=<disposable-copy>. lab-ask-status is provisional and skipped by --all.\nOptions: --configs with_skill,baseline (default both); --trials 3; --workspace case=/dir (repeatable); --out <dir>; --model <provider/model#variant>; --grader-model <...>; --timeout <ms>; --concurrency N; --no-grade; --keep-workspaces; --regrade <dir>; --dry-run; --json. Requires OpenCode + auth data. Never points at production; external workspaces are copied read-only into temp dirs.');
+    return;
+  }
+  if (args.regrade) {
+    try { await regradeExisting(args); }
+    catch (error) { console.error(`run-evals: ${error.message}`); process.exitCode = 1; }
     return;
   }
   let cases;

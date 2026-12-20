@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1 — 2026-12-20
+
+- Added cross-model evaluation support: isolated temp HOME now links only the Claude CLI credential file (no copy/print) so Claude Agent models run in trigger/capability harnesses; added `--regrade <dir>` to re-grade saved outputs without re-running implementers; summaries now include the model dimension.
+- Added `docs/MULTI_MODEL_EVALS.md` with trigger results across DeepSeek V4.1 Flash `#max`, Claude Opus 5.5 `#medium` and GPT 6.3 Astra `#medium` (39/39 positive, 0/39 false positives each) and the cross-family graded `standalone-ui-audit` capability pilot.
+- Revised `standalone-ui-audit` graders to judge concrete fixture findings and honest limits, fixed grading prompt truncation (final answer up to 30k chars), and documented post-hoc calibration/regrade limits.
+- Updated evolution baseline and evidence logs.
+
 ## 0.4.0 — 2026-12-20
 
 - Added the evolution/self-check system: `docs/EVOLUTION.md`, `docs/EVOLUTION_LOG.md`, `scripts/evolve.mjs`, `evals/evolution-baseline.json`, weekly/scheduled CI evolution run, and version/changelog/staleness/baseline regression checks.

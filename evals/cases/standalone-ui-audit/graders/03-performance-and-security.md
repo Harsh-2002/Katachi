@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The audit covers performance and security: LCP/INP/CLS/layout-shift/bundle/font/image/animation risks with measurement suggestions, plus XSS/unsafe HTML, CSP/headers, auth/session/storage secrets, third-party/SRI, and service-worker/cache safety (when PWA applies), without claiming unverified results.
+The audit identifies the fixture's concrete performance/security risks with evidence: remote Google Fonts stylesheet, missing image dimensions/404 asset causing layout shift, unsafe `innerHTML`/query-string XSS risk, insecure inline `onclick` handler, and missing CSP/security headers. It notes performance metrics (LCP/INP/CLS) were not measured and does not claim they passed; PWA-specific findings may be reported as not applicable/unverified.
