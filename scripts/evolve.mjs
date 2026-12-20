@@ -142,7 +142,7 @@ async function runChecks(args) {
   checks.push({ name: 'validate-skill', status: skill.ok ? 'pass' : 'fail', detail: `${skill.bodyLines} lines, ${skill.filesChecked} files, ${skill.errors.length} errors, ${skill.warnings.length} warnings` });
   checks.push({ name: 'validate-evals', status: evals.ok ? 'pass' : 'fail', detail: `${evals.errors.length} errors, ${evals.warnings.length} warnings` });
 
-  const testRun = spawnSync(process.execPath, ['--test', 'tests/'], { cwd: SKILL_ROOT, encoding: 'utf8', timeout: 180000 });
+  const testRun = spawnSync(process.execPath, ['--test'], { cwd: SKILL_ROOT, encoding: 'utf8', timeout: 180000 });
   const testSummary = parseTestSummary(`${testRun.stdout}\n${testRun.stderr}`);
   checks.push({ name: 'node-tests', status: testRun.status === 0 && testSummary.failed === 0 ? 'pass' : 'fail', detail: `${testSummary.passed}/${testSummary.tests} passed, ${testSummary.failed} failed` });
 
