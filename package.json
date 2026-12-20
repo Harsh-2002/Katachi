@@ -1,28 +1,39 @@
 {
   "name": "katachi",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "Standalone UI/UX design, accessibility, multi-device, performance, security, PWA and UI-verification skill",
   "engines": {
     "node": ">=20"
   },
   "bin": {
-    "katachi-install": "scripts/install.mjs"
+    "katachi-install": "scripts/install.mjs",
+    "katachi-scaffold": "scripts/scaffold.mjs"
   },
   "scripts": {
     "validate": "node scripts/validate-skill.mjs",
     "validate:evals": "node scripts/validate-evals.mjs",
     "check:pwa": "node scripts/check-pwa.mjs",
     "audit:ui": "node scripts/audit-ui.mjs",
+    "audit:headers": "node scripts/check-headers.mjs",
+    "verify:web": "node scripts/verify-web.mjs",
+    "scaffold": "node scripts/scaffold.mjs",
     "install:skill": "node scripts/install.mjs",
+    "eval:trigger": "node scripts/run-trigger-evals.mjs",
+    "eval:capability": "node scripts/run-evals.mjs",
+    "package:skill": "node scripts/package-skill.mjs",
     "test": "node --test tests/",
     "verify": "node scripts/validate-skill.mjs && node scripts/validate-evals.mjs && npm test"
   },
   "files": [
     "SKILL.md",
     "README.md",
+    "CHANGELOG.md",
+    "NOTICE.md",
     "install.sh",
+    "install.ps1",
     "references",
     "assets",
     "scripts",

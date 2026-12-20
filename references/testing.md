@@ -46,6 +46,20 @@ Follow the target app's existing test commands and profile (`references/verifica
 - Inline `<script>` and `<style>` blocks are audited as JS/CSS; `.svelte`/`.vue` `<script>`/`<style>` blocks are audited separately from templates; JS/CSS comments and strings do not trigger markup/code false positives. Exit code `0` when no errors (warnings allowed), nonzero on errors.
 - **Limits:** it does not evaluate layout, computed contrast, ARIA semantics/role correctness, screen-reader speech, hover-only CSS behavior, heavy inline-asset size budgets, token↔DESIGN parity or fixed spacing/radius usage. Treat findings as prompts to inspect; use browser/axe/manual checks (below) for acceptance.
 
+## 3b. Real-browser and live-header checks
+
+```bash
+# Serve the production build first (app-specific command; starter: python3 -m http.server 4173)
+node "$SKILL_DIR/scripts/check-headers.mjs" --url http://localhost:4173/ --strict
+node "$SKILL_DIR/scripts/verify-web.mjs" --url http://localhost:4173/ --browsers chromium,webkit \
+  --viewports 320x568,390x844,768x1024,1024x768,1440x900 --themes light,dark [--screenshots dir] [--strict]
+```
+
+- **`check-headers.mjs`:** live fetch (no dependencies) checking enforcing CSP (`script-src` unsafe/wildcards, `object-src`, `base-uri`, `frame-ancestors`, `form-action`, style/img/connect/worker risks), HSTS ≥180 days on HTTPS, `X-Content-Type-Options: nosniff`, Referrer-Policy, Permissions-Policy, COOP/CORP and cookie `Secure`/`HttpOnly`/`SameSite` flags. Local HTTP is info-only; production HTTP/non-HTTPS errors. It does not test header behavior under real navigation/CSP violation; pair with `verify-web` console capture and manual checks.
+- **`verify-web.mjs`:** uses an existing Playwright package (`npm i -D playwright` in the target app, `--playwright <path>`, or `KATACHI_PLAYWRIGHT` env) to run browsers × paths × viewports × themes (Chromium, WebKit, Firefox). Records overflow offenders, visible `<main>` count, H1/heading jumps, missing image alt, duplicate IDs, interactive elements without accessible names, target-size <24px warnings, console/page errors, HTTP errors; optional `axe-core` runs WCAG 2.x/2.2 tags when resolvable from the app or given via `KATACHI_AXE_CORE` (not bundled). Supports `--reduced-motion`, `--wait`, `--timeout`, `--screenshots`, `--strict`, `--json`. Requires Playwright + installed browser engines; not every browser may be installed on every machine. If Playwright is unavailable it reports that clearly rather than pretending verification ran.
+- **`scaffold.mjs`:** can generate a clean synthetic app for smoke/eval fixtures; generated starter is expected to pass `audit-ui --strict` and `check-pwa --tier shell`.
+- These scripts still cannot prove contrast for every state, real screen-reader speech, hover/focus reachability, offline/update flows, scroll performance or physical device behavior. Inspect screenshots/DOM/accessibility tree and perform manual protocol below.
+
 ## 4. Browser verification matrix
 
 Unless the app profile defines stricter sizes, inspect changed screens/states:

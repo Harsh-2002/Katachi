@@ -19,6 +19,14 @@ Decisions confirmed through session handoffs and owner instructions. App-specifi
 - Static UI auditing is an explicit tripwire (`scripts/audit-ui.mjs`) alongside `scripts/check-pwa.mjs`; neither replaces browser/axe/screen-reader/performance/security verification. Reference libraries cover UX, accessibility (WCAG 2.2/ARIA APG), Apple HIG/Android Material 3/macOS/desktop/browser compatibility, Core Web Vitals, OWASP security and test matrices.
 - Observed repo artifacts like `.impeccable/design.json` in existing apps are treated only as stale/optional repo sidecars, not a runtime dependency of Katachi.
 
+## Starter, verification tools and eval harnesses (v0.3)
+
+- `scripts/scaffold.mjs` + `assets/starter/` provide a neutral accessible starter (tokens, shell, labelled form/status/offline states, Tier-1 PWA, icons, DESIGN.md/README); generation refuses overwrite unless `--force`; generated output must pass `audit-ui --strict` and `check-pwa --tier shell`.
+- `scripts/verify-web.mjs` uses an existing Playwright install (optional `--playwright`/`KATACHI_PLAYWRIGHT`, optional `axe-core` via `KATACHI_AXE_CORE`/app dependency) for Chromium/WebKit/Firefox × viewports × themes, overflow/landmark/name/alt/duplicate-id/target/console checks. Playwright/axe are optional external tools, not bundled; unavailable tools are reported honestly.
+- `scripts/check-headers.mjs` audits live CSP/security headers/cookies; `scripts/audit-ui.mjs` stays static; neither is a penetration test.
+- `scripts/run-trigger-evals.mjs` is the reproducible trigger-description harness (isolated temp HOME/config using host OpenCode auth data read-only; temporary sessions deleted). `scripts/run-evals.mjs` is the capability harness with fixture/empty/app workspace modes, raw transcripts/manifests, optional independent grader prompt (`--grader-model`), and dry-run; `lab-ask-status` remains provisional.
+- Distribution: `install.ps1` mirrors `install.sh` on Windows PowerShell (local/remote clone copy install); `scripts/package-skill.mjs` emits `.tgz` + `.sha256`; `CHANGELOG.md`/`NOTICE.md` added; Katachi itself is `UNLICENSED`/private with no remote configured.
+
 ## Tokens, themes and typography
 
 - Live token CSS + rendered behavior + scoped theme tests override stale `DESIGN.md` or design-sidecar prose. Known drift is recorded debt, not compliance, and should be reconciled in the same follow-up.

@@ -2,6 +2,16 @@
 
 Raw run data and screenshots stay under ignored `evals/results/`; this log records reproducible summaries and pending gates. A partial run is never a passed release gate.
 
+## 2026-12-20 — v0.3 starter + real-browser/security tooling + eval harnesses
+
+- **Skill version:** `0.3.0` (see `git log` / `CHANGELOG.md`).
+- **Automated gates:** `npm run verify` PASS — `validate-skill.mjs` 0 errors/0 warnings (122-line body, 133 files scanned), `validate-evals.mjs` 0/0, **45/45 Node tests** across validators, PWA checker, static UI audit, live security-header checker, installer (9 tests), starter scaffold, trigger/capability eval harness dry-runs, Playwright verifier CLI and package builder.
+- **Starter scaffold:** `scripts/scaffold.mjs --root <tmp> --name "Verify Demo"` generated 14 files; `audit-ui --strict` PASS (0 errors/0 warnings); `check-pwa --tier shell` PASS (0 errors, only expected `/api/` exclusion warning). `verify-web.mjs` against the served starter: PASS across Chromium 161.0.8219.4 + WebKit 27.2, 390×844 + 1440×900, light/dark (8 runs) with axe-core loaded (0 errors/warnings); live local `check-headers` fixture also PASS in tests.
+- **Negative checks:** `verify-web.mjs` on the intentionally flawed `standalone-ui-audit` fixture at 320×568 reported 6 errors + 1 warning (missing html lang, 320px horizontal overflow with offenders, no visible `<main>`, missing img alt, unlabeled input/icon button, expected 404 console error, small targets warning); `audit-ui`/`check-pwa`/evidence unit tests likewise cover bad fixtures.
+- **Trigger runner:** `scripts/run-trigger-evals.mjs` committed (isolated temp HOME/config, exact description+query, session cleanup, JSON summary). Dry-run tests PASS; a 1-trial smoke run across the 26-query suite passed 13/13 positive and 0/13 false positive (26 runs). The earlier full 3-trial 39/39 + 0/39 result was collected with an equivalent temporary runner before this script was committed; rerun `node scripts/run-trigger-evals.mjs --trials 3` to regenerate raw 3-trial evidence with the committed script.
+- **Capability harness:** `scripts/run-evals.mjs` + `evals/cases/standalone-ui-audit/fixture/` committed; dry-run/argument/workspace-safety tests PASS. A trial pilot timed out under a short local timeout and was discarded/cleaned (no sessions/artifacts kept); **full model-in-the-loop capability runs (3 trials × with_skill/baseline, independent grader model, visual review) are still NOT executed**. The release gate remains open; `lab-ask-status` remains provisional.
+- **Packaging/install:** `npm run package:skill` produces a `.tgz` + `.sha256` excluding local artifacts; Windows `install.ps1` wrapper added (not executed on Windows in this Linux session); local POSIX install/check still passes with all compatibility links.
+
 ## 2026-12-20 — v0.2 standalone rebuild: static gates + trigger evaluation
 
 - **Skill version:** `0.2.0` (full standalone rebuild; see `git log`). Replaces the earlier 22-query first trigger run with the current 26-query suite after the description was rewritten for standalone UI/UX/accessibility/multi-device/performance/security coverage.

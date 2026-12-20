@@ -27,6 +27,18 @@ Follow the skill-creator case format (already validated by `scripts/validate-eva
 
 Run in disposable isolated workspaces (fresh copy/worktree of the target app at the recorded commit, synthetic fixtures only). Do not run evals against production/household data or live services.
 
+Runners:
+
+```bash
+node scripts/run-trigger-evals.mjs --trials 3 --out evals/results/trigger
+node scripts/run-evals.mjs --case standalone-ui-audit --configs with_skill,baseline --trials 3 --out evals/results/capability
+node scripts/run-evals.mjs --case <app-case> --workspace <app-case>=<disposable-copy> --model <provider/model#variant> --grader-model <provider/model#variant>
+```
+
+- `run-trigger-evals.mjs` isolates the description+query classifier in temp HOME/config, uses the host OpenCode auth data read-only, and deletes temporary sessions.
+- `run-evals.mjs` runs implementer sessions in temp workspace copies, records transcripts/manifests/changed files, deletes sessions, and grades criteria with an independent classifier prompt. `--dry-run` validates plans without API calls. `lab-ask-status` is provisional/skipped; `new-svelte-pwa-status` uses an empty workspace; app cases require `--workspace case=<disposable-copy>`. Raw results stay ignored under `evals/results/`.
+- Use `--grader-model` different from the implementer model when available; if the same model grades, record this as a threat to validity. Graders are still LLM trace criteria — add executable assertions (build/tests/Playwright) for hard gates in future cases.
+
 - **Configurations:** `with_skill` (Katachi loaded) vs `baseline` (no Katachi; a realistic counterfactual with the repo's existing tools/context but no mandatory external design skill).
 - **Trials:** minimum 3 independent runs per configuration/case for a release decision (temperature/settings recorded). Never select the best run; report mean/median and spread.
 - **Model:** pin provider/model/variant and harness version in the run manifest; do not mix models inside one comparison.

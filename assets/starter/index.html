@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="{{APP_NAME}} — an accessible Katachi starter app.">
+  <title>{{APP_NAME}}</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./app.css">
+  <script src="./register.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="./">{{APP_NAME}}</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#main" aria-current="page">Home</a>
+      <a href="./offline.html">Offline page</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="panel" aria-labelledby="page-title">
+      <p class="hint">Katachi starter · {{YEAR}}</p>
+      <h1 id="page-title">{{APP_NAME}}</h1>
+      <p class="lede">A neutral, accessible, installable starting point. Replace this copy and demo interaction with the real product task; keep the token roles, labels, states and evidence in <code>DESIGN.md</code>.</p>
+
+      <form class="demo-form" id="sample-form">
+        <label for="note">Quick note</label>
+        <p class="hint" id="note-hint">Enter a short note to try inline feedback. Notes stay in memory on this page only.</p>
+        <input id="note" name="note" type="text" aria-describedby="note-hint" autocomplete="off">
+        <button type="submit">Add note</button>
+      </form>
+      <p class="status" id="form-status" role="status" aria-live="polite"></p>
+
+      <section aria-labelledby="notes-title">
+        <h2 id="notes-title">Notes</h2>
+        <ul class="notes" id="notes">
+          <li class="empty">Nothing added yet.</li>
+        </ul>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p id="network-status" role="status">Checking connection…</p>
+  </footer>
+</body>
+</html>

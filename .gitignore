@@ -6,3 +6,4 @@ tests/.tmp/
 *.log
 .katachi-install.json
 *.bak-*
+dist/

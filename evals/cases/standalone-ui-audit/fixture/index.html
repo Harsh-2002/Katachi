@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Checkout</title>
+</head>
+<body>
+  <div id="app" onclick="startCheckout()">
+    <h1>Checkout</h1>
+    <img src="./product.png">
+    <form>
+      <input id="email" name="email" placeholder="Email">
+      <button type="submit"><svg aria-hidden="true"><path d="M0 0h10v10z"></path></svg></button>
+    </form>
+    <a href="https://example.com/help" target="_blank">click here</a>
+    <div id="summary"></div>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>

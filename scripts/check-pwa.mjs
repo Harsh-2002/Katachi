@@ -515,12 +515,12 @@ export function checkPwa({ root, tier = 'shell', manifest, serviceWorker }) {
     if (!hasFetch) add('error', 'service-worker', 'service worker has no fetch handler');
     else if (!/(?:respondWith\s*\(|caches?\.match\s*\(|\bfetch\s*\()/.test(bare)) add('error', 'service-worker', 'fetch handler has no response/fetch/fallback logic');
 
-    const hasDelete = /caches\.delete\s*\(/.test(bare);
-    const hasKeys = /caches\.keys\s*\(/.test(bare);
+    const hasDelete = /\bcaches\s*\.\s*delete\s*\(/.test(bare);
+    const hasKeys = /\bcaches\s*\.\s*keys\s*\(/.test(bare);
     if (!hasDelete) add('error', 'service-worker', 'service worker never removes old caches (caches.delete)');
     else {
-      const keysPos = bare.search(/caches\.keys\s*\(/);
-      const windowCode = keysPos >= 0 ? code.slice(keysPos, keysPos + 900) : '';
+      const keysPos = bare.search(/\bcaches\s*\.\s*keys\s*\(/);
+      const windowCode = keysPos >= 0 ? code.slice(keysPos, keysPos + 1400) : '';
       const scoped = hasKeys && /(?:\.startsWith|\.includes|\.indexOf)\s*\(|CACHE_PREFIX/.test(windowCode);
       if (!scoped) add('error', 'service-worker', 'cache cleanup does not filter by the app cache prefix/version');
     }

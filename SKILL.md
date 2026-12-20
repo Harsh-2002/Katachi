@@ -31,6 +31,7 @@ Katachi (`形` — form, shape, appearance) is a **fully independent** house UI/
 | **Audit/review** | Read-only unless asked to fix; inspect rendered evidence/source; report P0–P3 severity + scores + fix plan | `craft.md` (§4), `accessibility.md`, `platforms.md`, `browsers.md`, `performance.md`, `security.md`, `testing.md` |
 | **Test/verify** | Run skill checks + app checks + browser/a11y/perf/security evidence; report limits honestly | `testing.md`, `verification.md`, scripts below |
 | **UX/copy/flow improvement** | Map job/flows, reduce friction, tighten states/errors/permissions/IA/copy, test with tasks | `ux.md`, `screens.md`, `craft.md` |
+| **Native SwiftUI/UIKit, Compose or Windows UI** | Platform-native controls, semantic text/accessibility, adaptive navigation/insets, native testing | `platforms.md`, `native-platforms.md`, `accessibility.md` |
 | **Accessibility remediation** | WCAG 2.2 AA pass, semantic/keyboard/focus/labels/contrast/motion/screen-reader protocol | `accessibility.md`, `platforms.md` |
 | **Multi-device/platform adaptation** | iPhone/iPad/Android/Mac/desktop adaptive layouts, safe areas, gestures, dynamic type, shortcuts | `platforms.md`, `browsers.md`, `screens.md` |
 | **Performance/security review** | Measure CWV/perf budgets; CSP/XSS/auth/storage/SW/cache checks | `performance.md`, `security.md`, `pwa.md` |
@@ -96,15 +97,22 @@ node --test "$SKILL_DIR/tests/"
 node "$SKILL_DIR/scripts/install.mjs" --check --all
 node "$SKILL_DIR/scripts/install.mjs" --all
 
+# Start a clean neutral starter app (tokens, accessible shell, PWA baseline)
+node "$SKILL_DIR/scripts/scaffold.mjs" --root <new-app-dir> --name "App Name"
+
 # Static UI tripwire (a11y, responsive, perf, security, tokens) on an app
 node "$SKILL_DIR/scripts/audit-ui.mjs" --root <app-dir> [--format json] [--strict]
 # Static PWA gate (shell/full) — pair with production-build browser checks
 node "$SKILL_DIR/scripts/check-pwa.mjs" --root <app-dir> --tier shell|full
+# Live security headers/cookies (CSP/HSTS/nosniff/referrer/permissions/COOP)
+node "$SKILL_DIR/scripts/check-headers.mjs" --url <served-url> [--strict]
+# Real browser matrix via an existing Playwright install (optional axe-core)
+node "$SKILL_DIR/scripts/verify-web.mjs" --url <served-url> --browsers chromium,webkit
 ```
 
 - Run target-app commands too (typecheck/lint/unit/integration/build/Playwright/e2e, Go/Rust tests; see `references/verification.md` and app profile).
-- `audit-ui.mjs` and `check-pwa.mjs` are zero-dependency static tripwires; runtime layout, contrast, ARIA behavior, installability, offline behavior and screen-reader experience need real browser/device tests in `references/testing.md`.
-- `install.sh` is the one-line cross-agent installer wrapper (canonical `~/.agents/skills/katachi` + Claude/Cursor/Gemini/Copilot compatibility links; `--copy` for self-contained install; `--dry-run`/`--check`/`--uninstall`).
+- `audit-ui.mjs` and `check-pwa.mjs` are zero-dependency static tripwires; `check-headers.mjs` is a header tripwire; `verify-web.mjs` gives real Chromium/WebKit checks with optional axe when Playwright is installed. Physical devices, screen readers, full accessibility, performance and security still require the evidence protocol in `references/testing.md`.
+- `install.sh` / `install.ps1` are cross-agent installer wrappers (canonical `~/.agents/skills/katachi` + Claude/Cursor/Gemini/Copilot links; `--copy`, `--dry-run`, `--check`, `--uninstall`). `scripts/run-trigger-evals.mjs` and `scripts/run-evals.mjs` are the reproducible eval harnesses (`docs/EVALUATION.md`).
 
 ## Definition of done
 
