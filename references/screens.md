@@ -64,6 +64,7 @@ Use with `craft.md` (design thesis/craft floor), `ux.md` (flows/IA/copy), `acces
 ## Tables, consoles and data
 
 - Neutral hairline structure; data numbers/counts/IDs in mono + tabular numerals; status via badge token variants with text.
+- Diagrams/charts: keep the core visual visible at 320px—compact SVGs scale with viewBox + fluid width, dense maps/tables pan inside a contained horizontal scroller with a focusable label, hidden scrollbar and visible hint, and wide layouts restack at a mobile breakpoint. Never hide the diagram on mobile (`display:none`) or let fixed desktop widths overflow the page.
 - Desktop table ↔ mobile card parity: every action/metadata available on mobile; wide tables scroll inside their own container, never page sideways. When stacking cells into cards below a breakpoint (e.g. Cairn `DataTable`), labels must exist in the DOM (visible/visually hidden spans or accessible names) — CSS `content: attr(data-label)` is a visual cue, not a guaranteed accessible name; test VoiceOver/TalkBack and desktop NVDA. Prefer keeping the real table scrollable if stacking weakens semantics.
 - Skeleton rows match columns/cards; empty state teaches the next action; errors keep existing rows visible and place alert above.
 - Destructive/irreversible operations (delete bucket/key/function, rotate credential) explain effect, require explicit confirmation and show result; avoid “hero metric” template tiles.

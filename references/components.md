@@ -25,6 +25,11 @@ For every component in an app's inventory, record:
   WCAG 24px minimum with exceptions).
 - **Responsive behavior:** compact/medium/expanded layout, overflow/scroll
   ownership, safe areas, software keyboard, sticky chrome, reduced motion.
+- **Diagrams and data visuals:** SVGs/charts/diagrams must work at 320px without
+  page overflow; compact diagrams use `viewBox` + fluid width, dense diagrams or
+  tables use a contained horizontal scroller with focusable label, hidden
+  scrollbar and visible pan hint, or restack at a mobile breakpoint. Never hide
+  core diagrams at narrow widths; verify mobile and desktop widths.
 - **Scroll containers and scrollbars:** any scrolling component (shell pane,
   sidebar, menu/listbox, drawer, dialog body, table/code scroller, horizontal
   strip, artifact or site panel) hides scrollbar chrome with

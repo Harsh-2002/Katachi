@@ -1,7 +1,7 @@
 ---
 app: reader
 name: Reader
-status: reviewed (Reader maintainer, 2026-12-22; main@1a7ddfc)
+status: reviewed (Reader maintainer, 2026-12-22; main@68634fe)
 workspace: Reader
 stack: SvelteKit 3 / Svelte 5 / TypeScript strict / custom CSS tokens
 pwa_tier: full
@@ -36,6 +36,7 @@ Quiet single-owner reading library: **Operate** chrome with a **Read** surface. 
 - Hide scrollbar chrome across app scroll surfaces (sidebar body, menus, dialog bodies, notes drawer, readers, settings, horizontal scrollers) with `scrollbar-width: none; -ms-overflow-style: none;` and `::-webkit-scrollbar { display: none; width: 0; height: 0; }`; keep scrolling intact and add the same rule inside the EPUB reader stylesheet. Never use `overflow: hidden` as a substitute.
 - Read mode is app-like and full-bleed on compact widths and coarse pointers: reader chrome starts hidden; tapping reveals it for PDF/EPUB/HTML/CBZ, while artifacts show a subtle top-center reveal grip and a Hide header control, and hide chrome again without reflowing content.
 - Do not show a persistent bottom reading-progress line in read mode; progress lives in the reader chrome/header and saved state. Reader dynamically sets the single `theme-color` meta and root `color-scheme` to the active Paper/Sepia/Night surface (canvas colour for PDF/CBZ, page colour for reflowable/EPUB/artifact) so iOS/Android system bars blend with the reading background, then restores app appearance colour on exit; single meta tag pre-paint is owned by `static/theme.js` and runtime `theme.svelte.ts`.
+- Artifacts are authored by agents and must be mobile-responsive at 320px first: `reader-artifacts` skill (with `templates/responsive-diagram.html`) and MCP server instructions enforce viewport meta, fluid wrapping layouts, diagrams that scale with viewBox or pan in a contained hidden-scrollbar scroller, never hiding core visuals on mobile, and checking `scrollWidth <= innerWidth` before publishing.
 
 ## PWA and offline (Tier 2)
 
