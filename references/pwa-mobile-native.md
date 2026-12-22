@@ -170,6 +170,15 @@ to claim native-device behavior from desktop emulation.
   Apple touch icon). Add manifest `shortcuts` only for real deep links; optional
   `screenshots` for richer install UI. Don't lock `orientation` unless the
   product truly requires one orientation (desktop/hybrid compatibility suffers).
+- **Status bar / toolbar blend:** keep one non-media `<meta name="theme-color">`
+  (do not leave competing media-specific tags) and update it dynamically with root
+  `color-scheme` to match the visible surface background — app theme normally, and
+  the active reader/media/immersive background (Paper/Sepia/Night, canvas vs page)
+  while in read mode. Restore the app colour on exit. On iOS 18+ installed web apps
+  the document `theme-color` colours the strip behind status icons; Safari and
+  Chrome Android tint browser chrome the same way. Keep `viewport-fit=cover` and
+  `env(safe-area-inset-*)` padding on full-bleed surfaces, and remember in-app
+  browsers (e.g. host app webviews) still own their own toolbar.
 - Detect standalone display with `@media (display-mode: standalone)` and/or
   `matchMedia`/`navigator.standalone` to hide install prompts and adjust web-only
   controls — never hide required navigation/help.

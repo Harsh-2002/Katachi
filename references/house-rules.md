@@ -18,7 +18,7 @@ These are the shared floor across all Katachi apps. App profiles may add stronge
 - Contrast floor: text and meaningful text ≥4.5:1 (large text ≥3:1); non-text UI components, focus indicators and meaningful marks ≥3:1 (WCAG 1.4.11). Aim AAA for body/muted text where it does not fight the task. Check placeholder, disabled-adjacent and muted text explicitly. Profiles may record known pre-existing contrast debt (e.g. Orva control borders) — never report it as passing.
 - Borders before shadows: 1px hairlines/full borders create structure; reserve shadow for floating layers (dialogs, menus, popovers) unless the app profile defines another system.
 - No decorative gradients as structure, gradient text, glass blur, neon glows, colored side-accent stripes >1px on cards, or color-only status coding. Functional/art-derived gradients documented by an app profile (Buzz cover-tone backdrop, progress meters, edge masks; Reader cover/content color) are allowed. Status needs text/icon too.
-- Browser surfaces belong to the design: selection, caret, focus ring, hidden scrollbar chrome on app/artifact scroll panels while scrolling remains intact, underlines, numerals.
+- Browser surfaces belong to the design: selection, caret, focus ring, hidden scrollbar chrome on app/artifact scroll panels while scrolling remains intact, a single dynamic `theme-color` meta plus root `color-scheme` that blends iOS/Android status bars and browser chrome with the active surface background (including reader/media themes; restore app colour on exit), underlines, numerals.
 
 ## Typography
 
