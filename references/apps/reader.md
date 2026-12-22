@@ -1,7 +1,7 @@
 ---
 app: reader
 name: Reader
-status: reviewed (Reader maintainer, 2026-12-22; main@7e164f9)
+status: reviewed (Reader maintainer, 2026-12-22; main@87078de)
 workspace: Reader
 stack: SvelteKit 3 / Svelte 5 / TypeScript strict / custom CSS tokens
 pwa_tier: full
@@ -34,6 +34,7 @@ Quiet single-owner reading library: **Operate** chrome with a **Read** surface. 
 - No native `<select>`/confirm/alert for app UI; inline feedback, no floating toasts; layout-matched skeletons and preserved content on refresh.
 - No gradients, glass, card-dashboard wrappers, hero marketing, emoji chrome, animated flourishes.
 - Hide scrollbar chrome across app scroll surfaces (sidebar body, menus, dialog bodies, notes drawer, readers, settings, horizontal scrollers) with `scrollbar-width: none; -ms-overflow-style: none;` and `::-webkit-scrollbar { display: none; width: 0; height: 0; }`; keep scrolling intact and add the same rule inside the EPUB reader stylesheet. Never use `overflow: hidden` as a substitute.
+- Read mode is app-like and full-bleed on compact widths and coarse pointers: reader chrome starts hidden; tapping reveals it for PDF/EPUB/HTML/CBZ, while artifacts show a subtle top-center reveal grip and a Hide header control, and hide chrome again without reflowing content.
 
 ## PWA and offline (Tier 2)
 
