@@ -24,6 +24,7 @@ Unless an app profile defines stricter sizes, inspect:
 For every changed screen/state check:
 
 - No horizontal document overflow at 320px; wide tables/code scroll inside own container.
+- Scroll containers and selectors (shell panes, sidebars, menus/listboxes, drawers, dialogs, tables, code blocks, artifact/site panels) hide scrollbar chrome (`scrollbar-width: none` / `::-webkit-scrollbar` hidden) while wheel/touch/keyboard/programmatic scrolling still works and overflow is not hidden to fake it.
 - Safe-area padding and `dvh`/`svh` behavior; mobile bottom navigation/sheet not covered.
 - Touch targets ≥44px effective hit area on coarse pointers (WCAG 2.2 2.5.8 AA minimum 24×24 CSS px with spacing/exceptions; WCAG 2.5.5 AAA/Apple 44pt; Material/Android 48dp per `platforms.md`); hover effects only on fine pointers.
 - Keyboard order logical, visible focus ring, dialogs trap/restore focus, Escape closes, skip link if shell complex.

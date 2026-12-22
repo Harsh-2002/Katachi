@@ -14,6 +14,7 @@ Use with `craft.md` (design thesis/craft floor), `ux.md` (flows/IA/copy), `acces
 - Tablet: header or rail appropriate to app; no confusing duplicate navigation.
 - Mobile: bottom tab bar (3–5 items) or top header + sheet; `env(safe-area-inset-bottom/top)` padding; body scroll vs fixed chrome managed deliberately with `dvh`/grid; no hidden horizontal overflow.
 - Active destination shares one clear language (accent tint / pill / marker) from tokens and `aria-current="page"`; keyboard focus visible and never wholly hidden under sticky chrome. Provide skip-to-content where chrome is substantial.
+- App-like scroll regions (shell panes, sidebars, menus/listboxes, drawers, reader and code/table scrollers, artifact/site panels) hide scrollbar chrome with `scrollbar-width: none; -ms-overflow-style: none;` and `::-webkit-scrollbar { display: none; width: 0; height: 0; }` while keeping touch/wheel/keyboard scrolling intact; never disguise clipping with `overflow: hidden`.
 - Preserve loaded content and scroll position during data refresh; avoid layout shifts when async controls resolve.
 
 ## Auth and setup

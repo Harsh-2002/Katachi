@@ -25,6 +25,17 @@ For every component in an app's inventory, record:
   WCAG 24px minimum with exceptions).
 - **Responsive behavior:** compact/medium/expanded layout, overflow/scroll
   ownership, safe areas, software keyboard, sticky chrome, reduced motion.
+- **Scroll containers and scrollbars:** any scrolling component (shell pane,
+  sidebar, menu/listbox, drawer, dialog body, table/code scroller, horizontal
+  strip, artifact or site panel) hides scrollbar chrome with
+  `scrollbar-width: none; -ms-overflow-style: none;` and
+  `::-webkit-scrollbar { display: none; width: 0; height: 0; }`. Keep touch,
+  wheel, keyboard and programmatic scrolling working; never substitute
+  `overflow: hidden`; contain overscroll where needed; keep scrollability
+  discoverable (visible partial next item, edge affordance, hint). Native
+  `<select>` popups follow the OS. Verify rendered scrollbar-width/pseudo style
+  and actual scrolling in Chromium and WebKit (and Firefox where available).
+  Artifacts and standalone sites add the base rule to their own CSS.
 - **Acceptance evidence:** tests + rendered checks for its default and edge
   states, not just a happy-path screenshot.
 

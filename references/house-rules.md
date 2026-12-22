@@ -18,7 +18,7 @@ These are the shared floor across all Katachi apps. App profiles may add stronge
 - Contrast floor: text and meaningful text ≥4.5:1 (large text ≥3:1); non-text UI components, focus indicators and meaningful marks ≥3:1 (WCAG 1.4.11). Aim AAA for body/muted text where it does not fight the task. Check placeholder, disabled-adjacent and muted text explicitly. Profiles may record known pre-existing contrast debt (e.g. Orva control borders) — never report it as passing.
 - Borders before shadows: 1px hairlines/full borders create structure; reserve shadow for floating layers (dialogs, menus, popovers) unless the app profile defines another system.
 - No decorative gradients as structure, gradient text, glass blur, neon glows, colored side-accent stripes >1px on cards, or color-only status coding. Functional/art-derived gradients documented by an app profile (Buzz cover-tone backdrop, progress meters, edge masks; Reader cover/content color) are allowed. Status needs text/icon too.
-- Browser surfaces belong to the design: selection, caret, focus ring, scrollbars (where visible), underlines, numerals.
+- Browser surfaces belong to the design: selection, caret, focus ring, hidden scrollbar chrome on app/artifact scroll panels while scrolling remains intact, underlines, numerals.
 
 ## Typography
 
@@ -37,6 +37,7 @@ These are the shared floor across all Katachi apps. App profiles may add stronge
 - Tables/cards: every desktop action and identifier must remain reachable on mobile (stacked cards or equivalent). No misleading truncation of required actions.
 - Avoid nested cards and cards-inside-cards. Use grouping, whitespace and hairlines; use cards only when they represent a real repeated object or contained tool.
 - Flex children holding text need `min-width: 0`; long identifiers wrap or scroll in their own container.
+- Hide scrollbar chrome on app-like scroll containers and artifact/site UI scroll panels (shell panes, sidebars, menus/listboxes, drawers, dialogs, tables, code blocks, horizontal scrollers): `scrollbar-width: none; -ms-overflow-style: none;` plus `::-webkit-scrollbar { display: none; width: 0; height: 0; }`. Preserve wheel/touch/keyboard/programmatic scrolling; never substitute `overflow: hidden`; keep scrollable content discoverable (partial next row, edge fade, sticky header) and verify scrolling still works. Standalone artifacts/sites include the same base rule in their own stylesheet because they do not inherit app CSS.
 
 ## Components and states
 
